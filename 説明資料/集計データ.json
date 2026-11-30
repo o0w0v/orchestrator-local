@@ -1,0 +1,265 @@
+{
+  "as_of_jst": "2026-11-30",
+  "application_version": "0.8.0",
+  "knowledge_version": "2026-11-30.1",
+  "basis": "Native reported usage valued at fixed historical Standard rates, including review/repair/fallback",
+  "source": "../orchestrator_local/routing_knowledge.json",
+  "source_sha256_local_bytes": "6fe6d68030025281b4dfeb94c8777dfa81d186d18f958dc4a3a5c16d1d35c0b3",
+  "included_completed_batches": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "batch_5": "IN_PROGRESS_EXCLUDED",
+  "batches": [
+    {
+      "batch": 1,
+      "source_id": "orchestrator-allocation-5000-batch-001-recovery-003",
+      "routing_Gemma_families": [
+        "MULTIHOP_LOOKUP",
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "386.06231",
+          "uncertain_usage_tasks": 2,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 24,
+          "Credits": "167.6223680",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 25,
+          "Credits": "140.03208",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 48725.56449627876
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 44,
+          "Credits": "167.2455750",
+          "uncertain_usage_tasks": 2,
+          "Local_job_observed_seconds": 16184.10668349266
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 499,
+        "cheaper": 111,
+        "same_cost": 349,
+        "more_expensive": 38,
+        "NEITHER": 1,
+        "cost_unknown": 2
+      },
+      "auto_less_than_Sol_percent": "56.67912389582914737260935935",
+      "auto_less_than_Luna_percent": "0.2247868255864277015821659315",
+      "auto_less_than_Luna_Credits": "0.3767930"
+    },
+    {
+      "batch": 2,
+      "source_id": "orchestrator-allocation-5000-batch-002-recovery-002",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "385.36464",
+          "uncertain_usage_tasks": 2,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 13,
+          "Credits": "149.3893850",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 18,
+          "Credits": "122.84878",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 47356.744804143906
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 12,
+          "Credits": "143.4711940",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 9025.126678466797
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 500,
+        "cheaper": 84,
+        "same_cost": 400,
+        "more_expensive": 15,
+        "cost_unknown": 1
+      },
+      "auto_less_than_Sol_percent": "62.77001595164517429518183090",
+      "auto_less_than_Luna_percent": "3.961587364456986016777564216",
+      "auto_less_than_Luna_Credits": "5.9181910"
+    },
+    {
+      "batch": 3,
+      "source_id": "orchestrator-allocation-5000-batch-003",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "352.99688",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 16,
+          "Credits": "116.9882525",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "111.78289",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 48700.58291435242
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 12,
+          "Credits": "111.7947270",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 9060.080109357834
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 498,
+        "same_cost": 400,
+        "cheaper": 91,
+        "more_expensive": 9,
+        "NEITHER": 2
+      },
+      "auto_less_than_Sol_percent": "68.32982574803494013884768613",
+      "auto_less_than_Luna_percent": "4.439356421705675106139396347",
+      "auto_less_than_Luna_Credits": "5.1935255"
+    },
+    {
+      "batch": 4,
+      "source_id": "orchestrator-allocation-5000-batch-004",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "355.12869",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 18,
+          "Credits": "120.5927635",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "113.72931",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 47333.28664851189
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 15,
+          "Credits": "115.6914595",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 9022.588460683823
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 500,
+        "same_cost": 400,
+        "cheaper": 94,
+        "more_expensive": 6
+      },
+      "auto_less_than_Sol_percent": "67.42266599186903204018802311",
+      "auto_less_than_Luna_percent": "4.064343379940870166724390556",
+      "auto_less_than_Luna_Credits": "4.9013040"
+    }
+  ],
+  "actual_invoice": null,
+  "electricity": null,
+  "end_to_end_production_chat_savings": null,
+  "separate_research_preparation_monitoring_reporting": true,
+  "quality_metric": "Adopted data exact match, not a full independent prose equivalence audit",
+  "source_commit": "57214fe4ea1c55a1564fc69f759a306a84dea8dc",
+  "source_sha256_normalized_json": "7dcc20215776c5a99f5130ccee6be61ed2bc1fd8636392eae849da9aec37d921"
+}
