@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "orchestrator-local",
-  "version": "0.7.2",
-  "description": "CSV/JSONの作業や小規模コード案をローカルGemmaへ分担し、会話側の確認と必要な差分修正で保存します。",
+  "version": "0.8.0",
+  "description": "品質と確認・修復込み費用の実測知識を参照し、Sol・Luna・Gemmaへ分担して成果物を仕上げます。",
   "skills": "./skills/"
 }

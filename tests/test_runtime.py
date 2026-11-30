@@ -128,7 +128,8 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
     async def test_stdio_generation_reconnect_patch_and_amend(self):
         before=Backend.calls
         async with client(self.config) as s:
-            tools=await s.list_tools();self.assertEqual(len(tools.tools),10)
+            tools=await s.list_tools()
+            self.assertIn('start_job', {tool.name for tool in tools.tools})
             a=await call(s,'start_job',request_key='one',request='資料を集計する',inputs={'scenario':'normal'},csv_exports=EXPORTS)
             duplicate=await call(s,'start_job',request_key='one',request='資料を集計する',inputs={'scenario':'normal'},csv_exports=EXPORTS)
             self.assertEqual(a['id'],duplicate['id']);self.assertTrue(duplicate['reused'])
@@ -188,6 +189,10 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
             for scenario in ['invalid','http_error']:
                 a=await call(s,'start_job',request_key=scenario,request='集計する',inputs={'scenario':scenario})
                 r=await self.ready(s,a['id']);self.assertEqual(r['state'],'FAILED')
+                if scenario == 'invalid':
+                    self.assertEqual(r['usage']['eval_count'], 40)
+                else:
+                    self.assertIsNone(r['usage'])
                 bad=await s.call_tool('finalize_job',arguments={'job_id':a['id'],'candidate_hash':'x'})
                 self.assertTrue(bad.isError)
         self.assertEqual(Backend.calls-before,2)

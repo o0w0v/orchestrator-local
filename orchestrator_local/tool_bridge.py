@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .core import UserError,parse
 
-TOOLS={'local_status','route_task','read_input','start_job','start_code_job','get_job','cancel_job',
+TOOLS={'local_status','get_routing_knowledge','route_task','read_input','start_job','start_code_job','start_luna_job','get_job','cancel_job',
        'finalize_job','amend_result','save_direct_result'}
 
 

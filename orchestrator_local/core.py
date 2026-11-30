@@ -22,6 +22,7 @@ PACKAGE_ROOT = Path(__file__).resolve().parent.parent
 LIVE = {"QUEUED", "RUNNING"}
 PROMPT = "依頼と元資料に照らし、使えるならACCEPTだけ返す。利用に支障のある誤りがあれば、箇所と影響を短く示し、直せるなら差分だけ返す。依頼にない要件・表現改善・採点表は追加しない。"
 DEFAULT_DATA_SCHEMA = {"type": "object"}
+LUNA_INPUT_LIMIT_BYTES = 24_000
 
 
 class UserError(ValueError):
@@ -224,7 +225,7 @@ class Store:
             row = db.execute('SELECT enabled,changed FROM local_control WHERE id=1').fetchone()
             if row is None or row['enabled'] not in (0, 1):
                 raise UserError('ローカル分担の設定を読み取れません。生成せず停止します')
-            counts = dict(db.execute("SELECT state,COUNT(*) FROM jobs WHERE executor='gemma' AND state IN ('QUEUED','RUNNING') GROUP BY state").fetchall())
+            counts = dict(db.execute("SELECT state,COUNT(*) FROM jobs WHERE executor IN ('gemma','luna') AND state IN ('QUEUED','RUNNING') GROUP BY state").fetchall())
         return {'enabled': bool(row['enabled']), 'changed': row['changed'],
                 'running': counts.get('RUNNING', 0), 'queued': counts.get('QUEUED', 0)}
 
@@ -274,7 +275,7 @@ class Store:
         return dict(row)
 
     def create(self, request_key, request, inputs=None, input_paths=None, data_schema=None, exports=None, executor="gemma",
-               code_paths=None):
+               code_paths=None, worker_pid=None):
         if not isinstance(request_key, str) or not 1 <= len(request_key) <= 128 or not request.strip():
             raise UserError("空でないrequest_keyと元依頼が必要です")
         if len(input_paths or []) > 8:
@@ -287,8 +288,15 @@ class Store:
             if data_schema is not None or exports:
                 raise UserError('コード案ではCSVや別のdata_schemaを指定しません')
             payload.update(work_type='code',code_paths=source_paths(code_paths),schema=artifact_schema(code_schema(code_paths)))
+        return self.create_from_payload(request_key, payload, executor, worker_pid)
+
+    def create_from_payload(self, request_key, payload, executor, worker_pid=None):
         raw = packed(payload)
-        if len(raw.encode("utf-8")) + self.settings["options"]["num_predict"] + 4096 > self.settings["options"]["num_ctx"]:
+        size = len(raw.encode("utf-8"))
+        if executor == 'luna':
+            if size > LUNA_INPUT_LIMIT_BYTES:
+                raise UserError('Lunaへの入力が24KBを超えます。対象を分割してください')
+        elif size + self.settings["options"]["num_predict"] + 4096 > self.settings["options"]["num_ctx"]:
             raise UserError("入力がLocal上限を超えます。切り捨てずに対象を分割するか直接処理してください")
         fingerprint = sha({"payload":payload, "executor":executor})
         with self.transaction() as db:
@@ -297,14 +305,14 @@ class Store:
                 if old["payload_hash"] != fingerprint:
                     raise UserError("同じrequest_keyに別の入力は使えません")
                 return dict(old), False
-            if executor == 'gemma' and not db.execute('SELECT enabled FROM local_control WHERE id=1').fetchone()[0]:
+            if executor in {'gemma', 'luna'} and not db.execute('SELECT enabled FROM local_control WHERE id=1').fetchone()[0]:
                 raise UserError('ローカル分担はOFFです。通常のCodexで処理するか、画面でONにしてください')
             if db.execute("SELECT COUNT(*) FROM jobs WHERE state IN ('QUEUED','RUNNING')").fetchone()[0] >= 8:
                 raise UserError("待ちジョブが多いため、完了後に依頼してください")
             job_id = uuid.uuid4().hex
             ts = time.time()
-            db.execute("INSERT INTO jobs(id,request_key,payload_hash,payload,state,created,updated,phase,executor) VALUES(?,?,?,?,?,?,?,?,?)",
-                       (job_id,request_key,fingerprint,raw,"QUEUED",ts,ts,"待機中",executor))
+            db.execute("INSERT INTO jobs(id,request_key,payload_hash,payload,state,created,updated,phase,executor,worker_pid) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                       (job_id,request_key,fingerprint,raw,"QUEUED",ts,ts,"待機中",executor,worker_pid))
             folder = self.root / "jobs" / job_id
             folder.mkdir()
             (folder / "request.json").write_text(raw + "\n",encoding="utf-8")
@@ -322,7 +330,7 @@ class Store:
     def claim(self, job_id):
         with self.transaction() as db:
             row = self.get(job_id, db)
-            if row['executor'] == 'gemma' and not db.execute('SELECT enabled FROM local_control WHERE id=1').fetchone()[0]:
+            if row['executor'] in {'gemma', 'luna'} and not db.execute('SELECT enabled FROM local_control WHERE id=1').fetchone()[0]:
                 return False
             if row["cancel"] or row["state"] != "QUEUED":
                 return False
