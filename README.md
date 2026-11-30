@@ -4,6 +4,8 @@ ONにして、いつものチャットで依頼します。Lunaが蓄積した�
 
 0.8.0は、確認・修復・Solへの引き取りまで含めた実測知識を同梱します。振り分け結果には使った知識の版が残ります。[担当の選び方と実験結果](docs/ROUTING_KNOWLEDGE_JA.md)を確認できます。
 
+[図で読む削減効果とMCPのフロー](説明資料/README.md)も公開しています。
+
 Lunaは既存ChatGPTログイン済みCodex CLIを使い、振り分けにもCloud消費があります。会話モデルがSolならSolが軽い最終確認を行います。別の確認AIを追加したり、任意の会話をSolへ切り替えたりする機能ではありません。接続・ON/OFF・条件共有・測定根拠は[自動分担の説明](docs/ROUTING_JA.md)を参照してください。
 
 [Windows版0.8.0をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0)も公開しています。
