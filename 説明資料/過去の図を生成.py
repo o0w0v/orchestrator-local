@@ -54,7 +54,7 @@ def draw_panel(panel, font_path, data_hash, token_mode=False):
     draw = ImageDraw.Draw(image)
     write(draw, (65, 38), panel['title'], font(font_path, 41))
     write(draw, (65, 106), panel['subtitle'], font(font_path, 25), MUTED)
-    write(draw, (65, 150), '2026-11-30｜原記録の比較用小計。試験間の率・件数は合算しない。', font(font_path, 23), MUTED)
+    write(draw, (65, 150), '2026-11-30｜各段の条件を明記。第1〜第4バッチの合算は、累計2,000課題の主図に掲載。', font(font_path, 23), MUTED)
     ratios = [Decimal(a['baseline_index']) for s in panel['studies'] for a in s['alternatives']]
     axis_max = max(Decimal(100), (max(ratios) / 25).to_integral_value(rounding=ROUND_CEILING) * 25)
     # A modest right margin makes the endpoint and its label readable.

@@ -1,6 +1,7 @@
 {
   "as_of_jst": "2026-11-30",
-  "purpose": "比較可能な過去試験の範囲別表示。試験間の率・件数をpoolしない。",
+  "purpose": "比較可能な過去試験の範囲別表示。共通4方式の第1〜第4バッチは累計2000課題.jsonへ合算し、その他の異質な試験は混合しない。",
+  "completed_batches_aggregate": "累計2000課題.json",
   "cost_basis": "各試験のnative reported usageを当時固定したStandardレートで換算した比較用小計。実請求ではない。",
   "includes": "各比較範囲に実施した振り分け・相談設計・作成・確認・修復・fallback。工程限定比較は別図。",
   "excludes_from_operating": "研究用準備・監視・分析・報告および研究目的の独立監査。実支出を0とはしない。",
