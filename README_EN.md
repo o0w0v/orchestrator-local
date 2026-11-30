@@ -1,8 +1,10 @@
-# Orchestrator Local 0.7.2 — Delegation from your usual chat
+# Orchestrator Local 0.8.0 — Delegation from your usual chat
 
-With local delegation ON in a connected desktop chat, Luna briefly routes suitable deliverable work to Gemma or keeps it in the conversation. The current conversation performs the final lightweight review and necessary patches; it does not add another cloud reviewer or silently change the conversation model to Sol. Luna uses an existing ChatGPT-signed-in Codex CLI and consumes Cloud usage. OFF and per-request opt-out bypass both routing and new local generation.
+With delegation ON, Luna uses the bundled empirical guidance to choose conversation-side work, Luna data generation or local Gemma generation. The current conversation reviews the candidate and makes necessary repairs. Luna uses an existing ChatGPT-signed-in Codex CLI and consumes Cloud usage. OFF and per-request opt-out bypass new delegated work.
 
-Download the [Windows 0.7.2 installer](https://github.com/o0w0v/orchestrator-local/releases/download/v0.7.2/OrchestratorLocal-0.7.2-Setup.exe). See [release assets and checksums](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.7.2), and [workflow, shared contracts, and evidence](docs/ROUTING_JA.md).
+Version 0.8.0 includes versioned evidence covering quality and Cloud usage through review, repair and fallback. Routing results record the knowledge version and hash. See the [task allocation evidence](docs/ROUTING_KNOWLEDGE_JA.md).
+
+Download the [Windows 0.8.0 installer](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe). See [release assets and checksums](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0), and [workflow, shared contracts, and evidence](docs/ROUTING_JA.md).
 
 > Keep asking your usual AI as before. Share some of the work with an AI on your PC to reduce Cloud AI consumption.
 
@@ -30,9 +32,9 @@ When custom MCP tools are unavailable in a conversation with shell access, the i
 
 ## Windows desktop download
 
-Download and open the [Windows installer](https://github.com/o0w0v/orchestrator-local/releases/download/v0.7.2/OrchestratorLocal-0.7.2-Setup.exe), then follow the Next buttons. Python is bundled and administrator rights are not needed. Existing Ollama and Gemma4:26b are required; Luna routing also needs an existing ChatGPT-signed-in Codex CLI. Models and the CLI are not downloaded automatically.
+Download and open the [Windows installer](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe), then follow the Next buttons. Python is bundled and administrator rights are not needed. Existing Ollama and Gemma4:26b are required; Luna routing also needs an existing ChatGPT-signed-in Codex CLI. Models and the CLI are not downloaded automatically.
 
-The guided setup detects the previous registered installation, preserves its data/model paths and Startup preference, backs up settings, and updates the Codex connection. It refuses to overwrite custom Skills or interrupt active jobs. Restart the Orchestrator Local MCP connection in desktop settings and open a new chat; restart the app if needed. Then use the large central power control from the Start menu: a green ring and ON text mean enabled; a gray ring and OFF text mean disabled. Enter and Space also activate the focused control. Initial delegation is OFF. Turning OFF bypasses new Luna routing and blocks new and queued local starts; running work may finish. The Skill stays registered, and a request not to use local work takes priority even while ON. Details holds optional settings/history. See the [GUI guide](docs/GUI_JA.md) and [unsigned preview release](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.7.2). A portable ZIP remains available.
+The guided setup detects the previous registered installation, preserves its data/model paths and Startup preference, backs up settings, and updates the Codex connection. It refuses to overwrite custom Skills or interrupt active jobs. Restart the Orchestrator Local MCP connection in desktop settings and open a new chat; restart the app if needed. Then use the large central power control from the Start menu: a green ring and ON text mean enabled; a gray ring and OFF text mean disabled. Enter and Space also activate the focused control. Initial delegation is OFF. Turning OFF bypasses new Luna routing and blocks new and queued local starts; running work may finish. The Skill stays registered, and a request not to use local work takes priority even while ON. Details holds optional settings/history. See the [GUI guide](docs/GUI_JA.md) and [unsigned preview release](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0). A portable ZIP remains available.
 
 ## Source installation
 

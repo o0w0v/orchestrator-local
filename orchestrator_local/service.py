@@ -44,7 +44,7 @@ async def serve(settings):
     async def heartbeat():
         while not stop.exists():
             temp=runtime/f'.service-{os.getpid()}.tmp'
-            temp.write_text(packed({'pid':os.getpid(),'started':started,'heartbeat':time.time(),'config':settings['config_path'],'control_version':1,'capabilities':['data','code']}),encoding='utf8')
+            temp.write_text(packed({'pid':os.getpid(),'started':started,'heartbeat':time.time(),'config':settings['config_path'],'control_version':1,'capabilities':['data','code','luna_data']}),encoding='utf8')
             os.replace(temp,runtime/'service.json')
             await asyncio.sleep(1)
         if active is not None:
@@ -62,7 +62,7 @@ async def serve(settings):
                 await asyncio.sleep(.2)
                 continue
             with store.connection() as db:
-                row=db.execute("SELECT id FROM jobs WHERE state='QUEUED' AND executor='gemma' ORDER BY created,id LIMIT 1").fetchone()
+                row=db.execute("SELECT id FROM jobs WHERE state='QUEUED' AND executor IN ('gemma','luna') ORDER BY created,id LIMIT 1").fetchone()
             if row is None:
                 reap_interrupted(store)
                 await asyncio.sleep(.2);continue

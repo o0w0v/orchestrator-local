@@ -36,7 +36,8 @@ async def check(folder):
     resources=folder/'_internal'
     assert (resources/'docs/ROUTING_JA.md').is_file()
     assert (resources/'DESIGN_JA.md').is_file()
-    assert 'MCPの10ツール' in (resources/'README.md').read_text(encoding='utf8')
+    assert 'MCPの12ツール' in (resources/'README.md').read_text(encoding='utf8')
+    assert (resources/'orchestrator_local/routing_knowledge.json').is_file()
     backend = ThreadingHTTPServer(('127.0.0.1', 0), Backend)
     thread = threading.Thread(target=backend.serve_forever, daemon=True); thread.start()
     try:
@@ -67,7 +68,11 @@ async def check(folder):
                         async with stdio_client(params, errlog=errlog) as (r, w):
                             async with ClientSession(r, w) as session:
                                 await session.initialize()
-                                assert len((await session.list_tools()).tools) == 10
+                                tools = await session.list_tools()
+                                assert len(tools.tools) == 12
+                                knowledge = await call(session, 'get_routing_knowledge', family='NESTED_TRANSFORM')
+                                assert knowledge['knowledge']['completed_allocation_tasks'] == 2000
+                                assert len(knowledge['studies']) == 4
                                 status = await call(session, 'local_status')
                                 assert not status['local_dispatch']['enabled'] and status['service']['ready']
                                 routed = await call(session, 'route_task', request_key='off-routing', request='開始しない')
@@ -137,7 +142,8 @@ async def check(folder):
                     assert manifest['files']['source/src/add.js']==hashlib.sha256(source.read_bytes()).hexdigest()
                     assert Backend.calls == before + 2
                     return {'result': 'PASS', 'standalone_exes': True, 'python_removed_from_child_PATH': True,
-                            'mcp_tools': 10, 'fake_generations': 2, 'real_model_calls': 0,
+                            'mcp_tools': len(tools.tools), 'routing_knowledge': knowledge['knowledge'],
+                            'fake_generations': 2, 'real_model_calls': 0,
                             'gui': ui_state, 'temporary_registration_and_startup': True,
                             'singleton_start': True, 'review_and_save': True, 'default_off': True,
                             'hot_off_blocks_existing_mcp': True, 'compact_home': True,

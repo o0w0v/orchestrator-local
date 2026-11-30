@@ -26,7 +26,7 @@ flowchart TD
 
 Luna lowは最初の振り分けだけを担当する。独立したCloud Reviewerは追加しない。会話側のモデルは利用者がアプリで選んだモデルなので、プログラムがその会話をSolへ切り替えるものではない。会話側がSolならSolが軽い確認を行う。
 
-`core.py`が入力制限・JSON/schema検証・差分・保存、`server.py`がMCPの10ツール、`service.py`が一重起動とジョブ実行、`worker.py`がOllama接続と中止を担当する。Local候補にshell・ファイル操作・tool実行権限は渡さない。
+`core.py`が入力制限・JSON/schema検証・差分・保存、`server.py`がMCPの12ツール、`service.py`が一重起動とジョブ実行、`worker.py`がOllama接続と中止を担当する。Local候補にshell・ファイル操作・tool実行権限は渡さない。
 
 `routing.py`は既存のChatGPTログイン済みCLIでLuna lowを1回呼ぶ。外側の自動retryやツール実行はせず、元入力・応答・usage metadataを保全する。既存SQLiteの`routing_records`に同じ依頼キーの処理を記録し、再接続でも二重に振り分けない。失敗・中断・過大な入力は通常処理へ戻し、未計測消費を0にしない。OFFと会話での利用辞退はLunaも呼ばない。詳しい条件と測定の限界は[自動分担の説明](docs/ROUTING_JA.md)を参照。
 

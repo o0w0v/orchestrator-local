@@ -6,6 +6,7 @@ resources = [(str(root / name), name) for name in ['skills', 'examples', 'docs']
 resources += [(str(root / name), '.') for name in ['LICENSE', 'README.md', 'README_EN.md', 'DESIGN_JA.md', 'VALIDATION.md']]
 resources += [(str(root / 'build-resources/licenses'), 'licenses'),
               (str(root / 'build-resources/THIRD_PARTY_NOTICES.txt'), '.')]
+resources += [(str(root / 'orchestrator_local/routing_knowledge.json'), 'orchestrator_local')]
 gui = Analysis([str(root / 'desktop_entry.py')], pathex=[str(root)], datas=resources,
                hiddenimports=['win32com.client', 'pythoncom'], excludes=['pytest', 'unittest'])
 runtime = Analysis([str(root / 'runtime_entry.py')], pathex=[str(root)],

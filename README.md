@@ -1,10 +1,12 @@
-# Orchestrator Local 0.7.2 — チャットから使う自動分担
+# Orchestrator Local 0.8.0 — チャットから使う自動分担
 
-ONにして、いつものチャットで依頼します。対応する作業をLunaが短く振り分け、向いている部分をPC内のGemmaへ渡し、会話側が確認して結果を返します。毎回Skill名やモデル名を指定する必要はありません。小さい仕事は通常処理、使える成果物はそのまま採用し、必要な箇所だけ直します。
+ONにして、いつものチャットで依頼します。Lunaが蓄積した実験結果を参照し、会話側で処理するか、LunaまたはPC内のGemmaに作成を任せるかを決めます。会話側が確認して結果を返します。小さい仕事は通常処理、使える成果物はそのまま採用し、必要な箇所だけ直します。
+
+0.8.0は、確認・修復・Solへの引き取りまで含めた実測知識を同梱します。振り分け結果には使った知識の版が残ります。[担当の選び方と実験結果](docs/ROUTING_KNOWLEDGE_JA.md)を確認できます。
 
 Lunaは既存ChatGPTログイン済みCodex CLIを使い、振り分けにもCloud消費があります。会話モデルがSolならSolが軽い最終確認を行います。別の確認AIを追加したり、任意の会話をSolへ切り替えたりする機能ではありません。接続・ON/OFF・条件共有・測定根拠は[自動分担の説明](docs/ROUTING_JA.md)を参照してください。
 
-[Windows版0.7.2をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.7.2/OrchestratorLocal-0.7.2-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.7.2)も公開しています。
+[Windows版0.8.0をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0)も公開しています。
 
 > いつものAIへの頼み方はそのまま。作業の一部をPC内のAIに分担させ、クラウドAIの消費を抑えることを目指します。
 
@@ -36,7 +38,7 @@ Windowsで、既存Ollamaの`gemma4:26b`を実行できるPCが対象。GUI配�
 
 ## Windowsで始める
 
-[インストーラをダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.7.2/OrchestratorLocal-0.7.2-Setup.exe)して開き、案内に沿って「次へ」で進めてください。管理者権限やPythonの手動導入は不要です。既存のOllamaとGemma4:26b、Luna振り分けにはChatGPTログイン済みCodex CLIが必要です。
+[インストーラをダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe)して開き、案内に沿って「次へ」で進めてください。管理者権限やPythonの手動導入は不要です。既存のOllamaとGemma4:26b、Luna振り分けにはChatGPTログイン済みCodex CLIが必要です。
 
 1. 検出した保存先・Ollamaを確認し、「インストールする」を押します。
 2. デスクトップの設定でOrchestrator LocalのMCP接続を再起動し、新しい会話を開きます。必要ならアプリを再起動します。
@@ -53,7 +55,7 @@ Windowsで、既存Ollamaの`gemma4:26b`を実行できるPCが対象。GUI配�
 
 ON/OFFは再起動なしで反映します。進行中の作業は継続し、待機中は次にONにするまで保留します。同じ保存先を使う会話で共通です。Skill登録は残ります。
 
-詳しい[使い方と更新](docs/GUI_JA.md)、[リリースとSHA-256](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.7.2)も参照してください。手動配置向けのZIPも残しています。Windows版は未署名の初期版です。
+詳しい[使い方と更新](docs/GUI_JA.md)、[リリースとSHA-256](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0)も参照してください。手動配置向けのZIPも残しています。Windows版は未署名の初期版です。
 
 ## ソースから導入する
 
@@ -146,7 +148,7 @@ Gemmaは既存digest・native thinking・ctx65536/output32768・seed/samplingを
 
 ## 実装と確認
 
-`orchestrator_local/core.py`がジョブ・入力・差分・保存、`routing.py`がLunaの一度限りの振り分け、`service.py`が独立した実行サービス、`worker.py`がOllama生成と中止、`server.py`がMCPの10ツール、`tool_bridge.py`が同じハンドラを呼ぶ補助経路。Skillは`skills/orchestrator-local/SKILL.md`。
+`orchestrator_local/core.py`がジョブ・入力・差分・保存、`routing.py`がLunaの一度限りの振り分け、`service.py`が独立した実行サービス、`worker.py`がOllama生成と中止、`server.py`がMCPの12ツール、`tool_bridge.py`が同じハンドラを呼ぶ補助経路。Skillは`skills/orchestrator-local/SKILL.md`。
 
 テストは偽Ollamaを用いたstdio MCP→worker→確認・保存、再接続、二重依頼、中止、失敗、パス制限、差分原子性を確認する。実モデルの接続確認は別に小さい1件を使い、実験用100件は再実行しない。
 
