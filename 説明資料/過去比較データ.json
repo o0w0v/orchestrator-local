@@ -1,0 +1,1304 @@
+{
+  "as_of_jst": "2026-11-30",
+  "purpose": "比較可能な過去試験の範囲別表示。試験間の率・件数をpoolしない。",
+  "cost_basis": "各試験のnative reported usageを当時固定したStandardレートで換算した比較用小計。実請求ではない。",
+  "includes": "各比較範囲に実施した振り分け・相談設計・作成・確認・修復・fallback。工程限定比較は別図。",
+  "excludes_from_operating": "研究用準備・監視・分析・報告および研究目的の独立監査。実支出を0とはしない。",
+  "actual_invoice_reduction_percent": null,
+  "electricity_cost": null,
+  "pooled_reduction_percent": null,
+  "panels": [
+    {
+      "slug": "03_過去比較_初期業務",
+      "title": "初期の業務委任：安くならない例も含む",
+      "subtitle": "同じ課題内の基準方式＝100。基準の設計・確認工程が異なる試験は別段で表示。",
+      "studies": [
+        {
+          "id": "UB20",
+          "label": "手順未整理の業務",
+          "tasks": 20,
+          "baseline": {
+            "label": "Sol計画・実行・独立確認",
+            "Credits": "69.99399",
+            "quality": "データ20/20",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Sol整理→複数Local→Sol",
+              "Credits": "55.04098",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "78.63672295292781565960163151",
+              "subtotal_reduction_percent": "21.36327704707218434039836849"
+            },
+            {
+              "label": "Sol整理→Gemmaのみ→Sol",
+              "Credits": "55.31062",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "79.02195602793897018872620349",
+              "subtotal_reduction_percent": "20.97804397206102981127379651"
+            }
+          ],
+          "comparison_kind": "一部再利用を含む比較",
+          "quality_metric": "データ正解",
+          "note": "共通確認・計画・独立確認込み。Gemma限定条件は旧17件再利用＋3件追加。通常Solへの一括依頼とは異なる。",
+          "flags": [
+            "候補・共通工程の一部再利用",
+            "基準にも計画・独立確認あり"
+          ],
+          "sources": [
+            {
+              "path": "unstructured-business-20-20261028/revision002/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "03a2bf7c4df64ea177e4bda5e9c23f865b9a7aa4fc071d529dca213afc0cea13"
+            },
+            {
+              "path": "sol-gemma-only-20-20261029/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "7a81dc51cffcfd89040d2da13b68509fc37c8b1d005d759609ff4370e9bad19b"
+            }
+          ]
+        },
+        {
+          "id": "QC20",
+          "label": "Lunaで整理する業務委任",
+          "tasks": 20,
+          "baseline": {
+            "label": "Sol実行＋独立Sol確認",
+            "Credits": "31.38868",
+            "quality": "データ20/20",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna整理→Gemma→Sol",
+              "Credits": "16.7851495",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "53.47516843651915276462724778",
+              "subtotal_reduction_percent": "46.52483156348084723537275222"
+            },
+            {
+              "label": "Local整理→Gemma→Sol",
+              "Credits": "18.38004",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "58.55626933021713560430065871",
+              "subtotal_reduction_percent": "41.44373066978286439569934129"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "この基準はSol実作業16.60040＋独立確認14.78828。次の段は同じ課題で確認を追加しない通常Solと比較。",
+          "flags": [
+            "QC20の同じ20入力",
+            "基準にも独立確認あり"
+          ],
+          "sources": [
+            {
+              "path": "quality-cost-pilot-20261029/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "390f606c9f7329dfa403ab38f124aac2c5cda303eda046fdd4bb3bdf82eaa525"
+            }
+          ]
+        },
+        {
+          "id": "QC20-NATURAL",
+          "label": "同じ業務を通常Solへ一括依頼",
+          "tasks": 20,
+          "baseline": {
+            "label": "通常Sol・独立確認なし",
+            "Credits": "14.76715",
+            "quality": "データ20/20",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna整理→Gemma→Sol",
+              "Credits": "16.7851495",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "113.6654635457755897380334052",
+              "subtotal_reduction_percent": "-13.6654635457755897380334052"
+            },
+            {
+              "label": "Local整理→Gemma→Sol",
+              "Credits": "18.38004",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "124.4657229052322215187087556",
+              "subtotal_reduction_percent": "-24.4657229052322215187087556"
+            }
+          ],
+          "comparison_kind": "同じ課題・過去対照再利用",
+          "quality_metric": "データ正解",
+          "note": "QC20と同じ入力。通常Solのみ追加測定、分担側は旧測定を全額配賦。通常依頼の文言・任意tool条件・時刻も異なる。",
+          "flags": [
+            "QC20の同じ20入力",
+            "歴史的対照"
+          ],
+          "sources": [
+            {
+              "path": "sol-natural-20-20261030/publication/public/benchmarks/workflow-comparisons/2026-10-30-sol-natural-20/COMPARISON.json",
+              "sha256": "06164e2ece2cc7046397ccf6a3a8ff0fd7d4de634e5665b36d10c90bdc46e302"
+            }
+          ]
+        },
+        {
+          "id": "LD6",
+          "label": "24・48明細の大きな成果物",
+          "tasks": 6,
+          "baseline": {
+            "label": "通常Sol",
+            "Credits": "10.55983",
+            "quality": "正解採用6/6",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Gemma→Sol採否確認",
+              "Credits": "11.37956",
+              "quality": "正解採用5/6・未解決1",
+              "quality_warning": true,
+              "baseline_index": "107.7627196649946069207553531",
+              "subtotal_reduction_percent": "-7.7627196649946069207553531"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "誤答1件をSolが拒否。追加修復・fallbackなしで未解決1件を残す。長い成果物だけでは節約できなかった。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "large-deliverable-6-20261031/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "5ba9f83e62bcd8cec29b49650f82f6a2542b752d22d01226feef424bdd7066e9"
+            }
+          ]
+        },
+        {
+          "id": "WC10",
+          "label": "短い依頼書を作って委任",
+          "tasks": 10,
+          "baseline": {
+            "label": "通常Sol",
+            "Credits": "9.15776",
+            "quality": "データ10/10",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Sol依頼書→Gemma→Luna",
+              "Credits": "23.3564260",
+              "quality": "データ10/10",
+              "quality_warning": false,
+              "baseline_index": "255.0451857222726955063246908",
+              "subtotal_reduction_percent": "-155.0451857222726955063246908"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "依頼書・確認・修正・実際のSol引き取り4件を含む。後段の研究監査は合否を問わず運用費から除外。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "work-contract-10-20261101/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "b64bd3cc9c32455acf38d3fe4617124fc49e44697b2f73f486c96e532da728c5"
+            }
+          ]
+        },
+        {
+          "id": "NH1",
+          "label": "相談の原文を渡す予備1件",
+          "tasks": 1,
+          "baseline": {
+            "label": "相談したSolが続行",
+            "Credits": "3.90196",
+            "quality": "CSV一致・監査合格",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "原文→Luna→Gemma→Luna",
+              "Credits": "1.5211840",
+              "quality": "CSV一致・監査合格",
+              "quality_warning": false,
+              "baseline_index": "38.98512542414581389865606003",
+              "subtotal_reduction_percent": "61.01487457585418610134393997"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "CSV一致と研究監査",
+          "note": "相談・設計費込み。1件の予備試験で共有文の情報量・精密さは同一ではない。",
+          "flags": [
+            "予備1件"
+          ],
+          "sources": [
+            {
+              "path": "natural-handoff-1-20261101/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "e2c29aef0b9744c41e3a4e89cbfe504aa9976f77a133d1aacd6a2380421b2514"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "04_過去比較_相談と軽い確認",
+      "title": "相談の引継ぎから、軽いSol確認へ",
+      "subtitle": "各試験の通常Sol＝100。安さとともに、誤採用・文章評価の留保も表示。",
+      "studies": [
+        {
+          "id": "NH100",
+          "label": "自然な設計の引継ぎ",
+          "tasks": 100,
+          "baseline": {
+            "label": "相談したSolが続行",
+            "Credits": "244.90224",
+            "quality": "データ100/100",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna→Gemma→Luna",
+              "Credits": "130.3025645",
+              "quality": "データ100/100・文面留保",
+              "quality_warning": true,
+              "baseline_index": "53.20595046415255328003533165",
+              "subtotal_reduction_percent": "46.79404953584744671996466835"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "当時の厳格な監査合格は96対77だが、監査入力に実施承認が欠落。確定品質差としない。文面の実誤りも残り、現行基準と率を比較しない。",
+          "flags": [
+            "監査入力の不備あり",
+            "文面の同等性未確認"
+          ],
+          "sources": [
+            {
+              "path": "natural-handoff-100-20261101/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "6874c2eef06b817a3ee1c77be7211c17d64249fdc01a7c54775ea9ece47bb8b8"
+            },
+            {
+              "path": "natural-handoff-100-20261101/COMPLETION_REVIEW_JA.md",
+              "sha256": "66633d11aba6c93c901184e1a09e5a3d977ef3290a06c34f3e45ccb7c1f96f70"
+            }
+          ]
+        },
+        {
+          "id": "NH3-100",
+          "label": "実務基準を固定した3方式",
+          "tasks": 100,
+          "baseline": {
+            "label": "相談したSolが続行",
+            "Credits": "245.43587",
+            "quality": "データ100・実務100/100",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Terra→Gemma→Terra",
+              "Credits": "160.577185",
+              "quality": "データ98・実務98/100",
+              "quality_warning": true,
+              "baseline_index": "65.42531252664901833623585664",
+              "subtotal_reduction_percent": "34.57468747335098166376414336"
+            },
+            {
+              "label": "Luna→Gemma→Luna",
+              "Credits": "113.1322765",
+              "quality": "データ97・実務96/100",
+              "quality_warning": true,
+              "baseline_index": "46.09443456655296554656008513",
+              "subtotal_reduction_percent": "53.90556543344703445343991487"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解と研究監査上の実務採用可能",
+          "note": "前段NH100とは入力・実務品質基準が異なる。実務採用可能はデータ一致かつ独立研究監査合格。研究監査後の修復はしない。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "natural-handoff-three-arm-100-20261102/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "7e11fec465be286b25e3e402f5f8faf818f171bb7cea1c2bdfe8943ce5fb1323"
+            }
+          ]
+        },
+        {
+          "id": "PR100",
+          "label": "部分修正を採用する短い確認",
+          "tasks": 100,
+          "baseline": {
+            "label": "相談したSolが続行",
+            "Credits": "181.64328",
+            "quality": "正解採用100/100",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Gemma→短いSol確認",
+              "Credits": "122.10496",
+              "quality": "正解採用100/100",
+              "quality_warning": false,
+              "baseline_index": "67.22239325341405418356241971",
+              "subtotal_reduction_percent": "32.77760674658594581643758029"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "共有相談・small14件のSol直行込み。88件原物採用、12件部分修正。内部再送・容量失敗に未計測消費があり、厳密な総費用削減率は不明。",
+          "flags": [
+            "未計測消費あり",
+            "small14件の物理実行を共有"
+          ],
+          "sources": [
+            {
+              "path": "practical-review-100-20261104-recovery-003/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "8f7f7f57c4dde29ec2c89e6146db811a0be23aa56aa9d5caee4e2125eae3607a"
+            }
+          ]
+        },
+        {
+          "id": "KR20",
+          "label": "Luna振り分け＋汎用の確認",
+          "tasks": 20,
+          "baseline": {
+            "label": "通常Sol",
+            "Credits": "25.36882",
+            "quality": "正解採用20/20",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna→Gemma→汎用Sol",
+              "Credits": "26.9029355",
+              "quality": "正解採用20/20",
+              "quality_warning": false,
+              "baseline_index": "106.0472481573837490273493209",
+              "subtotal_reduction_percent": "-6.0472481573837490273493209"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "8件Gemma・12件Sol直行。Gemma初稿は正しかったが、確認費が重く運用小計は増加。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "knowledge-routed-20-20261110-001/REPORT_JA.md",
+              "sha256": "420a78e2e20ff9c63ac8cde4db55c6e964e1ceaf2fa08b9bab547b5f8cdaa321"
+            }
+          ]
+        },
+        {
+          "id": "LC100",
+          "label": "軽い確認・新規100依頼",
+          "tasks": 100,
+          "baseline": {
+            "label": "通常Sol",
+            "Credits": "113.46470",
+            "quality": "最終データ100/100",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna→Gemma→軽いSol",
+              "Credits": "65.7669625",
+              "quality": "正解採用100/100",
+              "quality_warning": false,
+              "baseline_index": "57.96248745204455658896555493",
+              "subtotal_reduction_percent": "42.03751254795544341103444507"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "Sol直行31件を共有、異なる経路は69組。通常Solはデータ正解100、実行時採用99（Hostの保留1）。Luna17callに内部再送記録があり追加消費は未計測。",
+          "flags": [
+            "未計測消費あり",
+            "Sol直行31件を共有"
+          ],
+          "sources": [
+            {
+              "path": "light-review-prospective-100-20261110-001/REPORT_JA.md",
+              "sha256": "a0d3e6bd36a1f893dbe12c0ce103e2ef6aea7cb0d2f6fc9d96801e679be1d136"
+            }
+          ]
+        },
+        {
+          "id": "LC500",
+          "label": "軽い確認・新規500依頼",
+          "tasks": 500,
+          "baseline": {
+            "label": "通常Sol",
+            "Credits": "443.53593",
+            "quality": "正解採用500/500",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna→Gemma→軽いSol",
+              "Credits": "258.0112670",
+              "quality": "正解採用499/500",
+              "quality_warning": true,
+              "baseline_index": "58.17144667400451638720678165",
+              "subtotal_reduction_percent": "41.82855332599548361279321835"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "25型×20。Sol直行171件を共有、異なる経路329組。証跡の起点IDを含める仕様の曖昧さ1件が固定正解と不一致。",
+          "flags": [
+            "Sol直行171件を共有",
+            "固定正解と不一致1件"
+          ],
+          "sources": [
+            {
+              "path": "light-review-prospective-500-20261112-001/REPORT_JA.md",
+              "sha256": "f0b0fa1f4f584c48fedbf905847dcbd3c8f38a4614413abac9b129fbf96661ce"
+            },
+            {
+              "path": "light-review-prospective-500-20261112-001/ARM_TOKEN_ACCOUNTING.json",
+              "sha256": "e6142fd17a2d582d9917abb630827aeb2e7a457a5cffce3d77120a824541cacf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "05_過去比較_4方式と自動分担",
+      "title": "Luna＋Solを基準候補に、Gemmaの使い所を比較",
+      "subtitle": "各段のSol単独＝100。自動分担の追加効果は、本文でLuna＋Solとも比較。",
+      "studies": [
+        {
+          "id": "LW12",
+          "label": "Sol・Luna・Gemmaの4方式",
+          "tasks": 12,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "16.963480",
+            "quality": "データ12・条件12/12",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna単独",
+              "Credits": "0.9582755",
+              "quality": "データ12・条件11/12",
+              "quality_warning": true,
+              "baseline_index": "5.649050194889256213937234577",
+              "subtotal_reduction_percent": "94.35094980511074378606276542"
+            },
+            {
+              "label": "Luna＋軽いSol確認",
+              "Credits": "7.772206",
+              "quality": "データ12・条件12/12",
+              "quality_warning": false,
+              "baseline_index": "45.81728513253176824566657313",
+              "subtotal_reduction_percent": "54.18271486746823175433342687"
+            },
+            {
+              "label": "当時のGemma方式",
+              "Credits": "11.108598",
+              "quality": "データ12・条件12/12",
+              "quality_warning": false,
+              "baseline_index": "65.48537210525198838917486271",
+              "subtotal_reduction_percent": "34.51462789474801161082513729"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ一致と明示出力条件",
+          "note": "Luna単独1件は日本語指定に英文。Gemma方式はSol直行5件を共有し、Gemma委任7件。旧停止revisionは別標本と数えない。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "luna-worker-four-arm-20261119-002/REPORT_JA.md",
+              "sha256": "ed63d8452bae53e9a1edefe23554bd73f57446bc16f6dd6b52e390f918015ba3"
+            }
+          ]
+        },
+        {
+          "id": "LW100",
+          "label": "4方式・新規100課題",
+          "tasks": 100,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "97.257240",
+            "quality": "正解採用100/100",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna単独",
+              "Credits": "7.170908",
+              "quality": "正解採用97/100",
+              "quality_warning": true,
+              "baseline_index": "7.373135408736665774188122139",
+              "subtotal_reduction_percent": "92.62686459126333422581187786"
+            },
+            {
+              "label": "Luna＋軽いSol確認",
+              "Credits": "46.460918",
+              "quality": "正解採用100/100",
+              "quality_warning": false,
+              "baseline_index": "47.77116644478087184049228623",
+              "subtotal_reduction_percent": "52.22883355521912815950771377"
+            },
+            {
+              "label": "当時のGemma方式",
+              "Credits": "72.689816",
+              "quality": "正解採用100/100",
+              "quality_warning": false,
+              "baseline_index": "74.73974790977000786779472664",
+              "subtotal_reduction_percent": "25.26025209022999213220527336"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "Luna単独は誤採用3件。Gemma方式はSol直行56件を共有、Gemma委任44件。停止revisionを重複計上しない。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "luna-worker-four-arm-100-20261119-002/REPORT_JA.md",
+              "sha256": "aaf14002a06f7f769774bef62a7a9a508b58c1ce7bd30e220161ecb17a516bb8"
+            }
+          ]
+        },
+        {
+          "id": "OA500-1",
+          "label": "割り振り・第1バッチ",
+          "tasks": 500,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "386.06231",
+            "quality": "正解採用500/500",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna＋Sol確認",
+              "Credits": "167.6223680",
+              "quality": "正解採用499/500",
+              "quality_warning": true,
+              "baseline_index": "43.41847511610237217924743806",
+              "subtotal_reduction_percent": "56.58152488389762782075256194"
+            },
+            {
+              "label": "全件Gemma＋Sol確認",
+              "Credits": "140.03208",
+              "quality": "正解採用499/500",
+              "quality_warning": true,
+              "baseline_index": "36.27188574818401723804636614",
+              "subtotal_reduction_percent": "63.72811425181598276195363386"
+            },
+            {
+              "label": "型別の自動分担",
+              "Credits": "167.2455750",
+              "quality": "正解採用499/500",
+              "quality_warning": true,
+              "baseline_index": "43.32087610417085262739064065",
+              "subtotal_reduction_percent": "56.67912389582914737260935935",
+              "additional_cost_note": "Luna比0.22%減"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "第1バッチは3型ルール、第2〜第4は2型ルール。自動分担は既存経路の結果を選ぶ固定規則で、4方式の独立再生成ではない。",
+          "flags": [
+            "採用結果を共有する経路あり",
+            "未計測消費あり"
+          ],
+          "sources": [
+            {
+              "path": "routing-knowledge-20261130/app/orchestrator_local/routing_knowledge.json",
+              "sha256": "6fe6d68030025281b4dfeb94c8777dfa81d186d18f958dc4a3a5c16d1d35c0b3"
+            }
+          ],
+          "source_id": "orchestrator-allocation-5000-batch-001-recovery-003",
+          "AUTO_less_than_Luna_percent": "0.2247868255864277015821659315",
+          "uncertain_usage_tasks": {
+            "A": 2,
+            "L": 1,
+            "G": 1,
+            "AUTO": 2
+          }
+        },
+        {
+          "id": "OA500-2",
+          "label": "割り振り・第2バッチ",
+          "tasks": 500,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "385.36464",
+            "quality": "正解採用500/500",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna＋Sol確認",
+              "Credits": "149.3893850",
+              "quality": "正解採用500/500",
+              "quality_warning": false,
+              "baseline_index": "38.76572199255230059509351974",
+              "subtotal_reduction_percent": "61.23427800744769940490648026"
+            },
+            {
+              "label": "全件Gemma＋Sol確認",
+              "Credits": "122.84878",
+              "quality": "正解採用499/500",
+              "quality_warning": true,
+              "baseline_index": "31.87858128343067490572046257",
+              "subtotal_reduction_percent": "68.12141871656932509427953743"
+            },
+            {
+              "label": "型別の自動分担",
+              "Credits": "143.4711940",
+              "quality": "正解採用500/500",
+              "quality_warning": false,
+              "baseline_index": "37.22998404835482570481816910",
+              "subtotal_reduction_percent": "62.77001595164517429518183090",
+              "additional_cost_note": "Luna比3.96%減"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "第1バッチは3型ルール、第2〜第4は2型ルール。自動分担は既存経路の結果を選ぶ固定規則で、4方式の独立再生成ではない。",
+          "flags": [
+            "採用結果を共有する経路あり",
+            "未計測消費あり"
+          ],
+          "sources": [
+            {
+              "path": "routing-knowledge-20261130/app/orchestrator_local/routing_knowledge.json",
+              "sha256": "6fe6d68030025281b4dfeb94c8777dfa81d186d18f958dc4a3a5c16d1d35c0b3"
+            }
+          ],
+          "source_id": "orchestrator-allocation-5000-batch-002-recovery-002",
+          "AUTO_less_than_Luna_percent": "3.961587364456986016777564216",
+          "uncertain_usage_tasks": {
+            "A": 2,
+            "L": 0,
+            "G": 1,
+            "AUTO": 1
+          }
+        },
+        {
+          "id": "OA500-3",
+          "label": "割り振り・第3バッチ",
+          "tasks": 500,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "352.99688",
+            "quality": "正解採用500/500",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna＋Sol確認",
+              "Credits": "116.9882525",
+              "quality": "正解採用498/500",
+              "quality_warning": true,
+              "baseline_index": "33.14144093851481066914812392",
+              "subtotal_reduction_percent": "66.85855906148518933085187608"
+            },
+            {
+              "label": "全件Gemma＋Sol確認",
+              "Credits": "111.78289",
+              "quality": "正解採用499/500",
+              "quality_warning": true,
+              "baseline_index": "31.66682096453657040821437289",
+              "subtotal_reduction_percent": "68.33317903546342959178562711"
+            },
+            {
+              "label": "型別の自動分担",
+              "Credits": "111.7947270",
+              "quality": "正解採用498/500",
+              "quality_warning": true,
+              "baseline_index": "31.67017425196505986115231387",
+              "subtotal_reduction_percent": "68.32982574803494013884768613",
+              "additional_cost_note": "Luna比4.44%減"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "第1バッチは3型ルール、第2〜第4は2型ルール。自動分担は既存経路の結果を選ぶ固定規則で、4方式の独立再生成ではない。第3はLuna＋Solと自動分担に同じ誤採用2件。",
+          "flags": [
+            "採用結果を共有する経路あり"
+          ],
+          "sources": [
+            {
+              "path": "routing-knowledge-20261130/app/orchestrator_local/routing_knowledge.json",
+              "sha256": "6fe6d68030025281b4dfeb94c8777dfa81d186d18f958dc4a3a5c16d1d35c0b3"
+            }
+          ],
+          "source_id": "orchestrator-allocation-5000-batch-003",
+          "AUTO_less_than_Luna_percent": "4.439356421705675106139396347",
+          "uncertain_usage_tasks": {
+            "A": 0,
+            "L": 0,
+            "G": 0,
+            "AUTO": 0
+          }
+        },
+        {
+          "id": "OA500-4",
+          "label": "割り振り・第4バッチ",
+          "tasks": 500,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "355.12869",
+            "quality": "正解採用500/500",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna＋Sol確認",
+              "Credits": "120.5927635",
+              "quality": "正解採用500/500",
+              "quality_warning": false,
+              "baseline_index": "33.95748270859220075967390863",
+              "subtotal_reduction_percent": "66.04251729140779924032609137"
+            },
+            {
+              "label": "全件Gemma＋Sol確認",
+              "Credits": "113.72931",
+              "quality": "正解採用500/500",
+              "quality_warning": false,
+              "baseline_index": "32.02481613073840922286509716",
+              "subtotal_reduction_percent": "67.97518386926159077713490284"
+            },
+            {
+              "label": "型別の自動分担",
+              "Credits": "115.6914595",
+              "quality": "正解採用500/500",
+              "quality_warning": false,
+              "baseline_index": "32.57733400813096795981197689",
+              "subtotal_reduction_percent": "67.42266599186903204018802311",
+              "additional_cost_note": "Luna比4.06%減"
+            }
+          ],
+          "comparison_kind": "新規の同条件比較",
+          "quality_metric": "データ正解",
+          "note": "第1バッチは3型ルール、第2〜第4は2型ルール。自動分担は既存経路の結果を選ぶ固定規則で、4方式の独立再生成ではない。第4は全方式500正解。追加検算による修復は0件。",
+          "flags": [
+            "採用結果を共有する経路あり",
+            "未計測消費あり"
+          ],
+          "sources": [
+            {
+              "path": "routing-knowledge-20261130/app/orchestrator_local/routing_knowledge.json",
+              "sha256": "6fe6d68030025281b4dfeb94c8777dfa81d186d18f958dc4a3a5c16d1d35c0b3"
+            }
+          ],
+          "source_id": "orchestrator-allocation-5000-batch-004",
+          "AUTO_less_than_Luna_percent": "4.064343379940870166724390556",
+          "uncertain_usage_tasks": {
+            "A": 1,
+            "L": 0,
+            "G": 0,
+            "AUTO": 0
+          }
+        }
+      ]
+    },
+    {
+      "slug": "06_条件限定の比較_再利用と確認",
+      "title": "同じ入力の再評価・確認工程だけの比較",
+      "subtitle": "段ごとの基準＝100。新規課題数へ加算せず、工程限定・再利用を明示。",
+      "studies": [
+        {
+          "id": "DE20",
+          "label": "分解ナレッジの長さ",
+          "tasks": 20,
+          "baseline": {
+            "label": "ナレッジなしの委任",
+            "Credits": "40.36310",
+            "quality": "データ20/20",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "全ナレッジを渡す",
+              "Credits": "41.63009",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "103.1389809008723314116111002",
+              "subtotal_reduction_percent": "-3.1389809008723314116111002"
+            },
+            {
+              "label": "短い業務別ルール",
+              "Credits": "39.64943",
+              "quality": "データ20/20",
+              "quality_warning": false,
+              "baseline_index": "98.23187515329595595977514116",
+              "subtotal_reduction_percent": "1.76812484670404404022485884"
+            }
+          ],
+          "comparison_kind": "同じ20課題の追加条件",
+          "quality_metric": "データ正解",
+          "note": "通常Sol対照ではない。旧20入力の2条件に短いルール条件を追加。cache差も含み、分解能力そのものの改善とは断定しない。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "decomposition-e2e-20261028/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "5ace124e6f9771483303cfe9310cc51bc1b764e20fa08989bf29b8eaa21a5cdc"
+            },
+            {
+              "path": "decomposition-short-rules-20261028/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "11ce792bf3ef11795e639ab1b75121918a7805b88d9ddad693ecb05c59d57eb5"
+            }
+          ]
+        },
+        {
+          "id": "BATCH-REVIEW19",
+          "label": "Sol確認を最大2件まとめる",
+          "tasks": 19,
+          "baseline": {
+            "label": "1件ずつSol確認",
+            "Credits": "16.76520",
+            "quality": "採否正解19/19",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "最大2件まとめて確認",
+              "Credits": "9.60190",
+              "quality": "採否正解19/19",
+              "quality_warning": false,
+              "baseline_index": "57.27280318755517381242096724",
+              "subtotal_reduction_percent": "42.72719681244482618757903276"
+            }
+          ],
+          "comparison_kind": "確認工程だけ・候補再利用",
+          "quality_metric": "採否判断の正解",
+          "note": "確認工程だけの比較。旧QC20の正答候補19件を固定。実作業・設計費を含む全工程の削減率ではなく、誤答検出能力も未検証。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "review-batch-comparison-20261029/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "8021ef771ac420ce2102af9739b79a368232b1cc1385373a29d16fc1f50cb62c"
+            }
+          ]
+        },
+        {
+          "id": "BATCH-REVIEW14",
+          "label": "2件まとめ確認の補足群",
+          "tasks": 14,
+          "baseline": {
+            "label": "1件ずつSol確認",
+            "Credits": "12.13990",
+            "quality": "採否正解14/14",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "最大2件まとめて確認",
+              "Credits": "6.82230",
+              "quality": "採否正解14/14",
+              "quality_warning": false,
+              "baseline_index": "56.19733276221385678629972240",
+              "subtotal_reduction_percent": "43.80266723778614321370027760"
+            }
+          ],
+          "comparison_kind": "確認工程だけ・候補再利用",
+          "quality_metric": "採否判断の正解",
+          "note": "旧QC20の別候補14件（うち誤答1件）。上の19件とTask IDを共有するため独立33業務ではない。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "review-batch-comparison-20261029/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "8021ef771ac420ce2102af9739b79a368232b1cc1385373a29d16fc1f50cb62c"
+            }
+          ]
+        },
+        {
+          "id": "RR6",
+          "label": "同じGemma候補の確認・修復",
+          "tasks": 6,
+          "baseline": {
+            "label": "通常Solの旧実行",
+            "Credits": "10.55983",
+            "quality": "正解採用6/6",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Sol確認・必要時修正",
+              "Credits": "13.46606",
+              "quality": "正解採用6/6",
+              "quality_warning": false,
+              "baseline_index": "127.5215604796668128180093808",
+              "subtotal_reduction_percent": "-27.5215604796668128180093808"
+            },
+            {
+              "label": "Luna確認・必要時修正",
+              "Credits": "0.38479",
+              "quality": "正解採用6/6",
+              "quality_warning": false,
+              "baseline_index": "3.643903358292699787780674499",
+              "subtotal_reduction_percent": "96.35609664170730021221932550"
+            },
+            {
+              "label": "別Local確認・必要時修正",
+              "Credits": "8.42533",
+              "quality": "正解採用5/6・誤採用1",
+              "quality_warning": true,
+              "baseline_index": "79.78660641317142416118441301",
+              "subtotal_reduction_percent": "20.21339358682857583881558699"
+            }
+          ],
+          "comparison_kind": "旧6課題・候補再利用",
+          "quality_metric": "データ正解",
+          "note": "LD6と同じ6課題・旧候補を再利用。元の実測Local生成を含むが新規分割設計はない。最後のSol研究監査は全方式で運用費から除外。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "review-repair-four-arm-6-20261031/reporting-revision002/FINAL_KNOWLEDGE_UPDATE_JA.md",
+              "sha256": "fa79d7fb2e54abfca1fcc3417dc7b9cb42944a641a37fa6c1e90cb31deb3e260"
+            }
+          ]
+        },
+        {
+          "id": "REPLAY20",
+          "label": "短いSol確認だけへ変更",
+          "tasks": 20,
+          "baseline": {
+            "label": "通常Solの旧実行",
+            "Credits": "25.36882",
+            "quality": "正解採用20/20",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "旧・汎用のSol確認",
+              "Credits": "26.9029355",
+              "quality": "正解採用20/20",
+              "quality_warning": false,
+              "baseline_index": "106.0472481573837490273493209",
+              "subtotal_reduction_percent": "-6.0472481573837490273493209"
+            },
+            {
+              "label": "新・軽いSol確認",
+              "Credits": "18.7858655",
+              "quality": "正解採用20/20",
+              "quality_warning": false,
+              "baseline_index": "74.05100237220335829573468533",
+              "subtotal_reduction_percent": "25.94899762779664170426531467"
+            }
+          ],
+          "comparison_kind": "同じ20入力の再生比較",
+          "quality_metric": "データ正解",
+          "note": "KR20の入力・振り分け・設計・Gemma11ジョブ等を再利用し全額配賦。新規生成はSol確認8回。新しい20依頼の独立再現ではない。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "light-review-replay-20-20261110-001/REPORT_JA.md",
+              "sha256": "4ad587f25a8de0619f1722f5f3dc76f8b812bedfa6e07ae823705df7e0b58cc5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "07_条件限定の比較_コード修復",
+      "title": "コードの確認・修復：増加した例も残す",
+      "subtitle": "段ごとの比較対照＝100。新規作成と既存候補の修復を混ぜない。",
+      "studies": [
+        {
+          "id": "CALC-RECOVERY",
+          "label": "電卓の作成・確認・修復",
+          "tasks": 1,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "4.05142",
+            "quality": "実ブラウザ確認済み",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Gemma分担＋Sol・再開込",
+              "Credits": "20.28016",
+              "quality": "実ブラウザ確認済み",
+              "quality_warning": false,
+              "baseline_index": "500.5691831505990492222480019",
+              "subtotal_reduction_percent": "-400.5691831505990492222480019"
+            }
+          ],
+          "comparison_kind": "中断・再開を含む同一依頼比較",
+          "quality_metric": "記録された実ブラウザ確認範囲",
+          "note": "同じ電卓依頼。待機Cloud往復・基盤不備・Local確認失敗・中断と再開を含む。再開時CLIも変わり、厳密な総費用率・一般優劣は不明。",
+          "flags": [
+            "未計測消費あり",
+            "CLI変更・中断あり"
+          ],
+          "sources": [
+            {
+              "path": "calculator-feedback-medium-20261110-recovery-001/REPORT_JA.md",
+              "sha256": "500cd848b080c96e10e0a62bd34fa625c9b31dd66fd46f59f97e9848c8d8d457"
+            }
+          ]
+        },
+        {
+          "id": "FUNCTION-REPAIR",
+          "label": "既存候補を関数単位で修復",
+          "tasks": 1,
+          "baseline": {
+            "label": "Sol直接修復＋共通設計",
+            "Credits": "8.62632",
+            "quality": "最終の共通確認を通過",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "関数分担Gemma＋Sol",
+              "Credits": "13.20905",
+              "quality": "最終の共通確認を通過",
+              "quality_warning": false,
+              "baseline_index": "153.1249710189281176677888138",
+              "subtotal_reduction_percent": "-53.1249710189281176677888138"
+            }
+          ],
+          "comparison_kind": "既知候補の適応的な修復試行",
+          "quality_metric": "共通の実ブラウザ確認範囲",
+          "note": "同じ未修復候補からの比較。共通の元設計1.66665を両側へ全額配賦。適応的なHost修理と確認座標の対処差も含む開発試行。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "function-repair-return-20261110-001/REPORT_JA.md",
+              "sha256": "5298c7927a6570cd630bb22a74ac3f49f7292cd29048ed7664fe5ff60e127f85"
+            }
+          ]
+        },
+        {
+          "id": "ROUTE-REPAIR3",
+          "label": "電卓から切り出した修復依頼",
+          "tasks": 3,
+          "baseline": {
+            "label": "Sol直接修復",
+            "Credits": "11.03514",
+            "quality": "両ブラウザの範囲内合格",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna振り分け＋選択委任",
+              "Credits": "10.429315",
+              "quality": "両ブラウザの範囲内合格",
+              "quality_warning": false,
+              "baseline_index": "94.51003793336559391181262766",
+              "subtotal_reduction_percent": "5.48996206663440608818737234"
+            }
+          ],
+          "comparison_kind": "既存電卓の修復3依頼",
+          "quality_metric": "選択した実ブラウザ確認範囲",
+          "note": "同じ未完成電卓の修復3依頼。2件はSol実行を共有、異なる経路はエンジン1件。Luna判定は3件を1callにまとめた費用。全アプリ新規作成の削減率ではない。",
+          "flags": [],
+          "sources": [
+            {
+              "path": "luna-routing-comparison-20261110-001/REPORT_JA.md",
+              "sha256": "076eb9840b41ee2a42e70f47a4cd97a1f12247d85cfed1d082686afcc71a7485"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reanalyses": [
+    {
+      "id": "ROUTING-REANALYSIS100",
+      "label": "4方式100件の経路費再分析",
+      "tasks": 100,
+      "baseline": {
+        "label": "Luna＋Sol確認",
+        "Credits": "46.461",
+        "quality": "データ100/100",
+        "quality_warning": false,
+        "baseline_index": "100",
+        "subtotal_reduction_percent": "0"
+      },
+      "alternatives": [
+        {
+          "label": "全件を振り分けて選択",
+          "Credits": "46.604",
+          "quality": "データ100/100",
+          "quality_warning": false,
+          "baseline_index": "100.3077850239986225005918943",
+          "subtotal_reduction_percent": "-0.3077850239986225005918943"
+        },
+        {
+          "label": "型を絞り規模を留保",
+          "Credits": "45.004",
+          "quality": "データ100/100",
+          "quality_warning": false,
+          "baseline_index": "96.86403650373431480166160866",
+          "subtotal_reduction_percent": "3.13596349626568519833839134"
+        }
+      ],
+      "comparison_kind": "新規実行なし・規模レベル留保の再分析",
+      "quality_metric": "データ正解",
+      "note": "LW100と同じ凍結記録の再分析。表示費用は原報告の小数3桁。Gemma実測は44件のみ。結果を見た各課題の最安選択39.181は運用結果から除外。",
+      "flags": [
+        "費用は原報告の丸め値",
+        "LW100の同じ100課題"
+      ],
+      "sources": [
+        {
+          "path": "orchestrator-routing-cost-validation-20261120/REPORT_JA.md",
+          "sha256": "829a2e005013299f68a0ea5cc17249eb2087bcec3a241a04ddef7b70ebe754d0"
+        }
+      ]
+    }
+  ],
+  "token_only": [
+    {
+      "id": "CALC-TOKENS",
+      "label": "小さい電卓・生成と確認だけ",
+      "tasks": 1,
+      "direct_total_tokens": 16420,
+      "delegated_total_tokens": 15764,
+      "token_reduction_percent": "3.995127892813641900121802680",
+      "Credits_reduction_percent": null,
+      "note": "完成までの全工程ではない。PCクラッシュの中断消費も未計測。",
+      "sources": [
+        {
+          "path": "calculator-token-comparison-20261108/COMPARISON_JA.md",
+          "sha256": "e9ee3b339e323d45b91966d591ef32c49603169f261077842068cc8a51389e90"
+        }
+      ]
+    },
+    {
+      "id": "DRAG-TOKENS",
+      "label": "画像を基にしたメモ電卓",
+      "tasks": 1,
+      "direct_total_tokens": 47372,
+      "delegated_total_tokens": 40813,
+      "token_reduction_percent": "13.84573165583044836612344845",
+      "Credits_reduction_percent": null,
+      "note": "追加の会話側手修正・試験費を含まない。完成品質までの削減率ではない。",
+      "sources": [
+        {
+          "path": "drag-memory-calculator-comparison-20261109/COMPARISON_JA.md",
+          "sha256": "85f4497be0caffa8162e8073fe860f8ac4f58a486e3b77860d2cee31a2c92f22"
+        }
+      ]
+    },
+    {
+      "id": "DRAG-E2E",
+      "label": "実ブラウザ確認込みの電卓",
+      "tasks": 1,
+      "direct_total_tokens": 599129,
+      "delegated_total_tokens": 480386,
+      "token_reduction_percent": "19.81927097503208824810683509",
+      "Credits_reduction_percent": null,
+      "note": "Sol側に試験ツール誤報の余分な作業。同条件の厳密な削減率は未確定。",
+      "sources": [
+        {
+          "path": "drag-memory-calculator-e2e-20261109/COMPARISON_JA.md",
+          "sha256": "7819d7798866d49475ade82d9264a75fb62eeaa2c716a76c4ea98c085c621605"
+        }
+      ]
+    },
+    {
+      "id": "DRAG-AUTONOMOUS",
+      "label": "自律確認・修復込みの電卓",
+      "tasks": 1,
+      "direct_total_tokens": 516821,
+      "delegated_total_tokens": 2406358,
+      "token_reduction_percent": "-365.6076281730038059598971404",
+      "Credits_reduction_percent": null,
+      "note": "最終観察で重大な機能差なし。分担側は修復と確認が増え、Cloud総tokensは約4.66倍。",
+      "sources": [
+        {
+          "path": "drag-memory-calculator-autonomous-20261109/COMPARISON_JA.md",
+          "sha256": "932691a1b549cfc740b9fb57b91c6ed4eed72d98a3a591dab24a9491a9dd3fb1"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "orchestrator-allocation-5000-batch-005",
+      "reason": "実行中。途中結果を確定削減率へ含めない。"
+    },
+    {
+      "source": "decomposition-pilot-20261027/revision002",
+      "reason": "計画だけの比較。入力・採点IDの不備があり、最終成果物と全工程品質を測っていない。"
+    },
+    {
+      "source": "scientific-calculator-test-20261109",
+      "reason": "対照側の同じ実機品質試験が未完了。生成・確認だけのtokensをCreditsや完成品質の削減率へ置き換えない。"
+    },
+    {
+      "source": "interface-first-two-part-20261110-001",
+      "reason": "Sol単独側が途中停止。完了側と未完了側の費用比を計算しない。"
+    },
+    {
+      "source": "feedback-iterations-20261110-001",
+      "reason": "既存単独参考とCLI・時刻・条件が異なる開発試行。厳密な同条件率の主図には含めない。"
+    },
+    {
+      "source": "gemma-prompt-research-20261110-001",
+      "reason": "既知失敗と過去候補の組合せによる適応的開発。独立対照・確認範囲が揃わず、一般的な削減率を出さない。"
+    },
+    {
+      "source": "停止した各実験の旧revision",
+      "reason": "完了した回復版へ費用・候補が引き継がれたものは、別の独立課題や比較に重複加算しない。"
+    },
+    {
+      "source": "Localモデルの能力試験・候補だけの精度測定",
+      "reason": "比較可能なSol実行費・確認修復込み運用費の対照がないものは、Credits削減効果の図から除外。能力知識としての価値は別。"
+    },
+    {
+      "source": "過去結果を見た課題別最安経路",
+      "reason": "事後的な最安選択は本番運用の測定ではないため、削減実績として含めない。"
+    }
+  ]
+}
