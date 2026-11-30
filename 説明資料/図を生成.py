@@ -152,7 +152,9 @@ def main():
     assert all(value["exact_adopted"] == 500 for value in data["batches"][-1]["arms"].values())
     cost_chart(data, args.font)
     mcp_flow(args.font)
-    print("Generated credit comparison and MCP flow PNGs")
+    from 過去の図を生成 import historical_charts
+    historical_charts(args.font)
+    print("Generated credit comparisons, historical panels and MCP flow PNGs")
 
 
 if __name__ == "__main__":
