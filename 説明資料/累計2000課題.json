@@ -1,0 +1,94 @@
+{
+  "as_of_jst": "2026-11-30",
+  "source": "集計データ.json",
+  "source_sha256_normalized_json": "f933a85d1960ac6e3c64d0c63105b66fea2da5fa4fd33c188e7e183c2bc729f9",
+  "included_completed_batches": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_ids": [
+    "orchestrator-allocation-5000-batch-001-recovery-003",
+    "orchestrator-allocation-5000-batch-002-recovery-002",
+    "orchestrator-allocation-5000-batch-003",
+    "orchestrator-allocation-5000-batch-004"
+  ],
+  "method": "Sum costs and quality counts over the four completed batches; calculate rates from summed costs, not the mean of batch percentages.",
+  "scope": "Observed cumulative results of the policies used in batches 1-4; not a rerun of all 2000 tasks under the latest policy.",
+  "policy_note": "AUTO used three Gemma families in batch 1 and two in batches 2-4. Batch 4 also included the additional arithmetic checks.",
+  "arms": {
+    "A": {
+      "tasks": 2000,
+      "exact_adopted": 2000,
+      "wrong_adopted_data": 0,
+      "not_adopted": 0,
+      "Sol_fallback": 0,
+      "uncertain_usage_tasks": 5,
+      "Credits": "1479.55252",
+      "exact_adopted_percent": "100",
+      "Credits_per_exact_adopted": "0.73977626",
+      "Local_job_observed_seconds": "0",
+      "subtotal_reduction_vs_Sol_percent": "0",
+      "subtotal_reduction_vs_Luna_percent": "-166.7817906583632358899363868"
+    },
+    "L": {
+      "tasks": 2000,
+      "exact_adopted": 1997,
+      "wrong_adopted_data": 3,
+      "not_adopted": 0,
+      "Sol_fallback": 71,
+      "uncertain_usage_tasks": 1,
+      "Credits": "554.5927690",
+      "exact_adopted_percent": "99.8500",
+      "Credits_per_exact_adopted": "0.2777129539308963445167751627",
+      "Local_job_observed_seconds": "0",
+      "subtotal_reduction_vs_Sol_percent": "62.51618232518031870879446713",
+      "subtotal_reduction_vs_Luna_percent": "0"
+    },
+    "G": {
+      "tasks": 2000,
+      "exact_adopted": 1997,
+      "wrong_adopted_data": 3,
+      "not_adopted": 0,
+      "Sol_fallback": 105,
+      "uncertain_usage_tasks": 2,
+      "Credits": "488.39306",
+      "exact_adopted_percent": "99.8500",
+      "Credits_per_exact_adopted": "0.2445633750625938908362543816",
+      "Local_job_observed_seconds": "192116.178863286976",
+      "subtotal_reduction_vs_Sol_percent": "66.99048844849387299884427219",
+      "subtotal_reduction_vs_Luna_percent": "11.93663399531269402468534529"
+    },
+    "AUTO": {
+      "tasks": 2000,
+      "exact_adopted": 1997,
+      "wrong_adopted_data": 3,
+      "not_adopted": 0,
+      "Sol_fallback": 83,
+      "uncertain_usage_tasks": 3,
+      "Credits": "538.2029555",
+      "exact_adopted_percent": "99.8500",
+      "Credits_per_exact_adopted": "0.2695057363545317976965448172",
+      "Local_job_observed_seconds": "43291.901932001114",
+      "subtotal_reduction_vs_Sol_percent": "63.62393708741072604844064609",
+      "subtotal_reduction_vs_Luna_percent": "2.955287990781574723344436540"
+    }
+  },
+  "tasks_per_arm": 2000,
+  "logical_arm_results": 8000,
+  "paired_auto_vs_luna": {
+    "BOTH": 1997,
+    "NEITHER": 3,
+    "cheaper": 380,
+    "same_cost": 1549,
+    "more_expensive": 68,
+    "cost_unknown": 3
+  },
+  "AUTO_less_than_Luna_Credits": "16.3898135",
+  "actual_invoice": null,
+  "electricity": null,
+  "strict_total_cost_reduction_percent": null,
+  "quality_metric": "Adopted data exact match, not a full independent prose equivalence audit",
+  "batch_5": "IN_PROGRESS_EXCLUDED"
+}
