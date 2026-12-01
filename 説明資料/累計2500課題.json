@@ -1,0 +1,119 @@
+{
+  "as_of_jst": "2026-12-02",
+  "source": "集計データ.json",
+  "source_sha256_normalized_json": "356356d33f31d12495919cd175b8fcb9527397e91e325607bab0a66e25cfaec8",
+  "included_completed_batches": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "source_ids": [
+    "orchestrator-allocation-5000-batch-001-recovery-003",
+    "orchestrator-allocation-5000-batch-002-recovery-002",
+    "orchestrator-allocation-5000-batch-003",
+    "orchestrator-allocation-5000-batch-004",
+    "orchestrator-allocation-5000-batch-005"
+  ],
+  "method": "Sum costs and quality counts over the five completed batches; calculate rates from summed costs, not the mean of batch percentages.",
+  "scope": "Observed cumulative results of the policies and difficulty mixtures used in batches 1-5; not a rerun of all 2500 tasks under the latest policy.",
+  "policy_note": "AUTO used three Gemma families in batch 1 and two in batches 2-5. Batches 4/5 used the declared legacy arithmetic checks. Batch 5 has 200 legacy-level and 300 harder tasks.",
+  "batch_5_exact_mismatch_review": {
+    "G": {
+      "scored_mismatches": 6,
+      "terminal_punctuation_only": 5,
+      "numeric_mismatch": 1
+    },
+    "fixed_scores_and_adoptions_unchanged": true,
+    "reviewed_tasks": 13,
+    "independent_full_prose_audit": false
+  },
+  "batch_5_condition": {
+    "families": 10,
+    "control_tasks": 200,
+    "harder_tasks": 300,
+    "difficulty_counts": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100
+    },
+    "notes": "Levels 1/2 repeat legacy contracts with new inputs; levels 3/4/5 use predeclared harder contracts."
+  },
+  "arms": {
+    "A": {
+      "tasks": 2500,
+      "exact_adopted": 2500,
+      "wrong_adopted_data": 0,
+      "not_adopted": 0,
+      "Sol_fallback": 0,
+      "uncertain_usage_tasks": 5,
+      "Credits": "1930.67317",
+      "exact_adopted_percent": "100",
+      "Credits_per_exact_adopted": "0.772269268",
+      "Local_job_observed_seconds": "0",
+      "subtotal_reduction_vs_Sol_percent": "0",
+      "subtotal_reduction_vs_Luna_percent": "-159.5166291852009087692420579"
+    },
+    "L": {
+      "tasks": 2500,
+      "exact_adopted": 2497,
+      "wrong_adopted_data": 3,
+      "not_adopted": 0,
+      "Sol_fallback": 102,
+      "uncertain_usage_tasks": 1,
+      "Credits": "743.9496945",
+      "exact_adopted_percent": "99.8800",
+      "Credits_per_exact_adopted": "0.2979374026832198638366039247",
+      "Local_job_observed_seconds": "0",
+      "subtotal_reduction_vs_Sol_percent": "61.46682379700754840862060563",
+      "subtotal_reduction_vs_Luna_percent": "0"
+    },
+    "G": {
+      "tasks": 2500,
+      "exact_adopted": 2491,
+      "wrong_adopted_data": 9,
+      "not_adopted": 0,
+      "Sol_fallback": 130,
+      "uncertain_usage_tasks": 2,
+      "Credits": "643.09945",
+      "exact_adopted_percent": "99.6400",
+      "Credits_per_exact_adopted": "0.2581691890806904857486953031",
+      "Local_job_observed_seconds": "259821.817414522176",
+      "subtotal_reduction_vs_Sol_percent": "66.69040311986103789902461844",
+      "subtotal_reduction_vs_Luna_percent": "13.55605698148451891057265566"
+    },
+    "AUTO": {
+      "tasks": 2500,
+      "exact_adopted": 2497,
+      "wrong_adopted_data": 3,
+      "not_adopted": 0,
+      "Sol_fallback": 112,
+      "uncertain_usage_tasks": 3,
+      "Credits": "720.8780425",
+      "exact_adopted_percent": "99.8800",
+      "Credits_per_exact_adopted": "0.2886976541850220264317180617",
+      "Local_job_observed_seconds": "61262.945164442064",
+      "subtotal_reduction_vs_Sol_percent": "62.66182937115141036532868999",
+      "subtotal_reduction_vs_Luna_percent": "3.101238184593407343619790950"
+    }
+  },
+  "tasks_per_arm": 2500,
+  "logical_arm_results": 10000,
+  "paired_auto_vs_luna": {
+    "BOTH": 2497,
+    "NEITHER": 3,
+    "cheaper": 466,
+    "same_cost": 1949,
+    "more_expensive": 82,
+    "cost_unknown": 3
+  },
+  "AUTO_less_than_Luna_Credits": "23.0716520",
+  "actual_invoice": null,
+  "electricity": null,
+  "strict_total_cost_reduction_percent": null,
+  "quality_metric": "Adopted data exact match, not a full independent prose equivalence audit",
+  "batch_5": "COMPLETE_INCLUDED"
+}

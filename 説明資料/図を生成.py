@@ -60,7 +60,7 @@ def arrow(draw, points, color=EDGE, width=4, dashed=False):
 def aggregate_batches(data):
     """Sum task counts and costs before calculating any cumulative rate."""
     batches = data['batches']
-    assert [b['batch'] for b in batches] == [1, 2, 3, 4]
+    assert [b['batch'] for b in batches] == [1, 2, 3, 4, 5]
     assert len({b['source_id'] for b in batches}) == len(batches)
     arm_names = ('A', 'L', 'G', 'AUTO')
     result = {
@@ -70,9 +70,11 @@ def aggregate_batches(data):
             data, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf8')).hexdigest(),
         'included_completed_batches': [b['batch'] for b in batches],
         'source_ids': [b['source_id'] for b in batches],
-        'method': 'Sum costs and quality counts over the four completed batches; calculate rates from summed costs, not the mean of batch percentages.',
-        'scope': 'Observed cumulative results of the policies used in batches 1-4; not a rerun of all 2000 tasks under the latest policy.',
-        'policy_note': 'AUTO used three Gemma families in batch 1 and two in batches 2-4. Batch 4 also included the additional arithmetic checks.',
+        'method': 'Sum costs and quality counts over the five completed batches; calculate rates from summed costs, not the mean of batch percentages.',
+        'scope': 'Observed cumulative results of the policies and difficulty mixtures used in batches 1-5; not a rerun of all 2500 tasks under the latest policy.',
+        'policy_note': 'AUTO used three Gemma families in batch 1 and two in batches 2-5. Batches 4/5 used the declared legacy arithmetic checks. Batch 5 has 200 legacy-level and 300 harder tasks.',
+        'batch_5_exact_mismatch_review': batches[-1]['exact_mismatch_review'],
+        'batch_5_condition': batches[-1]['condition'],
         'arms': {},
     }
     for b in batches:
@@ -98,59 +100,60 @@ def aggregate_batches(data):
         values['subtotal_reduction_vs_Luna_percent'] = str((1 - Decimal(values['Credits']) / Decimal(result['arms']['L']['Credits'])) * 100)
     result['AUTO_less_than_Luna_Credits'] = str(Decimal(result['arms']['L']['Credits']) - Decimal(result['arms']['AUTO']['Credits']))
     result.update(actual_invoice=None, electricity=None, strict_total_cost_reduction_percent=None,
-                  quality_metric=data['quality_metric'], batch_5='IN_PROGRESS_EXCLUDED')
-    assert result['tasks_per_arm'] == 2000
-    assert result['paired_auto_vs_luna']['BOTH'] + result['paired_auto_vs_luna']['NEITHER'] == 2000
+                  quality_metric=data['quality_metric'], batch_5='COMPLETE_INCLUDED')
+    assert result['tasks_per_arm'] == 2500
+    assert result['paired_auto_vs_luna']['BOTH'] + result['paired_auto_vs_luna']['NEITHER'] == 2500
     return result
 
 
 def cost_chart(total, font_path):
-    image = Image.new('RGB', (2000, 1330), 'white')
+    image = Image.new('RGB', (2000, 1380), 'white')
     draw = ImageDraw.Draw(image)
     arms = total['arms']
-    text(draw, (80, 48), '累計2,000課題・4方式のクレジット比較', make_font(font_path, 51))
-    text(draw, (80, 130), '第1〜第4バッチ：各500課題を合算。作成・確認・必要な修復込み。', make_font(font_path, 30), MUTED)
+    text(draw, (80, 48), '累計2,500課題・4方式のクレジット比較', make_font(font_path, 51))
+    text(draw, (80, 130), '第1〜第5バッチ：各500課題を合算。作成・確認・必要な修復込み。', make_font(font_path, 30), MUTED)
     draw.rounded_rectangle((80, 195, 1920, 277), radius=15, fill='#e9f5ef')
     reduction_a = Decimal(arms['AUTO']['subtotal_reduction_vs_Sol_percent'])
     reduction_l = Decimal(arms['AUTO']['subtotal_reduction_vs_Luna_percent'])
     text(draw, (110, 215), f'自動分担の既知小計：Sol単独比 {reduction_a:.2f}%減 ／ Luna＋Sol比 {reduction_l:.2f}%減',
          make_font(font_path, 34), GREEN)
-    text(draw, (80, 309), '採用データ完全一致：Solは2,000件。分担3方式は各1,997件正解・3件誤採用。',
+    text(draw, (80, 309), '採用データ完全一致：Sol 2,500件 ／ Luna＋Sol・自動分担 各2,497件 ／ Gemma＋Sol 2,491件',
          make_font(font_path, 28), '#96531d')
     left, plot_width, bottom = 420, 1040, 910
     labels = {'A': ['Sol単独'], 'L': ['Luna＋Sol確認'], 'G': ['Gemma＋Sol確認'], 'AUTO': ['自動分担', '各バッチの実施時ルール']}
     colors = {'A': '#8794a8', 'L': '#5c7db5', 'G': '#ba8b46', 'AUTO': '#2e8a68'}
-    for tick in range(0, 1601, 400):
-        x = left + tick / 1600 * plot_width
+    for tick in range(0, 2001, 500):
+        x = left + tick / 2000 * plot_width
         draw.line((x, 389, x, bottom), fill='#e4eaf1', width=2)
         text(draw, (x, bottom + 16), f'{tick:,}', make_font(font_path, 24), MUTED, anchor='mt')
-    text(draw, (1660, 365), '正解採用／課題数', make_font(font_path, 25), MUTED)
+    text(draw, (1660, 365), '完全一致／課題数', make_font(font_path, 25), MUTED)
     for index, name in enumerate(('A', 'L', 'G', 'AUTO')):
         y = 412 + index * 130
         values = arms[name]
         for k, label in enumerate(labels[name]):
             text(draw, (80, y + 39 * k), label, make_font(font_path, 30 if k == 0 else 22), INK if k == 0 else MUTED)
         amount = Decimal(values['Credits'])
-        end = left + float(amount) / 1600 * plot_width
+        end = left + float(amount) / 2000 * plot_width
         draw.rounded_rectangle((left, y, end, y + 61), radius=8, fill=colors[name])
         text(draw, (end + 17, y + 12), f'{amount:,.3f} †', make_font(font_path, 29))
         text(draw, (1660, y + 2), f"{values['exact_adopted']:,}/{values['tasks']:,}", make_font(font_path, 29))
-        text(draw, (1660, y + 43), f"誤採用 {values['wrong_adopted_data']}件", make_font(font_path, 23), MUTED)
+        text(draw, (1660, y + 43), f"不一致の採用 {values['wrong_adopted_data']}件", make_font(font_path, 23), MUTED)
     text(draw, (left + plot_width / 2, 990), '報告使用量のCredits換算小計', make_font(font_path, 29), MUTED, anchor='mm')
     delta = Decimal(total['AUTO_less_than_Luna_Credits'])
     text(draw, (80, 1040), f'自動分担とLuna＋Solの小計差は {delta:.3f} Credits相当。各バッチの費用合計から比率を算出。', make_font(font_path, 26), MUTED)
+    text(draw, (80, 1090), 'Gemmaの不一致9件には、第5バッチの句点差5件を含む。完全一致の不一致をすべて重大な誤りとは扱わない。', make_font(font_path, 24), MUTED)
     counts = ' ／ '.join(f"{label}{arms[name]['uncertain_usage_tasks']}件" for name, label in [('A', 'Sol'), ('L', 'Luna'), ('G', 'Gemma'), ('AUTO', '自動')])
-    text(draw, (80, 1090), '† 費用不明の課題数（方式別）：' + counts + '。欠測を0にした総額ではない。', make_font(font_path, 24), MUTED)
-    text(draw, (80, 1140), '実施時のルールを合算：第1バッチは3型、第2〜第4は2型をGemmaへ。現行ルールでの再実験ではない。', make_font(font_path, 24), MUTED)
-    text(draw, (80, 1190), '固定Standard換算。実請求・電力費は未測定。データ一致は全文章の品質同等性を保証しない。', make_font(font_path, 24), MUTED)
-    text(draw, (80, 1240), '2026-11-30時点の完了結果。2,000課題×4方式＝8,000方式結果。実行中の第5バッチは除外。', make_font(font_path, 24), MUTED)
+    text(draw, (80, 1140), '† 費用不明の課題数（方式別）：' + counts + '。欠測を0にした総額ではない。', make_font(font_path, 24), MUTED)
+    text(draw, (80, 1190), '第1は3型、第2〜第5は2型をGemmaへ。第5は従来級200課題＋難化300課題。実施時の構成を合算。', make_font(font_path, 24), MUTED)
+    text(draw, (80, 1240), '固定Standard換算。実請求・電力費は未測定。データ一致は全文章の品質同等性を保証しない。', make_font(font_path, 24), MUTED)
+    text(draw, (80, 1290), '2026-12-02時点の完了結果。2,500課題×4方式＝10,000方式結果。現行ルールで全課題を再実験した値ではない。', make_font(font_path, 24), MUTED)
     image.save(ROOT / '図/01_クレジット比較.png')
 
 
 def batch_cost_chart(data, font_path):
     image = Image.new("RGB", (1800, 1120), "white")
     draw = ImageDraw.Draw(image)
-    batch = data["batches"][-1]
+    batch = next(b for b in data["batches"] if b['batch'] == 4)
     arms = batch["arms"]
     text(draw, (80, 52), "第4バッチ・同じ500課題のクレジット比較", make_font(font_path, 48))
     text(draw, (80, 128), "4方式とも採用データは500/500件で完全一致", make_font(font_path, 30), MUTED)
@@ -182,7 +185,7 @@ def batch_cost_chart(data, font_path):
          make_font(font_path, 25), MUTED)
     text(draw, (80, 1020), "† Sol単独の1課題に未計測消費あり。実請求・電力費・会話全体の削減率は未測定。",
          make_font(font_path, 23), MUTED)
-    text(draw, (80, 1065), "2026-11-30時点の完了済み結果。実行中の第5バッチは含まない。",
+    text(draw, (80, 1065), "第4バッチ単独の参考図。第5バッチを含む累計は図01を参照。",
          make_font(font_path, 22), MUTED)
     image.save(ROOT / "図/10_第4バッチ詳細.png")
 
@@ -239,10 +242,9 @@ def main():
     if not args.font.is_file():
         parser.error("日本語フォントを --font で指定してください")
     data = json.loads((ROOT / "集計データ.json").read_text(encoding="utf8"))
-    assert data["included_completed_batches"] == [1, 2, 3, 4]
-    assert all(value["exact_adopted"] == 500 for value in data["batches"][-1]["arms"].values())
+    assert data["included_completed_batches"] == [1, 2, 3, 4, 5]
     total = aggregate_batches(data)
-    (ROOT / '累計2000課題.json').write_text(json.dumps(total, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+    (ROOT / '累計2500課題.json').write_text(json.dumps(total, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     cost_chart(total, args.font)
     batch_cost_chart(data, args.font)
     mcp_flow(args.font)
