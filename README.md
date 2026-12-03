@@ -6,6 +6,8 @@ ONにして、いつものチャットで依頼します。Lunaが蓄積した�
 
 [図で読む削減効果とMCPのフロー](説明資料/README.md)も公開しています。第1〜第6バッチを合算した[累計3,000課題の結果](説明資料/削減効果.md)では、固定ルールの自動分担の既知小計はSol単独比61.03%、Luna＋Sol比3.60%減、データ完全一致は2,995/3,000件でした。
 
+[実際に比較した課題と期待する結果の6例](説明資料/課題例.md)も掲載しています。
+
 Lunaは既存ChatGPTログイン済みCodex CLIを使い、振り分けにもCloud消費があります。会話モデルがSolならSolが軽い最終確認を行います。別の確認AIを追加したり、任意の会話をSolへ切り替えたりする機能ではありません。接続・ON/OFF・条件共有・測定根拠は[自動分担の説明](docs/ROUTING_JA.md)を参照してください。
 
 [Windows版0.8.0をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0)も公開しています。

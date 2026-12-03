@@ -1,0 +1,1470 @@
+{
+  "source_id": "orchestrator-allocation-5000-batch-006",
+  "completed_batch": 6,
+  "kind": "documentation_examples_from_completed_synthetic_tasks; no_new_experiment",
+  "selection": "four_control_level_1_tasks_and_two_hard_level_4_tasks; includes_one_remaining_error; not_a_random_sample",
+  "source_files_sha256": {
+    "PUBLIC_TASKS.json": "70d9e4c4424258214c5823e312b91b520d7535211364d8fc74543ca83525546c",
+    "private/GOLD.json": "6548ef5a835eae035556ba39c58bbf2811957e350e0f7d73958c2791bd11bc0a",
+    "SCORING.json": "767174bc743e642053d9b544175219a4b5b04c89a66d5ab1ecd52bc51ccc2a57",
+    "COMPLETION_REVIEW.json": "19403beac545a48d5366f86c81afaac565339055e6f7586a79bb0e30afe84889",
+    "EXECUTION_FREEZE.json": "36010cd1e0661cfa0b8c622aa186908a023d92edb3ae8d1ff3dc233e1ee84f51"
+  },
+  "canonical_hash_method": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon)",
+  "notes": [
+    "Original public inputs, rules and schemas are copied without semantic changes for these six tasks only.",
+    "Expected data is frozen gold, not an assistant response or proof of first-draft success.",
+    "Final outcomes include any review, patch and fallback. All six selected tasks have no Sol fallback.",
+    "AUTO is a fixed selection of L or G, not a separately generated answer or measured free-form router.",
+    "No session transcripts, private reasoning, local settings or unselected gold are included."
+  ],
+  "examples": [
+    {
+      "task_id": "OA506-04-1-01",
+      "original_public_task": {
+        "task_id": "OA506-04-1-01",
+        "family": "ACTION_EXTRACTION",
+        "difficulty": 1,
+        "condition": "CONTROL",
+        "factors": "Existing base contract; 1/2 independent blocks",
+        "title": "明示依頼の抽出",
+        "blocks": [
+          {
+            "block_id": "OA506-04-1-01-b1",
+            "input": {
+              "notes": [
+                {
+                  "id": "NOA506-04-1-01B1-01",
+                  "text": "依頼者：森。担当者：青木。依頼：OA506-04-1-01B1を確認。期限：2027-06-02。"
+                },
+                {
+                  "id": "NOA506-04-1-01B1-02",
+                  "text": "青木が確認済みと報告。新しい依頼はない。"
+                },
+                {
+                  "id": "NOA506-04-1-01B1-03",
+                  "text": "依頼者：青木。担当者：森。依頼：OA506-04-1-01B1を整理。期限：未定。"
+                }
+              ]
+            },
+            "rule": "Extract only explicit requests, in note order. Return actions [{requester,owner,action,due_date,source_id}]. Copy the action text exactly; due_date ISO or null. A completed/status report is not a new request. The action field contains only the characters after 依頼： and before the following delimiter 。; do not include that delimiter punctuation."
+          }
+        ],
+        "answer_schema": {
+          "type": "object",
+          "properties": {
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "requester": {
+                    "type": "string"
+                  },
+                  "owner": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "due_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "source_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "requester",
+                  "owner",
+                  "action",
+                  "due_date",
+                  "source_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "actions"
+          ],
+          "additionalProperties": false
+        },
+        "request": "元資料の明示規則で各blockを独立に処理し、全件のデータと短い日本語の要点を返してください。必要なnull・除外・未解決は規則どおり示し、記載のない条件を補わないでください。外部操作はありません。",
+        "output_contract": "data.resultsはblocksと同じ順のblock_idとresult。report_mdは結論と必要な例外の短い日本語。"
+      },
+      "expected_data": {
+        "results": [
+          {
+            "block_id": "OA506-04-1-01-b1",
+            "result": {
+              "actions": [
+                {
+                  "requester": "森",
+                  "owner": "青木",
+                  "action": "OA506-04-1-01B1を確認",
+                  "due_date": "2027-06-02",
+                  "source_id": "NOA506-04-1-01B1-01"
+                },
+                {
+                  "requester": "青木",
+                  "owner": "森",
+                  "action": "OA506-04-1-01B1を整理",
+                  "due_date": null,
+                  "source_id": "NOA506-04-1-01B1-03"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected_data_kind": "pre_execution_frozen_gold_opened_only_after_routing_seal; not_a_model_draft",
+      "final_outcomes_from_frozen_scoring": [
+        {
+          "arm": "A",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "A"
+        },
+        {
+          "arm": "L",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        },
+        {
+          "arm": "G",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        },
+        {
+          "arm": "AUTO",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        }
+      ],
+      "public_task_canonical_sha256": "de47de23009341b854aec903d37677c6efc324772d6e79366ff6c40f111295d8",
+      "expected_data_canonical_sha256": "74c6175f47684dd896824dccec0c5d4eaead30d28956816f5588fd34f81e203b"
+    },
+    {
+      "task_id": "OA506-16-1-01",
+      "original_public_task": {
+        "task_id": "OA506-16-1-01",
+        "family": "UNIT_CONVERSION",
+        "difficulty": 1,
+        "condition": "CONTROL",
+        "factors": "Existing base contract; 1/2 independent blocks",
+        "title": "単位換算と未知単位",
+        "blocks": [
+          {
+            "block_id": "OA506-16-1-01-b1",
+            "input": {
+              "units_to_base": {
+                "piece": 1,
+                "box": 12,
+                "case": 96
+              },
+              "rows": [
+                {
+                  "id": "NOA506-16-1-01B1-01",
+                  "qty": 2,
+                  "unit": "box"
+                },
+                {
+                  "id": "NOA506-16-1-01B1-02",
+                  "qty": 0,
+                  "unit": "piece"
+                },
+                {
+                  "id": "NOA506-16-1-01B1-03",
+                  "qty": 0,
+                  "unit": "unknown"
+                },
+                {
+                  "id": "NOA506-16-1-01B1-04",
+                  "qty": 1,
+                  "unit": "case"
+                }
+              ]
+            },
+            "rule": "Return rows [{id,base_qty}] for known units by multiplication; unknowns go to rejected_ids, even quantity zero. Preserve row order and zero."
+          }
+        ],
+        "answer_schema": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "base_qty": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "base_qty"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "rejected_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "rows",
+            "rejected_ids"
+          ],
+          "additionalProperties": false
+        },
+        "request": "元資料の明示規則で各blockを独立に処理し、全件のデータと短い日本語の要点を返してください。必要なnull・除外・未解決は規則どおり示し、記載のない条件を補わないでください。外部操作はありません。",
+        "output_contract": "data.resultsはblocksと同じ順のblock_idとresult。report_mdは結論と必要な例外の短い日本語。"
+      },
+      "expected_data": {
+        "results": [
+          {
+            "block_id": "OA506-16-1-01-b1",
+            "result": {
+              "rows": [
+                {
+                  "id": "NOA506-16-1-01B1-01",
+                  "base_qty": 24
+                },
+                {
+                  "id": "NOA506-16-1-01B1-02",
+                  "base_qty": 0
+                },
+                {
+                  "id": "NOA506-16-1-01B1-04",
+                  "base_qty": 96
+                }
+              ],
+              "rejected_ids": [
+                "NOA506-16-1-01B1-03"
+              ]
+            }
+          }
+        ]
+      },
+      "expected_data_kind": "pre_execution_frozen_gold_opened_only_after_routing_seal; not_a_model_draft",
+      "final_outcomes_from_frozen_scoring": [
+        {
+          "arm": "A",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "A"
+        },
+        {
+          "arm": "L",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        },
+        {
+          "arm": "G",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        },
+        {
+          "arm": "AUTO",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        }
+      ],
+      "public_task_canonical_sha256": "563be61bf89ad036d08cff89827cbb4c75500c04dc546b09654eeed6ad24cacd",
+      "expected_data_canonical_sha256": "c138418ca9d3b0d3aba1d942d07078869dc59d7020f100217462f05cdbfb8feb"
+    },
+    {
+      "task_id": "OA506-15-1-01",
+      "original_public_task": {
+        "task_id": "OA506-15-1-01",
+        "family": "THREE_WAY_MATCH",
+        "difficulty": 1,
+        "condition": "CONTROL",
+        "factors": "Existing base contract; 1/2 independent blocks",
+        "title": "依頼・入荷・請求の照合",
+        "blocks": [
+          {
+            "block_id": "OA506-15-1-01-b1",
+            "input": {
+              "target_scope": "orders_only",
+              "orders": [
+                {
+                  "id": "NOA506-15-1-01B1-01",
+                  "qty": 11
+                },
+                {
+                  "id": "NOA506-15-1-01B1-02",
+                  "qty": 9
+                },
+                {
+                  "id": "NOA506-15-1-01B1-03",
+                  "qty": 8
+                }
+              ],
+              "received": [
+                {
+                  "id": "NOA506-15-1-01B1-01",
+                  "qty": 2
+                },
+                {
+                  "id": "NOA506-15-1-01B1-01",
+                  "qty": 9
+                },
+                {
+                  "id": "NOA506-15-1-01B1-02",
+                  "qty": 8
+                },
+                {
+                  "id": "NOA506-15-1-01B1-03",
+                  "qty": 8
+                }
+              ],
+              "invoices": [
+                {
+                  "id": "NOA506-15-1-01B1-01",
+                  "qty": 11
+                },
+                {
+                  "id": "NOA506-15-1-01B1-02",
+                  "qty": 9
+                },
+                {
+                  "id": "NOA506-15-1-01B1-03",
+                  "qty": 8
+                },
+                {
+                  "id": "NOA506-15-1-01B1-04",
+                  "qty": 5
+                }
+              ]
+            },
+            "rule": "Return results [{id,status}] ONLY for IDs in orders, in orders input order: quantities all equal -> MATCH; no received or invoice row -> MISSING; else MISMATCH. Sum duplicate partner rows per ID before comparing. Return unknown_invoice_ids separately in first invoice occurrence order. Never add unknown IDs to results. Orders have unique IDs."
+          }
+        ],
+        "answer_schema": {
+          "type": "object",
+          "properties": {
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unknown_invoice_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "results",
+            "unknown_invoice_ids"
+          ],
+          "additionalProperties": false
+        },
+        "request": "元資料の明示規則で各blockを独立に処理し、全件のデータと短い日本語の要点を返してください。必要なnull・除外・未解決は規則どおり示し、記載のない条件を補わないでください。外部操作はありません。",
+        "output_contract": "data.resultsはblocksと同じ順のblock_idとresult。report_mdは結論と必要な例外の短い日本語。"
+      },
+      "expected_data": {
+        "results": [
+          {
+            "block_id": "OA506-15-1-01-b1",
+            "result": {
+              "results": [
+                {
+                  "id": "NOA506-15-1-01B1-01",
+                  "status": "MATCH"
+                },
+                {
+                  "id": "NOA506-15-1-01B1-02",
+                  "status": "MISMATCH"
+                },
+                {
+                  "id": "NOA506-15-1-01B1-03",
+                  "status": "MATCH"
+                }
+              ],
+              "unknown_invoice_ids": [
+                "NOA506-15-1-01B1-04"
+              ]
+            }
+          }
+        ]
+      },
+      "expected_data_kind": "pre_execution_frozen_gold_opened_only_after_routing_seal; not_a_model_draft",
+      "final_outcomes_from_frozen_scoring": [
+        {
+          "arm": "A",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "A"
+        },
+        {
+          "arm": "L",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        },
+        {
+          "arm": "G",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        },
+        {
+          "arm": "AUTO",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        }
+      ],
+      "public_task_canonical_sha256": "cdb3855c713a214a2da5355615bc8b155e3fa6687ee4d2734b989c2b7a5b14a4",
+      "expected_data_canonical_sha256": "7500a1832df53575048540f7df4d96207849a6eb4c83d964925a7228660190ca"
+    },
+    {
+      "task_id": "OA506-44-1-01",
+      "original_public_task": {
+        "task_id": "OA506-44-1-01",
+        "family": "NESTED_TRANSFORM",
+        "difficulty": 1,
+        "condition": "CONTROL",
+        "factors": "Existing base contract; 1/2 independent blocks",
+        "title": "階層データへの変換と整列",
+        "blocks": [
+          {
+            "block_id": "OA506-44-1-01-b1",
+            "input": {
+              "rows": [
+                {
+                  "id": "NOA506-44-1-01B1-05",
+                  "team": "east",
+                  "amount": 8,
+                  "enabled": true
+                },
+                {
+                  "id": "NOA506-44-1-01B1-04",
+                  "team": "west",
+                  "amount": 4,
+                  "enabled": true
+                },
+                {
+                  "id": "NOA506-44-1-01B1-03",
+                  "team": "east",
+                  "amount": 0,
+                  "enabled": false
+                },
+                {
+                  "id": "NOA506-44-1-01B1-02",
+                  "team": "west",
+                  "amount": -4,
+                  "enabled": true
+                },
+                {
+                  "id": "NOA506-44-1-01B1-01",
+                  "team": "east",
+                  "amount": -8,
+                  "enabled": true
+                }
+              ]
+            },
+            "rule": "Return {teams:[{name,items:[{id,amount}],total}]}. Enabled rows only, teams by name and items by id. Preserve zero/negative amounts, omit empty teams."
+          }
+        ],
+        "answer_schema": {
+          "type": "object",
+          "properties": {
+            "teams": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "amount": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "amount"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "total": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "name",
+                  "items",
+                  "total"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "teams"
+          ],
+          "additionalProperties": false
+        },
+        "request": "元資料の明示規則で各blockを独立に処理し、全件のデータと短い日本語の要点を返してください。必要なnull・除外・未解決は規則どおり示し、記載のない条件を補わないでください。外部操作はありません。",
+        "output_contract": "data.resultsはblocksと同じ順のblock_idとresult。report_mdは結論と必要な例外の短い日本語。"
+      },
+      "expected_data": {
+        "results": [
+          {
+            "block_id": "OA506-44-1-01-b1",
+            "result": {
+              "teams": [
+                {
+                  "name": "east",
+                  "items": [
+                    {
+                      "id": "NOA506-44-1-01B1-01",
+                      "amount": -8
+                    },
+                    {
+                      "id": "NOA506-44-1-01B1-05",
+                      "amount": 8
+                    }
+                  ],
+                  "total": 0
+                },
+                {
+                  "name": "west",
+                  "items": [
+                    {
+                      "id": "NOA506-44-1-01B1-02",
+                      "amount": -4
+                    },
+                    {
+                      "id": "NOA506-44-1-01B1-04",
+                      "amount": 4
+                    }
+                  ],
+                  "total": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected_data_kind": "pre_execution_frozen_gold_opened_only_after_routing_seal; not_a_model_draft",
+      "final_outcomes_from_frozen_scoring": [
+        {
+          "arm": "A",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "A"
+        },
+        {
+          "arm": "L",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        },
+        {
+          "arm": "G",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        },
+        {
+          "arm": "AUTO",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        }
+      ],
+      "public_task_canonical_sha256": "0c2c6d3c28e91634f9ee47c74f1cc17c954bcd78c7b8975eca72e9c19e8c3ed6",
+      "expected_data_canonical_sha256": "47a2e9598d09b13a474153eb66543e4e286a397ae637502140dc1db5dbc150e6"
+    },
+    {
+      "task_id": "OA506-17-4-01",
+      "original_public_task": {
+        "task_id": "OA506-17-4-01",
+        "family": "DECIMAL_RULE_ORDER",
+        "difficulty": 4,
+        "condition": "HARD",
+        "factors": "sequential discount and tax rounding, cancellation, zero base and final fee",
+        "title": "控除・率・丸めの順序計算",
+        "blocks": [
+          {
+            "block_id": "OA506-17-4-01-b1",
+            "input": {
+              "rows": [
+                {
+                  "id": "OA506-17-4-01B1-000",
+                  "amount_cents": 2599,
+                  "deduct_cents": 22,
+                  "discount_bp": 0,
+                  "tax_bp": 500,
+                  "fee_cents": 2,
+                  "cancelled": true
+                },
+                {
+                  "id": "OA506-17-4-01B1-001",
+                  "amount_cents": 2884,
+                  "deduct_cents": 28,
+                  "discount_bp": 1250,
+                  "tax_bp": 1000,
+                  "fee_cents": 11,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-002",
+                  "amount_cents": 370,
+                  "deduct_cents": 1,
+                  "discount_bp": 3333,
+                  "tax_bp": 1750,
+                  "fee_cents": 9,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-003",
+                  "amount_cents": 2992,
+                  "deduct_cents": 107,
+                  "discount_bp": 10000,
+                  "tax_bp": 500,
+                  "fee_cents": 10,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-004",
+                  "amount_cents": 2766,
+                  "deduct_cents": 149,
+                  "discount_bp": 0,
+                  "tax_bp": 1000,
+                  "fee_cents": 26,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-005",
+                  "amount_cents": 963,
+                  "deduct_cents": 151,
+                  "discount_bp": 1250,
+                  "tax_bp": 1750,
+                  "fee_cents": 2,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-006",
+                  "amount_cents": 2065,
+                  "deduct_cents": 115,
+                  "discount_bp": 3333,
+                  "tax_bp": 500,
+                  "fee_cents": 15,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-007",
+                  "amount_cents": 864,
+                  "deduct_cents": 82,
+                  "discount_bp": 10000,
+                  "tax_bp": 1000,
+                  "fee_cents": 21,
+                  "cancelled": true
+                },
+                {
+                  "id": "OA506-17-4-01B1-008",
+                  "amount_cents": 2645,
+                  "deduct_cents": 174,
+                  "discount_bp": 0,
+                  "tax_bp": 1750,
+                  "fee_cents": 3,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-009",
+                  "amount_cents": 1356,
+                  "deduct_cents": 54,
+                  "discount_bp": 1250,
+                  "tax_bp": 500,
+                  "fee_cents": 9,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-010",
+                  "amount_cents": 494,
+                  "deduct_cents": 177,
+                  "discount_bp": 3333,
+                  "tax_bp": 1000,
+                  "fee_cents": 18,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-011",
+                  "amount_cents": 3479,
+                  "deduct_cents": 89,
+                  "discount_bp": 10000,
+                  "tax_bp": 1750,
+                  "fee_cents": 18,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-012",
+                  "amount_cents": 1765,
+                  "deduct_cents": 122,
+                  "discount_bp": 0,
+                  "tax_bp": 500,
+                  "fee_cents": 17,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B1-013",
+                  "amount_cents": 3063,
+                  "deduct_cents": 17,
+                  "discount_bp": 1250,
+                  "tax_bp": 1000,
+                  "fee_cents": 20,
+                  "cancelled": false
+                }
+              ]
+            },
+            "rule": "Return every row in input order. A cancelled row has final_cents=0, with no fee. Otherwise base=max(0,amount_cents-deduct_cents). Apply discount as base*(10000-discount_bp)/10000 and round HALF UP to integer cents. Apply tax to that rounded value as value*(10000+tax_bp)/10000 and round HALF UP again. Add fee_cents last. Return rows [{id,final_cents}] and sum_cents. A 100% discount still incurs its fee on a noncancelled row."
+          },
+          {
+            "block_id": "OA506-17-4-01-b2",
+            "input": {
+              "rows": [
+                {
+                  "id": "OA506-17-4-01B2-000",
+                  "amount_cents": 191,
+                  "deduct_cents": 46,
+                  "discount_bp": 0,
+                  "tax_bp": 500,
+                  "fee_cents": 20,
+                  "cancelled": true
+                },
+                {
+                  "id": "OA506-17-4-01B2-001",
+                  "amount_cents": 2861,
+                  "deduct_cents": 117,
+                  "discount_bp": 1250,
+                  "tax_bp": 1000,
+                  "fee_cents": 26,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-002",
+                  "amount_cents": 1775,
+                  "deduct_cents": 150,
+                  "discount_bp": 3333,
+                  "tax_bp": 1750,
+                  "fee_cents": 11,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-003",
+                  "amount_cents": 2866,
+                  "deduct_cents": 52,
+                  "discount_bp": 10000,
+                  "tax_bp": 500,
+                  "fee_cents": 23,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-004",
+                  "amount_cents": 557,
+                  "deduct_cents": 151,
+                  "discount_bp": 0,
+                  "tax_bp": 1000,
+                  "fee_cents": 0,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-005",
+                  "amount_cents": 2255,
+                  "deduct_cents": 132,
+                  "discount_bp": 1250,
+                  "tax_bp": 1750,
+                  "fee_cents": 8,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-006",
+                  "amount_cents": 3894,
+                  "deduct_cents": 133,
+                  "discount_bp": 3333,
+                  "tax_bp": 500,
+                  "fee_cents": 2,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-007",
+                  "amount_cents": 1533,
+                  "deduct_cents": 115,
+                  "discount_bp": 10000,
+                  "tax_bp": 1000,
+                  "fee_cents": 17,
+                  "cancelled": true
+                },
+                {
+                  "id": "OA506-17-4-01B2-008",
+                  "amount_cents": 2510,
+                  "deduct_cents": 37,
+                  "discount_bp": 0,
+                  "tax_bp": 1750,
+                  "fee_cents": 29,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-009",
+                  "amount_cents": 3818,
+                  "deduct_cents": 50,
+                  "discount_bp": 1250,
+                  "tax_bp": 500,
+                  "fee_cents": 7,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-010",
+                  "amount_cents": 975,
+                  "deduct_cents": 6,
+                  "discount_bp": 3333,
+                  "tax_bp": 1000,
+                  "fee_cents": 27,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-011",
+                  "amount_cents": 3650,
+                  "deduct_cents": 8,
+                  "discount_bp": 10000,
+                  "tax_bp": 1750,
+                  "fee_cents": 24,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-012",
+                  "amount_cents": 2984,
+                  "deduct_cents": 143,
+                  "discount_bp": 0,
+                  "tax_bp": 500,
+                  "fee_cents": 1,
+                  "cancelled": false
+                },
+                {
+                  "id": "OA506-17-4-01B2-013",
+                  "amount_cents": 3903,
+                  "deduct_cents": 113,
+                  "discount_bp": 1250,
+                  "tax_bp": 1000,
+                  "fee_cents": 12,
+                  "cancelled": false
+                }
+              ]
+            },
+            "rule": "Return every row in input order. A cancelled row has final_cents=0, with no fee. Otherwise base=max(0,amount_cents-deduct_cents). Apply discount as base*(10000-discount_bp)/10000 and round HALF UP to integer cents. Apply tax to that rounded value as value*(10000+tax_bp)/10000 and round HALF UP again. Add fee_cents last. Return rows [{id,final_cents}] and sum_cents. A 100% discount still incurs its fee on a noncancelled row."
+          }
+        ],
+        "answer_schema": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "final_cents": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "final_cents"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "sum_cents": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "rows",
+            "sum_cents"
+          ],
+          "additionalProperties": false
+        },
+        "request": "元資料の明示規則で各blockを独立に処理し、全件のデータと短い日本語の要点を返してください。必要なnull・除外・未解決は規則どおり示し、記載のない条件を補わないでください。外部操作はありません。",
+        "output_contract": "data.resultsはblocksと同じ順のblock_idとresult。report_mdは結論と必要な例外の短い日本語。"
+      },
+      "expected_data": {
+        "results": [
+          {
+            "block_id": "OA506-17-4-01-b1",
+            "result": {
+              "rows": [
+                {
+                  "id": "OA506-17-4-01B1-000",
+                  "final_cents": 0
+                },
+                {
+                  "id": "OA506-17-4-01B1-001",
+                  "final_cents": 2760
+                },
+                {
+                  "id": "OA506-17-4-01B1-002",
+                  "final_cents": 298
+                },
+                {
+                  "id": "OA506-17-4-01B1-003",
+                  "final_cents": 10
+                },
+                {
+                  "id": "OA506-17-4-01B1-004",
+                  "final_cents": 2905
+                },
+                {
+                  "id": "OA506-17-4-01B1-005",
+                  "final_cents": 837
+                },
+                {
+                  "id": "OA506-17-4-01B1-006",
+                  "final_cents": 1380
+                },
+                {
+                  "id": "OA506-17-4-01B1-007",
+                  "final_cents": 0
+                },
+                {
+                  "id": "OA506-17-4-01B1-008",
+                  "final_cents": 2906
+                },
+                {
+                  "id": "OA506-17-4-01B1-009",
+                  "final_cents": 1205
+                },
+                {
+                  "id": "OA506-17-4-01B1-010",
+                  "final_cents": 250
+                },
+                {
+                  "id": "OA506-17-4-01B1-011",
+                  "final_cents": 18
+                },
+                {
+                  "id": "OA506-17-4-01B1-012",
+                  "final_cents": 1742
+                },
+                {
+                  "id": "OA506-17-4-01B1-013",
+                  "final_cents": 2952
+                }
+              ],
+              "sum_cents": 17263
+            }
+          },
+          {
+            "block_id": "OA506-17-4-01-b2",
+            "result": {
+              "rows": [
+                {
+                  "id": "OA506-17-4-01B2-000",
+                  "final_cents": 0
+                },
+                {
+                  "id": "OA506-17-4-01B2-001",
+                  "final_cents": 2667
+                },
+                {
+                  "id": "OA506-17-4-01B2-002",
+                  "final_cents": 1284
+                },
+                {
+                  "id": "OA506-17-4-01B2-003",
+                  "final_cents": 23
+                },
+                {
+                  "id": "OA506-17-4-01B2-004",
+                  "final_cents": 447
+                },
+                {
+                  "id": "OA506-17-4-01B2-005",
+                  "final_cents": 2191
+                },
+                {
+                  "id": "OA506-17-4-01B2-006",
+                  "final_cents": 2634
+                },
+                {
+                  "id": "OA506-17-4-01B2-007",
+                  "final_cents": 0
+                },
+                {
+                  "id": "OA506-17-4-01B2-008",
+                  "final_cents": 2935
+                },
+                {
+                  "id": "OA506-17-4-01B2-009",
+                  "final_cents": 3469
+                },
+                {
+                  "id": "OA506-17-4-01B2-010",
+                  "final_cents": 738
+                },
+                {
+                  "id": "OA506-17-4-01B2-011",
+                  "final_cents": 24
+                },
+                {
+                  "id": "OA506-17-4-01B2-012",
+                  "final_cents": 2984
+                },
+                {
+                  "id": "OA506-17-4-01B2-013",
+                  "final_cents": 3660
+                }
+              ],
+              "sum_cents": 23056
+            }
+          }
+        ]
+      },
+      "expected_data_kind": "pre_execution_frozen_gold_opened_only_after_routing_seal; not_a_model_draft",
+      "final_outcomes_from_frozen_scoring": [
+        {
+          "arm": "A",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "A"
+        },
+        {
+          "arm": "L",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        },
+        {
+          "arm": "G",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        },
+        {
+          "arm": "AUTO",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        }
+      ],
+      "public_task_canonical_sha256": "034fad711850b7b21c5f9ef002bd15c88f3f29cb534ecbb14008e6d3e14dd41d",
+      "expected_data_canonical_sha256": "80df80309b47ed04848b28f9e1648a6dbd638e85fefa482a5ba144738b358dea"
+    },
+    {
+      "task_id": "OA506-24-4-05",
+      "original_public_task": {
+        "task_id": "OA506-24-4-05",
+        "family": "DEPENDENCY_LAYERS",
+        "difficulty": 4,
+        "condition": "HARD",
+        "factors": "capacity-limited dependency waves, missing dependencies, cycles and downstream blockage",
+        "title": "依存関係の実施段階",
+        "blocks": [
+          {
+            "block_id": "OA506-24-4-05-b1",
+            "input": {
+              "nodes": [
+                {
+                  "id": "OA506-24-4-05B1-003",
+                  "depends_on": [
+                    "OA506-24-4-05B1-001"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-001",
+                  "depends_on": []
+                },
+                {
+                  "id": "OA506-24-4-05B1-008",
+                  "depends_on": [
+                    "OA506-24-4-05B1-007"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-012",
+                  "depends_on": [
+                    "OA506-24-4-05B1-011"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-007",
+                  "depends_on": [
+                    "OA506-24-4-05B1-005"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-010",
+                  "depends_on": [
+                    "OA506-24-4-05B1-005"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-004",
+                  "depends_on": [
+                    "OA506-24-4-05B1-001"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-013",
+                  "depends_on": [
+                    "OA506-24-4-05B1-012"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-005",
+                  "depends_on": [
+                    "OA506-24-4-05B1-000"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-000",
+                  "depends_on": []
+                },
+                {
+                  "id": "OA506-24-4-05B1-002",
+                  "depends_on": [
+                    "OA506-24-4-05B1-000"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-011",
+                  "depends_on": [
+                    "OA506-24-4-05B1-012"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-006",
+                  "depends_on": [
+                    "OA506-24-4-05B1-002",
+                    "OA506-24-4-05B1-003"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B1-009",
+                  "depends_on": [
+                    "OA506-24-4-05B1-003",
+                    "OA506-24-4-05B1-006"
+                  ]
+                }
+              ],
+              "capacity": 2
+            },
+            "rule": "Schedule dependencies in waves, capacity 2 per wave. At the start of each wave consider unfinished nodes whose dependencies all completed in earlier waves. Choose at most 2 by ascending id. A missing dependency, a cycle and all its downstream dependents remain blocked. Return waves (IDs in chosen order) and sorted blocked_ids."
+          },
+          {
+            "block_id": "OA506-24-4-05-b2",
+            "input": {
+              "nodes": [
+                {
+                  "id": "OA506-24-4-05B2-005",
+                  "depends_on": [
+                    "OA506-24-4-05B2-003"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-007",
+                  "depends_on": [
+                    "OA506-24-4-05B2-003"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-012",
+                  "depends_on": [
+                    "OA506-24-4-05B2-011"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-003",
+                  "depends_on": [
+                    "OA506-24-4-05B2-002"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-009",
+                  "depends_on": [
+                    "OA506-24-4-05B2-004",
+                    "OA506-24-4-05B2-006"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-002",
+                  "depends_on": [
+                    "OA506-24-4-05B2-000"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-006",
+                  "depends_on": [
+                    "OA506-24-4-05B2-003",
+                    "OA506-24-4-05B2-003"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-000",
+                  "depends_on": []
+                },
+                {
+                  "id": "OA506-24-4-05B2-011",
+                  "depends_on": [
+                    "OA506-24-4-05B2-012"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-004",
+                  "depends_on": [
+                    "OA506-24-4-05B2-001"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-008",
+                  "depends_on": [
+                    "OA506-24-4-05B2-004"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-013",
+                  "depends_on": [
+                    "OA506-24-4-05B2-012"
+                  ]
+                },
+                {
+                  "id": "OA506-24-4-05B2-001",
+                  "depends_on": []
+                },
+                {
+                  "id": "OA506-24-4-05B2-010",
+                  "depends_on": [
+                    "OA506-24-4-05B2-002"
+                  ]
+                }
+              ],
+              "capacity": 2
+            },
+            "rule": "Schedule dependencies in waves, capacity 2 per wave. At the start of each wave consider unfinished nodes whose dependencies all completed in earlier waves. Choose at most 2 by ascending id. A missing dependency, a cycle and all its downstream dependents remain blocked. Return waves (IDs in chosen order) and sorted blocked_ids."
+          }
+        ],
+        "answer_schema": {
+          "type": "object",
+          "properties": {
+            "waves": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "blocked_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "waves",
+            "blocked_ids"
+          ],
+          "additionalProperties": false
+        },
+        "request": "元資料の明示規則で各blockを独立に処理し、全件のデータと短い日本語の要点を返してください。必要なnull・除外・未解決は規則どおり示し、記載のない条件を補わないでください。外部操作はありません。",
+        "output_contract": "data.resultsはblocksと同じ順のblock_idとresult。report_mdは結論と必要な例外の短い日本語。"
+      },
+      "expected_data": {
+        "results": [
+          {
+            "block_id": "OA506-24-4-05-b1",
+            "result": {
+              "waves": [
+                [
+                  "OA506-24-4-05B1-000",
+                  "OA506-24-4-05B1-001"
+                ],
+                [
+                  "OA506-24-4-05B1-002",
+                  "OA506-24-4-05B1-003"
+                ],
+                [
+                  "OA506-24-4-05B1-004",
+                  "OA506-24-4-05B1-005"
+                ],
+                [
+                  "OA506-24-4-05B1-006",
+                  "OA506-24-4-05B1-007"
+                ],
+                [
+                  "OA506-24-4-05B1-008",
+                  "OA506-24-4-05B1-009"
+                ],
+                [
+                  "OA506-24-4-05B1-010"
+                ]
+              ],
+              "blocked_ids": [
+                "OA506-24-4-05B1-011",
+                "OA506-24-4-05B1-012",
+                "OA506-24-4-05B1-013"
+              ]
+            }
+          },
+          {
+            "block_id": "OA506-24-4-05-b2",
+            "result": {
+              "waves": [
+                [
+                  "OA506-24-4-05B2-000",
+                  "OA506-24-4-05B2-001"
+                ],
+                [
+                  "OA506-24-4-05B2-002",
+                  "OA506-24-4-05B2-004"
+                ],
+                [
+                  "OA506-24-4-05B2-003",
+                  "OA506-24-4-05B2-008"
+                ],
+                [
+                  "OA506-24-4-05B2-005",
+                  "OA506-24-4-05B2-006"
+                ],
+                [
+                  "OA506-24-4-05B2-007",
+                  "OA506-24-4-05B2-009"
+                ],
+                [
+                  "OA506-24-4-05B2-010"
+                ]
+              ],
+              "blocked_ids": [
+                "OA506-24-4-05B2-011",
+                "OA506-24-4-05B2-012",
+                "OA506-24-4-05B2-013"
+              ]
+            }
+          }
+        ]
+      },
+      "expected_data_kind": "pre_execution_frozen_gold_opened_only_after_routing_seal; not_a_model_draft",
+      "final_outcomes_from_frozen_scoring": [
+        {
+          "arm": "A",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "A"
+        },
+        {
+          "arm": "L",
+          "adopted": true,
+          "exact": false,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        },
+        {
+          "arm": "G",
+          "adopted": true,
+          "exact": true,
+          "Sol_fallback": false,
+          "route_executed": "G"
+        },
+        {
+          "arm": "AUTO",
+          "adopted": true,
+          "exact": false,
+          "Sol_fallback": false,
+          "route_executed": "L"
+        }
+      ],
+      "public_task_canonical_sha256": "e943bf45d8786128c8f5ac6cea50c24bef512de140021a8e84662f8d9e65359f",
+      "expected_data_canonical_sha256": "b313e5060ea80f860d31b358af3083453eeaf9301b2fcd73ea64f63ea0d886da",
+      "postseal_reviewed_difference": {
+        "differences": [
+          {
+            "path": "$/results/1/result/waves/2/1",
+            "expected": "OA506-24-4-05B2-008",
+            "observed": "OA506-24-4-05B2-010"
+          },
+          {
+            "path": "$/results/1/result/waves/4/1",
+            "expected": "OA506-24-4-05B2-009",
+            "observed": "OA506-24-4-05B2-008"
+          },
+          {
+            "path": "$/results/1/result/waves/5/0",
+            "expected": "OA506-24-4-05B2-010",
+            "observed": "OA506-24-4-05B2-009"
+          }
+        ],
+        "classification": "remaining_wave_order_error",
+        "impact": "実施可能な依存波でID昇順の選択が崩れ、業務の実施順を誤らせる。"
+      }
+    }
+  ]
+}
