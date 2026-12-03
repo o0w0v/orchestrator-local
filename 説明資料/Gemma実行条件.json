@@ -1,0 +1,183 @@
+{
+  "scope": "completed_allocation_batches_1_to_6; current_machine_observation_separately_labelled",
+  "machine_observation": {
+    "observed_at_utc": "2026-12-03T13:40:50.8633160Z",
+    "method": "read-only CIM, nvidia-smi, Ollama version/tags/show; no inference or changes",
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-13700K",
+      "NumberOfCores": 16,
+      "NumberOfLogicalProcessors": 24
+    },
+    "os": {
+      "Caption": "Microsoft Windows 11 Pro",
+      "Version": "10.0.26200",
+      "BuildNumber": "26200",
+      "OSArchitecture": "64 ビット"
+    },
+    "physical_memory_bytes": 68719476736,
+    "memory_modules": [
+      {
+        "Capacity": 17179869184,
+        "Speed": 3200
+      },
+      {
+        "Capacity": 17179869184,
+        "Speed": 3200
+      },
+      {
+        "Capacity": 17179869184,
+        "Speed": 3200
+      },
+      {
+        "Capacity": 17179869184,
+        "Speed": 3200
+      }
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 3080",
+    "gpu_vram_MiB": 10240,
+    "gpu_driver_version": "610.88",
+    "ollama_version": "0.40.18",
+    "full_historical_hardware_snapshot_for_each_batch": false,
+    "observation_sha256": "e609189ceebaa11274a0960a6f5196166ff21ab2de33c18528dc83f113aa1ac4"
+  },
+  "model": {
+    "tag": "gemma4:26b",
+    "digest": "08ae7ec1744bd7f451c4a530afb39d2673ad9d07a8369b8a33a3613b41212a68",
+    "reported_details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "gemma4",
+      "families": [
+        "gemma4"
+      ],
+      "parameter_size": "25.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2816,
+      "runner": "ggml"
+    },
+    "reported_base_model": "Gemma 4 26B A4B It",
+    "reported_parameter_count": 25233142046,
+    "reported_tag_storage_bytes": 18604148513,
+    "reported_model_parameters_current": "draft_num_predict              3\ntemperature                    1\ntop_k                          64\ntop_p                          0.95",
+    "details_observation_is_current_and_digest_matches_all_six_batches": true
+  },
+  "request_settings_matching_all_six_model_selection_records": {
+    "think": true,
+    "keep_alive": "5m",
+    "options": {
+      "num_ctx": 65536,
+      "num_predict": 32768,
+      "seed": 20260926,
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "job_timeout_seconds": 1200,
+    "stream": true,
+    "truncate": false,
+    "format": "per_task_JSON_schema",
+    "request_contract_source": "orchestrator_local/worker.py",
+    "settings_file_sha256": "789394861df182fcb911b74ef524b778e669fd5317aff619f63784882cd4a1ac"
+  },
+  "ollama_environment_settings": {
+    "OLLAMA_FLASH_ATTENTION": "1",
+    "OLLAMA_KV_CACHE_TYPE": "f16",
+    "OLLAMA_MAX_LOADED_MODELS": "1",
+    "OLLAMA_NUM_PARALLEL": "1"
+  },
+  "batch_evidence": [
+    {
+      "batch": 1,
+      "source_id": "orchestrator-allocation-5000-batch-001-recovery-003",
+      "model_selection_sha256": "c978b02941c29de7e4d250a0e50978a89abc0f725a2df1d29a68799f1e726f4e",
+      "local_preflight_sha256": "7605d3571374c706f25f53fbf5050a5613f197a7186af28c6b43ef4f2f84dba4",
+      "token_accounting_sha256": "c8025c126362003bc9987b8d4caf6b3ead2edd6da9cdb56f87f7ee9d50df822d",
+      "rates_sha256": "ca6bfad629637398f744b3a084f615e1feb9e1cbe19882410608c72602870126",
+      "ollama_preflight_version": "0.40.16",
+      "completed_physical_cloud_calls_recalculated": 1954,
+      "sessions_increment_sum_matches_saved_counter": 1951,
+      "interrupted_prefix_usage_included_sessions": 0,
+      "recorded_cost_recalculation": "all_completed_records_match_exactly",
+      "accounting_scope": "known_recorded_usage_only_not_invoice"
+    },
+    {
+      "batch": 2,
+      "source_id": "orchestrator-allocation-5000-batch-002-recovery-002",
+      "model_selection_sha256": "c978b02941c29de7e4d250a0e50978a89abc0f725a2df1d29a68799f1e726f4e",
+      "local_preflight_sha256": "792569085132e11fd2d0dac84ffd461ca7c7c73554ce5be55479c62863b746ba",
+      "token_accounting_sha256": "df8bd892bcefabd20c785417f34cb64138fd2136906436756f90dd2d3ac0a0e8",
+      "rates_sha256": "d4acb7ac0099de74c6c45caf2965c5d2fe811f385feaea98247afa811b9dbc0d",
+      "ollama_preflight_version": "0.40.18",
+      "completed_physical_cloud_calls_recalculated": 1970,
+      "sessions_increment_sum_matches_saved_counter": 1969,
+      "interrupted_prefix_usage_included_sessions": 1,
+      "recorded_cost_recalculation": "all_completed_records_match_exactly",
+      "accounting_scope": "known_recorded_usage_only_not_invoice"
+    },
+    {
+      "batch": 3,
+      "source_id": "orchestrator-allocation-5000-batch-003",
+      "model_selection_sha256": "c978b02941c29de7e4d250a0e50978a89abc0f725a2df1d29a68799f1e726f4e",
+      "local_preflight_sha256": "7b5bf69b9efe717dc26a98761c3b0246c1898e28c9654707d9c75a78d39539ca",
+      "token_accounting_sha256": "1c1ac4f217d91f2598ef295b94a857d29f27950e0d3d47e85abbe73ece21c091",
+      "rates_sha256": "d4acb7ac0099de74c6c45caf2965c5d2fe811f385feaea98247afa811b9dbc0d",
+      "ollama_preflight_version": "0.40.18",
+      "completed_physical_cloud_calls_recalculated": 1958,
+      "sessions_increment_sum_matches_saved_counter": 1953,
+      "interrupted_prefix_usage_included_sessions": 0,
+      "recorded_cost_recalculation": "all_completed_records_match_exactly",
+      "accounting_scope": "known_recorded_usage_only_not_invoice"
+    },
+    {
+      "batch": 4,
+      "source_id": "orchestrator-allocation-5000-batch-004",
+      "model_selection_sha256": "c978b02941c29de7e4d250a0e50978a89abc0f725a2df1d29a68799f1e726f4e",
+      "local_preflight_sha256": "6627e7bb8d28b5e2864c87883362d604d682cb3409c7cf01535c69d81df01888",
+      "token_accounting_sha256": "26f47d9eb16b8928bc576c4fa5fcb4f054fc0973855d8eeb808b98d5030c48c3",
+      "rates_sha256": "d4acb7ac0099de74c6c45caf2965c5d2fe811f385feaea98247afa811b9dbc0d",
+      "ollama_preflight_version": "0.40.18",
+      "completed_physical_cloud_calls_recalculated": 1952,
+      "sessions_increment_sum_matches_saved_counter": 1951,
+      "interrupted_prefix_usage_included_sessions": 0,
+      "recorded_cost_recalculation": "all_completed_records_match_exactly",
+      "accounting_scope": "known_recorded_usage_only_not_invoice"
+    },
+    {
+      "batch": 5,
+      "source_id": "orchestrator-allocation-5000-batch-005",
+      "model_selection_sha256": "e5295d87c709c8a5f2d1c0ff23f7eddf7ff8197187b1da8851783244f190afb7",
+      "local_preflight_sha256": "69465c7990df2dd31394629dc0f2b1734adf221a9c2d345efc5fffa6e110fcfb",
+      "token_accounting_sha256": "24031a0e616939baef4711cc21495064c860f985ee6450c82b09284b2c2ce5c6",
+      "rates_sha256": "d4acb7ac0099de74c6c45caf2965c5d2fe811f385feaea98247afa811b9dbc0d",
+      "ollama_preflight_version": "0.40.18",
+      "completed_physical_cloud_calls_recalculated": 1955,
+      "sessions_increment_sum_matches_saved_counter": 1948,
+      "interrupted_prefix_usage_included_sessions": 0,
+      "recorded_cost_recalculation": "all_completed_records_match_exactly",
+      "accounting_scope": "known_recorded_usage_only_not_invoice"
+    },
+    {
+      "batch": 6,
+      "source_id": "orchestrator-allocation-5000-batch-006",
+      "model_selection_sha256": "e5295d87c709c8a5f2d1c0ff23f7eddf7ff8197187b1da8851783244f190afb7",
+      "local_preflight_sha256": "b597bbb0cf457863ac37e5fc7c92c477a3fa435dafefbcb197fb5ab628906013",
+      "token_accounting_sha256": "204a556818af986f2e2cec2b5559858835244bfd33af4ae265d445f9a83ce2c8",
+      "rates_sha256": "d4acb7ac0099de74c6c45caf2965c5d2fe811f385feaea98247afa811b9dbc0d",
+      "ollama_preflight_version": "0.40.18",
+      "completed_physical_cloud_calls_recalculated": 1946,
+      "sessions_increment_sum_matches_saved_counter": 1937,
+      "interrupted_prefix_usage_included_sessions": 0,
+      "recorded_cost_recalculation": "all_completed_records_match_exactly",
+      "accounting_scope": "known_recorded_usage_only_not_invoice"
+    }
+  ],
+  "limits": [
+    "Hardware is a dated current observation, not a claim that every historical batch used identical hardware/driver state.",
+    "Environment entries are settings; exact per-call layer placement, effective kernels, peak RAM/VRAM and power are not established here.",
+    "Model tag storage size, KV-cache precision and live RAM/VRAM usage are different quantities.",
+    "Explicit seed/settings do not guarantee identical output on another runtime, machine or server version.",
+    "These are experimental conditions, not minimum hardware requirements or a general optimal preset.",
+    "Cost arithmetic matches recorded counters; actual invoices and unknown interrupted usage remain unverified."
+  ]
+}
