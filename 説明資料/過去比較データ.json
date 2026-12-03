@@ -1,7 +1,7 @@
 {
-  "as_of_jst": "2026-12-02",
-  "purpose": "比較可能な過去試験の範囲別表示。共通4方式の第1〜第5バッチは累計2500課題.jsonへ合算し、その他の異質な試験は混合しない。",
-  "completed_batches_aggregate": "累計2500課題.json",
+  "as_of_jst": "2026-12-03",
+  "purpose": "共通4方式の第1〜第6バッチは累計3000課題.jsonへ合算し、その他の異質な試験は混合しない。",
+  "completed_batches_aggregate": "累計3000課題.json",
   "cost_basis": "各試験のnative reported usageを当時固定したStandardレートで換算した比較用小計。実請求ではない。",
   "includes": "各比較範囲に実施した振り分け・相談設計・作成・確認・修復・fallback。工程限定比較は別図。",
   "excludes_from_operating": "研究用準備・監視・分析・報告および研究目的の独立監査。実支出を0とはしない。",
@@ -925,6 +925,108 @@
             "A": 0,
             "L": 0,
             "G": 0,
+            "AUTO": 0
+          }
+        },
+        {
+          "id": "OA500-6",
+          "label": "割り振り・第6バッチ（難化再検証）",
+          "tasks": 500,
+          "baseline": {
+            "label": "Sol単独",
+            "Credits": "426.62238",
+            "quality": "完全一致500/500",
+            "quality_warning": false,
+            "baseline_index": "100",
+            "subtotal_reduction_percent": "0"
+          },
+          "alternatives": [
+            {
+              "label": "Luna＋Sol確認",
+              "Credits": "208.9801965",
+              "quality": "完全一致497/500",
+              "quality_warning": true,
+              "baseline_index": "48.98481802572101351082425634",
+              "subtotal_reduction_percent": "51.01518197427898648917574366"
+            },
+            {
+              "label": "全件Gemma＋Sol確認",
+              "Credits": "165.05175",
+              "quality": "完全一致500/500",
+              "quality_warning": false,
+              "baseline_index": "38.68801960178460398631689224",
+              "subtotal_reduction_percent": "61.31198039821539601368310776"
+            },
+            {
+              "label": "型別の自動分担",
+              "Credits": "197.7894380",
+              "quality": "完全一致498/500",
+              "quality_warning": true,
+              "baseline_index": "46.36171173204743736134986636",
+              "subtotal_reduction_percent": "53.63828826795256263865013364",
+              "additional_cost_note": "Luna比5.35%減・不一致2件"
+            }
+          ],
+          "comparison_kind": "従来級200件・難化300件を含む新規500課題",
+          "quality_metric": "採用データ完全一致",
+          "note": "Luna経路は依存波の順序2件と換算1件、自動は同じ依存波2件で不一致。Gemma最終500はSol確認・引取り22件込み。 Gの1課題に未計測消費が残る。",
+          "flags": [
+            "固定型ルールの比較。元依頼からのLuna分類は未測定",
+            "Gの1課題に未計測消費あり",
+            "未計測消費あり"
+          ],
+          "sources": [
+            {
+              "path": "orchestrator-allocation-5000-batch-006/EXPERIMENT_PLAN.json",
+              "sha256": "25ab8dc41e69323b963a6a6d85df916fb5d73002bbb354dfb0f090779010e851"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/EXECUTION_FREEZE.json",
+              "sha256": "36010cd1e0661cfa0b8c622aa186908a023d92edb3ae8d1ff3dc233e1ee84f51"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/MACHINE_SCORING_COMPLETE.json",
+              "sha256": "369949acdc00dd70da8e24d13202887222593f5b5a74c223bac1d2719b652e2c"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/SCORING.json",
+              "sha256": "767174bc743e642053d9b544175219a4b5b04c89a66d5ab1ecd52bc51ccc2a57"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/TOKEN_ACCOUNTING.json",
+              "sha256": "204a556818af986f2e2cec2b5559858835244bfd33af4ae265d445f9a83ce2c8"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/STAGE_OUTCOMES.json",
+              "sha256": "d12bccb62135b6e1dffc55a4ac4321119c36db244e7881e8ba60affbb047a743"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/DIFFICULTY_COMPARISON.json",
+              "sha256": "f62d649ae623ecd5ff1a42314b407b3c2af04c25a596b1e140bacb36d0952c18"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/COMPLETION_REVIEW.json",
+              "sha256": "19403beac545a48d5366f86c81afaac565339055e6f7586a79bb0e30afe84889"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/COMPLETION_REVIEW_JA.md",
+              "sha256": "dc7c958f8016fe01aa1700a3e6d35a6d47155cfa60219aca3dbcddc6a168ef34"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/COMPLETION_REVIEW_FREEZE.json",
+              "sha256": "2da204162c99fa9ae340eba6724362c33d81fa792be7da06b99ee22b4a2d0f26"
+            },
+            {
+              "path": "orchestrator-allocation-5000-batch-006/SUMMARY_COMPLETE.json",
+              "sha256": "af147a81ab8d88714522a3429de414d38ff51103394b89ad5916583cefe0bc61"
+            }
+          ],
+          "source_id": "orchestrator-allocation-5000-batch-006",
+          "AUTO_less_than_Luna_percent": "5.354937303832040372303889570",
+          "uncertain_usage_tasks": {
+            "A": 0,
+            "L": 0,
+            "G": 1,
             "AUTO": 0
           }
         }
