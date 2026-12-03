@@ -1,0 +1,24 @@
+{
+  "currency": "USD",
+  "usd_per_credit": "0.04",
+  "checked_at_jst": "2026-12-03",
+  "kind": "fixed_display_assumption_not_actual_invoice_or_universal_purchase_price",
+  "basis": "The official Standard USD and credit rate cards imply 0.04 USD per credit for the Sol and Luna rows. Apply this one fixed factor to the historical recorded credit subtotals; do not reprice historical usage.",
+  "sources": [
+    "https://learn.chatgpt.com/docs/pricing#token-rates",
+    "https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing",
+    "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+  ],
+  "display_decimal_places": 2,
+  "historical_panel_decimal_places": 3,
+  "rounding": "ROUND_HALF_UP; calculate reductions before display rounding",
+  "actual_invoice_usd": null,
+  "unknown_usage_usd": null,
+  "electricity_usd": null,
+  "notes": [
+    "Credit purchase prices and discounts depend on the account, plan or agreement.",
+    "Missing usage remains unknown. The conversion does not make the known subtotal a fully measured total.",
+    "Token-only comparisons have no monetary amount and are not converted.",
+    "Experimental inputs, quality counts and historical credit accounting remain unchanged."
+  ]
+}
