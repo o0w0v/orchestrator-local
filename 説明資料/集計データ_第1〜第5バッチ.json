@@ -1,0 +1,422 @@
+{
+  "as_of_jst": "2026-12-02",
+  "application_version": "0.8.0",
+  "knowledge_version": "2026-11-30.1",
+  "basis": "Native reported usage valued at fixed historical Standard rates, including review/repair/fallback",
+  "source": "../orchestrator_local/routing_knowledge.json",
+  "source_sha256_local_bytes": "6fe6d68030025281b4dfeb94c8777dfa81d186d18f958dc4a3a5c16d1d35c0b3",
+  "included_completed_batches": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "batch_5": "COMPLETE_INCLUDED",
+  "batches": [
+    {
+      "batch": 1,
+      "source_id": "orchestrator-allocation-5000-batch-001-recovery-003",
+      "routing_Gemma_families": [
+        "MULTIHOP_LOOKUP",
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "386.06231",
+          "uncertain_usage_tasks": 2,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 24,
+          "Credits": "167.6223680",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 25,
+          "Credits": "140.03208",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 48725.56449627876
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 44,
+          "Credits": "167.2455750",
+          "uncertain_usage_tasks": 2,
+          "Local_job_observed_seconds": 16184.10668349266
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 499,
+        "cheaper": 111,
+        "same_cost": 349,
+        "more_expensive": 38,
+        "NEITHER": 1,
+        "cost_unknown": 2
+      },
+      "auto_less_than_Sol_percent": "56.67912389582914737260935935",
+      "auto_less_than_Luna_percent": "0.2247868255864277015821659315",
+      "auto_less_than_Luna_Credits": "0.3767930"
+    },
+    {
+      "batch": 2,
+      "source_id": "orchestrator-allocation-5000-batch-002-recovery-002",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "385.36464",
+          "uncertain_usage_tasks": 2,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 13,
+          "Credits": "149.3893850",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 18,
+          "Credits": "122.84878",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 47356.744804143906
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 12,
+          "Credits": "143.4711940",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 9025.126678466797
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 500,
+        "cheaper": 84,
+        "same_cost": 400,
+        "more_expensive": 15,
+        "cost_unknown": 1
+      },
+      "auto_less_than_Sol_percent": "62.77001595164517429518183090",
+      "auto_less_than_Luna_percent": "3.961587364456986016777564216",
+      "auto_less_than_Luna_Credits": "5.9181910"
+    },
+    {
+      "batch": 3,
+      "source_id": "orchestrator-allocation-5000-batch-003",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "352.99688",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 16,
+          "Credits": "116.9882525",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "111.78289",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 48700.58291435242
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 12,
+          "Credits": "111.7947270",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 9060.080109357834
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 498,
+        "same_cost": 400,
+        "cheaper": 91,
+        "more_expensive": 9,
+        "NEITHER": 2
+      },
+      "auto_less_than_Sol_percent": "68.32982574803494013884768613",
+      "auto_less_than_Luna_percent": "4.439356421705675106139396347",
+      "auto_less_than_Luna_Credits": "5.1935255"
+    },
+    {
+      "batch": 4,
+      "source_id": "orchestrator-allocation-5000-batch-004",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "355.12869",
+          "uncertain_usage_tasks": 1,
+          "Local_job_observed_seconds": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 18,
+          "Credits": "120.5927635",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "113.72931",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 47333.28664851189
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 15,
+          "Credits": "115.6914595",
+          "uncertain_usage_tasks": 0,
+          "Local_job_observed_seconds": 9022.588460683823
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 500,
+        "same_cost": 400,
+        "cheaper": 94,
+        "more_expensive": 6
+      },
+      "auto_less_than_Sol_percent": "67.42266599186903204018802311",
+      "auto_less_than_Luna_percent": "4.064343379940870166724390556",
+      "auto_less_than_Luna_Credits": "4.9013040"
+    },
+    {
+      "batch": 5,
+      "source_id": "orchestrator-allocation-5000-batch-005",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "451.12065",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 24415.097999999358,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "189.3569255",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 15545.174000001221,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 494,
+          "wrong_adopted_data": 6,
+          "not_adopted": 0,
+          "Sol_fallback": 25,
+          "Credits": "154.70639",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 5426.178999999189,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 67705.6385512352,
+          "Local_generation_measured_seconds": 66261.0837444,
+          "Local_generation_missing": 1
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 29,
+          "Credits": "182.6750870",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 13258.756000000867,
+          "Local_jobs": 100,
+          "Local_job_observed_seconds": 17971.04323244095,
+          "Local_generation_measured_seconds": 17135.464447099996,
+          "Local_generation_missing": 1
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 500,
+        "same_cost": 400,
+        "cheaper": 86,
+        "more_expensive": 14
+      },
+      "auto_less_than_Sol_percent": "59.50637883679233038877737031",
+      "auto_less_than_Luna_percent": "3.528700353766569789389614905",
+      "auto_less_than_Luna_Credits": "6.6818385",
+      "condition": {
+        "families": 10,
+        "control_tasks": 200,
+        "harder_tasks": 300,
+        "difficulty_counts": {
+          "1": 100,
+          "2": 100,
+          "3": 100,
+          "4": 100,
+          "5": 100
+        },
+        "notes": "Levels 1/2 repeat legacy contracts with new inputs; levels 3/4/5 use predeclared harder contracts."
+      },
+      "exact_mismatch_review": {
+        "G": {
+          "scored_mismatches": 6,
+          "terminal_punctuation_only": 5,
+          "numeric_mismatch": 1
+        },
+        "fixed_scores_and_adoptions_unchanged": true,
+        "reviewed_tasks": 13,
+        "independent_full_prose_audit": false
+      },
+      "numeric_verification": {
+        "eligible_tasks": 40,
+        "L_rejected_candidates": 2,
+        "AUTO_rejected_candidates": 2,
+        "L_unchecked_exact": 498,
+        "L_checked_exact": 500,
+        "AUTO_unchecked_exact": 498,
+        "AUTO_checked_exact": 500,
+        "allocated_delta_Credits": "2.7044400",
+        "same_physical_outputs": true,
+        "notes": "Legacy money/time contracts only. Adopt measured verified Sol output on mismatch, with full cost allocation."
+      },
+      "physical_cloud_calls": 1955,
+      "unique_primary_Standard_Credits": "731.7763655",
+      "source_files": [
+        {
+          "path": "orchestrator-allocation-5000-batch-005/EXPERIMENT_PLAN.json",
+          "sha256": "018e5f065327fe390fcfaf2418d61bbd93a3f21435d4fb5d594d4a8a3f4a0a14"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/EXECUTION_FREEZE.json",
+          "sha256": "84b82826fd2815f8f1dac49fbeaa7ff126cabcc42ff095f08a2842b53ccf8abb"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/MACHINE_SCORING_COMPLETE.json",
+          "sha256": "bab6d1e04f47e817a01e3266bdd203fa91e796dd8612c2310020ada32b429166"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/SCORING.json",
+          "sha256": "0ae2eb2f935bea621a87838f9ac4ce5dc801042819d8b0ec4edc0cb6489b7d58"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/TOKEN_ACCOUNTING.json",
+          "sha256": "24031a0e616939baef4711cc21495064c860f985ee6450c82b09284b2c2ce5c6"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/DIFFICULTY_COMPARISON.json",
+          "sha256": "95a45de5280037bc374b51e2dbdacb41acaa2d0fd2426491dc157523b8419df2"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/COMPLETION_REVIEW.json",
+          "sha256": "c288a8f4b28580aede6e9e52c0f0f60046fd23953c9bd794d487d42b34ea673e"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/COMPLETION_REVIEW_JA.md",
+          "sha256": "946fd1b5cdc78891b355be30d48f3503ac64d42f2e4c11a2da5f060fca7c71e2"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/COMPLETION_REVIEW_FREEZE.json",
+          "sha256": "e71e1afe749f43d44db0baae5259fa3201ebee5fb4d166dad2504724f0c6a185"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-005/SUMMARY_COMPLETE.json",
+          "sha256": "c639c9fcb6575402866483a916dc5bf33dc8fcaee1d761248a090276b559146a"
+        }
+      ]
+    }
+  ],
+  "actual_invoice": null,
+  "electricity": null,
+  "end_to_end_production_chat_savings": null,
+  "separate_research_preparation_monitoring_reporting": true,
+  "quality_metric": "Adopted data exact match, not a full independent prose equivalence audit",
+  "source_commit": "57214fe4ea1c55a1564fc69f759a306a84dea8dc",
+  "source_sha256_normalized_json": "7dcc20215776c5a99f5130ccee6be61ed2bc1fd8636392eae849da9aec37d921",
+  "source_scope": "Top-level knowledge source/hash/commit fields describe batches 1-4. Batch 5 comes from the frozen sources in its source_files.",
+  "aggregation_scope": "Observed cumulative policies and difficulty mixtures of batches 1-5, not a prospective rerun of 2500 cases under one latest policy."
+}

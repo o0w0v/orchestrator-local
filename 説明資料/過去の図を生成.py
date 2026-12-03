@@ -54,7 +54,10 @@ def draw_panel(panel, font_path, data_hash, token_mode=False):
     draw = ImageDraw.Draw(image)
     write(draw, (65, 38), panel['title'], font(font_path, 41))
     write(draw, (65, 106), panel['subtitle'], font(font_path, 25), MUTED)
-    write(draw, (65, 150), '2026-12-02｜各段の条件を明記。第1〜第5バッチの合算は、累計2,500課題の主図に掲載。', font(font_path, 23), MUTED)
+    metadata = json.loads((ROOT / '過去比較データ.json').read_text(encoding='utf8'))
+    cumulative = json.loads((ROOT / metadata['completed_batches_aggregate']).read_text(encoding='utf8'))
+    caption = f"{metadata['as_of_jst']}｜各段の条件を明記。第1〜第{len(cumulative['included_completed_batches'])}バッチの合算は、累計{cumulative['tasks_per_arm']:,}課題の主図に掲載。"
+    write(draw, (65, 150), caption, font(font_path, 23), MUTED)
     ratios = [Decimal(a['baseline_index']) for s in panel['studies'] for a in s['alternatives']]
     axis_max = max(Decimal(100), (max(ratios) / 25).to_integral_value(rounding=ROUND_CEILING) * 25)
     # A modest right margin makes the endpoint and its label readable.
@@ -111,13 +114,15 @@ def draw_panel(panel, font_path, data_hash, token_mode=False):
     write(draw, (65, y + 99), '詳細・出典SHA-256：説明資料/過去の比較.md・過去比較データ.json', font(font_path, 22), MUTED)
     metadata = PngInfo()
     metadata.add_text('aggregate_data_sha256', data_hash)
+    metadata.add_text('aggregate_data_hash_method', 'canonical-json-utf8-sorted-compact')
     image.save(ROOT / '図' / (panel['slug'] + '.png'), pnginfo=metadata)
 
 
 def historical_charts(font_path):
     raw = (ROOT / '過去比較データ.json').read_bytes()
     data = json.loads(raw)
-    digest = hashlib.sha256(raw).hexdigest()
+    canonical = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf8')
+    digest = hashlib.sha256(canonical).hexdigest()
     ids = [s['id'] for panel in data['panels'] for s in panel['studies']]
     assert len(ids) == len(set(ids))
     for panel in data['panels']:

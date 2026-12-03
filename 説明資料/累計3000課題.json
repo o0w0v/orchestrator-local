@@ -1,0 +1,154 @@
+{
+  "as_of_jst": "2026-12-03",
+  "source": "集計データ.json",
+  "source_sha256_normalized_json": "5debf4b953bc3fe9670a6a0df642a144b72128b4210e0a0461a37f9f9e88ad7d",
+  "included_completed_batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "source_ids": [
+    "orchestrator-allocation-5000-batch-001-recovery-003",
+    "orchestrator-allocation-5000-batch-002-recovery-002",
+    "orchestrator-allocation-5000-batch-003",
+    "orchestrator-allocation-5000-batch-004",
+    "orchestrator-allocation-5000-batch-005",
+    "orchestrator-allocation-5000-batch-006"
+  ],
+  "method": "Sum costs and quality counts over the six completed batches; calculate rates from summed costs, not the mean of batch percentages.",
+  "scope": "Observed cumulative results of the policies and difficulty mixtures used in batches 1-6; not a rerun of all 3000 tasks under the latest policy.",
+  "policy_note": "AUTO used three Gemma families in batch 1 and two in batches 2-6. Batches 4-6 used declared legacy arithmetic checks. Batches 5/6 each have 200 legacy-level and 300 harder tasks.",
+  "batch_5_exact_mismatch_review": {
+    "G": {
+      "scored_mismatches": 6,
+      "terminal_punctuation_only": 5,
+      "numeric_mismatch": 1
+    },
+    "fixed_scores_and_adoptions_unchanged": true,
+    "reviewed_tasks": 13,
+    "independent_full_prose_audit": false
+  },
+  "batch_6_exact_mismatch_review": {
+    "L": {
+      "scored_mismatches": 3,
+      "remaining_dependency_wave_order_errors": 2,
+      "remaining_conversion_errors": 1
+    },
+    "AUTO": {
+      "scored_mismatches": 2,
+      "remaining_dependency_wave_order_errors": 2
+    },
+    "G": {
+      "scored_mismatches": 0
+    },
+    "reviewed_tasks": 5,
+    "independent_full_prose_audit": false,
+    "fixed_scores_and_adoptions_unchanged": true
+  },
+  "batch_5_condition": {
+    "families": 10,
+    "control_tasks": 200,
+    "harder_tasks": 300,
+    "difficulty_counts": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100
+    },
+    "notes": "Levels 1/2 repeat legacy contracts with new inputs; levels 3/4/5 use predeclared harder contracts."
+  },
+  "batch_6_condition": {
+    "families": 10,
+    "control_tasks": 200,
+    "harder_tasks": 300,
+    "difficulty_counts": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100
+    },
+    "notes": "Same declared difficulty mixture as batch 5, new non-overlapping inputs. Legacy action punctuation delimiter was specified publicly before execution."
+  },
+  "arms": {
+    "A": {
+      "tasks": 3000,
+      "exact_adopted": 3000,
+      "wrong_adopted_data": 0,
+      "not_adopted": 0,
+      "Sol_fallback": 0,
+      "uncertain_usage_tasks": 5,
+      "Credits": "2357.29555",
+      "exact_adopted_percent": "100",
+      "Credits_per_exact_adopted": "0.7857651833333333333333333333",
+      "Local_job_observed_seconds": "0",
+      "subtotal_reduction_vs_Sol_percent": "0",
+      "subtotal_reduction_vs_Luna_percent": "-147.3734502678119895391129042"
+    },
+    "L": {
+      "tasks": 3000,
+      "exact_adopted": 2994,
+      "wrong_adopted_data": 6,
+      "not_adopted": 0,
+      "Sol_fallback": 143,
+      "uncertain_usage_tasks": 1,
+      "Credits": "952.9298910",
+      "exact_adopted_percent": "99.800",
+      "Credits_per_exact_adopted": "0.3182798567134268537074148297",
+      "Local_job_observed_seconds": "0",
+      "subtotal_reduction_vs_Sol_percent": "59.57528995462618168519428970",
+      "subtotal_reduction_vs_Luna_percent": "0"
+    },
+    "G": {
+      "tasks": 3000,
+      "exact_adopted": 2991,
+      "wrong_adopted_data": 9,
+      "not_adopted": 0,
+      "Sol_fallback": 152,
+      "uncertain_usage_tasks": 3,
+      "Credits": "808.15120",
+      "exact_adopted_percent": "99.700",
+      "Credits_per_exact_adopted": "0.2701943162821798729521899030",
+      "Local_job_observed_seconds": "325060.042018651966",
+      "subtotal_reduction_vs_Sol_percent": "65.71701838575141755135455968",
+      "subtotal_reduction_vs_Luna_percent": "15.19300552615365488624388213"
+    },
+    "AUTO": {
+      "tasks": 3000,
+      "exact_adopted": 2995,
+      "wrong_adopted_data": 5,
+      "not_adopted": 0,
+      "Sol_fallback": 138,
+      "uncertain_usage_tasks": 3,
+      "Credits": "918.6674805",
+      "exact_adopted_percent": "99.83333333333333333333333333",
+      "Credits_per_exact_adopted": "0.3067337163606010016694490818",
+      "Local_job_observed_seconds": "78335.598731756212",
+      "subtotal_reduction_vs_Sol_percent": "61.02875261016803769047966853",
+      "subtotal_reduction_vs_Luna_percent": "3.595480719368052649321291990"
+    }
+  },
+  "tasks_per_arm": 3000,
+  "logical_arm_results": 12000,
+  "paired_auto_vs_luna": {
+    "BOTH": 2994,
+    "ALTERNATIVE_ONLY": 1,
+    "LUNA_ONLY": 0,
+    "NEITHER": 5,
+    "cheaper": 551,
+    "same_cost": 2349,
+    "more_expensive": 97,
+    "cost_unknown": 3
+  },
+  "AUTO_less_than_Luna_Credits": "34.2624105",
+  "actual_invoice": null,
+  "electricity": null,
+  "strict_total_cost_reduction_percent": null,
+  "quality_metric": "Adopted data exact match, not a full independent prose equivalence audit",
+  "batch_5": "COMPLETE_INCLUDED",
+  "batch_6": "COMPLETE_INCLUDED"
+}

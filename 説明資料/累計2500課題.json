@@ -1,6 +1,6 @@
 {
   "as_of_jst": "2026-12-02",
-  "source": "集計データ.json",
+  "source": "集計データ_第1〜第5バッチ.json",
   "source_sha256_normalized_json": "356356d33f31d12495919cd175b8fcb9527397e91e325607bab0a66e25cfaec8",
   "included_completed_batches": [
     1,
@@ -115,5 +115,6 @@
   "electricity": null,
   "strict_total_cost_reduction_percent": null,
   "quality_metric": "Adopted data exact match, not a full independent prose equivalence audit",
-  "batch_5": "COMPLETE_INCLUDED"
+  "batch_5": "COMPLETE_INCLUDED",
+  "historical_snapshot": true
 }

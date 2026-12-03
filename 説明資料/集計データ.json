@@ -1,5 +1,5 @@
 {
-  "as_of_jst": "2026-12-02",
+  "as_of_jst": "2026-12-03",
   "application_version": "0.8.0",
   "knowledge_version": "2026-11-30.1",
   "basis": "Native reported usage valued at fixed historical Standard rates, including review/repair/fallback",
@@ -10,7 +10,8 @@
     2,
     3,
     4,
-    5
+    5,
+    6
   ],
   "batch_5": "COMPLETE_INCLUDED",
   "batches": [
@@ -408,6 +409,192 @@
           "sha256": "c639c9fcb6575402866483a916dc5bf33dc8fcaee1d761248a090276b559146a"
         }
       ]
+    },
+    {
+      "batch": 6,
+      "source_id": "orchestrator-allocation-5000-batch-006",
+      "routing_Gemma_families": [
+        "NESTED_TRANSFORM",
+        "UNIT_CONVERSION"
+      ],
+      "arms": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "426.62238",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 22773.589999999618,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 497,
+          "wrong_adopted_data": 3,
+          "not_adopted": 0,
+          "Sol_fallback": 41,
+          "Credits": "208.9801965",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 14957.775000000664,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 22,
+          "Credits": "165.05175",
+          "uncertain_usage_tasks": 1,
+          "Cloud_active_seconds": 5248.035000000324,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 65238.22460412979,
+          "Local_generation_measured_seconds": 64493.396910700045,
+          "Local_generation_missing": 0
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 26,
+          "Credits": "197.7894380",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 12708.892000000458,
+          "Local_jobs": 100,
+          "Local_job_observed_seconds": 17072.653567314148,
+          "Local_generation_measured_seconds": 16923.1492997,
+          "Local_generation_missing": 0
+        }
+      },
+      "paired_auto_vs_luna": {
+        "BOTH": 497,
+        "same_cost": 400,
+        "cheaper": 85,
+        "more_expensive": 15,
+        "NEITHER": 2,
+        "ALTERNATIVE_ONLY": 1
+      },
+      "auto_less_than_Sol_percent": "53.63828826795256263865013364",
+      "auto_less_than_Luna_percent": "5.354937303832040372303889570",
+      "auto_less_than_Luna_Credits": "11.1907585",
+      "condition": {
+        "families": 10,
+        "control_tasks": 200,
+        "harder_tasks": 300,
+        "difficulty_counts": {
+          "1": 100,
+          "2": 100,
+          "3": 100,
+          "4": 100,
+          "5": 100
+        },
+        "notes": "Same declared difficulty mixture as batch 5, new non-overlapping inputs. Legacy action punctuation delimiter was specified publicly before execution."
+      },
+      "stage_totals": {
+        "A": {
+          "initial_exact_data": 500,
+          "reviewed_exact_data": 500,
+          "initial_shape_valid": 500,
+          "improved_after_initial": 0,
+          "regressed_after_initial": 0
+        },
+        "L": {
+          "initial_exact_data": 195,
+          "reviewed_exact_data": 456,
+          "initial_shape_valid": 459,
+          "improved_after_initial": 261,
+          "regressed_after_initial": 0
+        },
+        "G": {
+          "initial_exact_data": 427,
+          "reviewed_exact_data": 478,
+          "initial_shape_valid": 478,
+          "improved_after_initial": 51,
+          "regressed_after_initial": 0
+        }
+      },
+      "exact_mismatch_review": {
+        "L": {
+          "scored_mismatches": 3,
+          "remaining_dependency_wave_order_errors": 2,
+          "remaining_conversion_errors": 1
+        },
+        "AUTO": {
+          "scored_mismatches": 2,
+          "remaining_dependency_wave_order_errors": 2
+        },
+        "G": {
+          "scored_mismatches": 0
+        },
+        "reviewed_tasks": 5,
+        "independent_full_prose_audit": false,
+        "fixed_scores_and_adoptions_unchanged": true
+      },
+      "numeric_verification": {
+        "eligible_tasks": 40,
+        "rejected_candidates": 0,
+        "hard_contracts_eligible": false
+      },
+      "physical_cloud_calls": 1947,
+      "completed_cloud_calls": 1946,
+      "interrupted_cloud_calls": 1,
+      "unique_primary_Standard_Credits": "733.0622265",
+      "unmeasured_remainder": null,
+      "source_files": [
+        {
+          "path": "orchestrator-allocation-5000-batch-006/EXPERIMENT_PLAN.json",
+          "sha256": "25ab8dc41e69323b963a6a6d85df916fb5d73002bbb354dfb0f090779010e851"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/EXECUTION_FREEZE.json",
+          "sha256": "36010cd1e0661cfa0b8c622aa186908a023d92edb3ae8d1ff3dc233e1ee84f51"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/MACHINE_SCORING_COMPLETE.json",
+          "sha256": "369949acdc00dd70da8e24d13202887222593f5b5a74c223bac1d2719b652e2c"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/SCORING.json",
+          "sha256": "767174bc743e642053d9b544175219a4b5b04c89a66d5ab1ecd52bc51ccc2a57"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/TOKEN_ACCOUNTING.json",
+          "sha256": "204a556818af986f2e2cec2b5559858835244bfd33af4ae265d445f9a83ce2c8"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/STAGE_OUTCOMES.json",
+          "sha256": "d12bccb62135b6e1dffc55a4ac4321119c36db244e7881e8ba60affbb047a743"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/DIFFICULTY_COMPARISON.json",
+          "sha256": "f62d649ae623ecd5ff1a42314b407b3c2af04c25a596b1e140bacb36d0952c18"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/COMPLETION_REVIEW.json",
+          "sha256": "19403beac545a48d5366f86c81afaac565339055e6f7586a79bb0e30afe84889"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/COMPLETION_REVIEW_JA.md",
+          "sha256": "dc7c958f8016fe01aa1700a3e6d35a6d47155cfa60219aca3dbcddc6a168ef34"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/COMPLETION_REVIEW_FREEZE.json",
+          "sha256": "2da204162c99fa9ae340eba6724362c33d81fa792be7da06b99ee22b4a2d0f26"
+        },
+        {
+          "path": "orchestrator-allocation-5000-batch-006/SUMMARY_COMPLETE.json",
+          "sha256": "af147a81ab8d88714522a3429de414d38ff51103394b89ad5916583cefe0bc61"
+        }
+      ]
     }
   ],
   "actual_invoice": null,
@@ -417,6 +604,7 @@
   "quality_metric": "Adopted data exact match, not a full independent prose equivalence audit",
   "source_commit": "57214fe4ea1c55a1564fc69f759a306a84dea8dc",
   "source_sha256_normalized_json": "7dcc20215776c5a99f5130ccee6be61ed2bc1fd8636392eae849da9aec37d921",
-  "source_scope": "Top-level knowledge source/hash/commit fields describe batches 1-4. Batch 5 comes from the frozen sources in its source_files.",
-  "aggregation_scope": "Observed cumulative policies and difficulty mixtures of batches 1-5, not a prospective rerun of 2500 cases under one latest policy."
+  "source_scope": "Top-level knowledge hashes describe batches 1-4. Batches 5 and 6 use the separately listed frozen sources.",
+  "aggregation_scope": "Observed policies and difficulty mixtures in batches 1-6, not a prospective rerun under one latest policy.",
+  "batch_6": "COMPLETE_INCLUDED"
 }
