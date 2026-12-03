@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from PIL.PngImagePlugin import PngInfo
+from 表示通貨 import money, save_usd
 
 ROOT = Path(__file__).resolve().parent
 INK = '#1f304b'
@@ -40,13 +41,20 @@ def change_label(value):
     return f'{abs(percent):.2f}%' + ('減' if percent >= 0 else '増')
 
 
+def display_note(value):
+    # These source annotations contain credit amounts inside prose.
+    for raw in ('16.60040', '14.78828', '1.66665', '39.181'):
+        value = value.replace(raw, money(raw, 3))
+    return value.replace('表示費用は原報告の小数3桁。', '原報告の丸め済み費用をUSD換算。')
+
+
 def draw_panel(panel, font_path, data_hash, token_mode=False):
     width = 1900
     scratch = ImageDraw.Draw(Image.new('RGB', (width, 10)))
     note_font = font(font_path, 24)
     blocks = []
     for study in panel['studies']:
-        notes = wrap(scratch, study['note'], note_font, width - 140)
+        notes = wrap(scratch, study['note'] if token_mode else display_note(study['note']), note_font, width - 140)
         height = 119 + 79 * len(study['alternatives']) + 34 * len(notes) + 33
         blocks.append((study, notes, height))
     height = 260 + sum(item[2] for item in blocks) + 155
@@ -70,7 +78,7 @@ def draw_panel(panel, font_path, data_hash, token_mode=False):
     for tick in ticks:
         x = left + float(Decimal(tick) / axis_max) * plot_width
         write(draw, (x, 215), str(int(tick)), font(font_path, 22), MUTED, 'mm')
-    write(draw, (info, 204), '小計の差 ／ 比較用の使用量', font(font_path, 23), MUTED)
+    write(draw, (info, 204), '総tokensの差 ／ 総tokens' if token_mode else '小計の差 ／ USD換算小計（米ドル）', font(font_path, 23), MUTED)
     y = 250
     for study, notes, block_height in blocks:
         draw.rounded_rectangle((40, y, width - 40, y + block_height - 13), radius=16, fill='#f5f7fa')
@@ -78,8 +86,8 @@ def draw_panel(panel, font_path, data_hash, token_mode=False):
         header = f"{study['label']}  {study['tasks']}件 {tags}"
         write(draw, (65, y + 15), header, font(font_path, 30))
         baseline = study['baseline']
-        number = (f"{int(baseline['Credits']):,}" if token_mode else f"{Decimal(baseline['Credits']):.3f}")
-        unit = 'tokens' if token_mode else 'Credits相当'
+        number = (f"{int(baseline['Credits']):,}" if token_mode else money(baseline['Credits'], 3))
+        unit = 'tokens' if token_mode else ''
         summary = f"基準100：{baseline['label']}｜{number} {unit}｜{baseline['quality']}"
         write(draw, (65, y + 62), summary, font(font_path, 24), MUTED)
         for index, arm in enumerate(study['alternatives']):
@@ -95,7 +103,7 @@ def draw_panel(panel, font_path, data_hash, token_mode=False):
             draw.rounded_rectangle((left, row + 9, max(left + 5, end), row + 46), radius=5, fill=color)
             reference = left + float(Decimal(100) / axis_max) * plot_width
             draw.line((reference, row + 2, reference, row + 55), fill='#4c5f78', width=3)
-            amount = f"{int(arm['Credits']):,}" if token_mode else f"{Decimal(arm['Credits']):.3f}"
+            amount = f"{int(arm['Credits']):,}" if token_mode else money(arm['Credits'], 3)
             write(draw, (info, row - 2), f"{change_label(reduction)}｜{amount}", font(font_path, 29), RED if reduction < 0 else GREEN)
             detail = arm['quality']
             if arm.get('additional_cost_note'):
@@ -108,14 +116,18 @@ def draw_panel(panel, font_path, data_hash, token_mode=False):
             row += 34
         y += block_height
     foot = ('入力＋出力tokens。cacheは入力内数、reasoningは出力内数。Credits削減率へ換算しない。'
-            if token_mode else '作成・確認・必要修復等の比較範囲は各段に記載。実請求・電力費は未測定。')
+            if token_mode else '1 Credit＝US$0.04の表示換算。比較範囲は各段に記載。実請求・電力費は未測定。')
     write(draw, (65, y + 20), foot, font(font_path, 23), MUTED)
     write(draw, (65, y + 60), '† 欠測を0とした総額ではない。品質欄は各試験の指標で、全文章・未知課題の同等性を保証しない。', font(font_path, 22), MUTED)
     write(draw, (65, y + 99), '詳細・出典SHA-256：説明資料/過去の比較.md・過去比較データ.json', font(font_path, 22), MUTED)
     metadata = PngInfo()
     metadata.add_text('aggregate_data_sha256', data_hash)
     metadata.add_text('aggregate_data_hash_method', 'canonical-json-utf8-sorted-compact')
-    image.save(ROOT / '図' / (panel['slug'] + '.png'), pnginfo=metadata)
+    path = ROOT / '図' / (panel['slug'] + '.png')
+    if token_mode:
+        image.save(path, pnginfo=metadata)
+    else:
+        save_usd(image, path, {'aggregate_data_sha256': data_hash, 'aggregate_data_hash_method': 'canonical-json-utf8-sorted-compact'})
 
 
 def historical_charts(font_path):
