@@ -13,9 +13,25 @@ from orchestrator_local.routing import MODEL, Router, native_usage, completed_re
 
 DECISION={'route':'GEMMA_DIRECT','reason':'明確な集計','delegation_scope':'集計だけ','verification':'元資料と照合',
           'state':'COMPLETE','source':'LUNA','model_called':True,'usage':{'input_tokens':20,'output_tokens':5},'usage_capture_complete':True}
+TABLE={'rows':[{'id':'001','group':'A','amount':4,'cancelled':False}]}
 
 
 class RoutingTests(unittest.TestCase):
+    def test_known_full_check_skips_cli_and_reuses_result(self):
+        self.store.set_dispatch_enabled(True)
+        payload = {'rows':[{'id':'one','amount_cents':100,'deduct_cents':0,'rate_basis_points':500}]}
+        with patch('orchestrator_local.routing.run_luna') as call:
+            first = self.router.route('rounding', '行ごとに丸める', payload)
+            second = self.router.route('rounding', '行ごとに丸める', payload)
+        call.assert_not_called()
+        self.assertFalse(first['model_called'])
+        self.assertEqual(first['source'], 'HOST_PRECHECK')
+        self.assertEqual(first['route'], 'SOL_DIRECT')
+        self.assertEqual(first['selection_basis']['candidate_status'],
+                         {'DECIMAL_RULE_ORDER:BASIC':'full_execution_check_required'})
+        self.assertTrue(second['reused'])
+        self.assertEqual(self.router.status()['records_by_state']['COMPLETE'], 1)
+
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)
@@ -34,8 +50,8 @@ class RoutingTests(unittest.TestCase):
     def test_retry_returns_same_result_and_changed_source_is_rejected(self):
         self.store.set_dispatch_enabled(True)
         with patch('orchestrator_local.routing.run_luna',return_value=DECISION) as run:
-            first=self.router.route('same','集計',{'rows':[1,2,3]})
-            second=self.router.route('same','集計',{'rows':[1,2,3]})
+            first=self.router.route('same','集計',TABLE)
+            second=self.router.route('same','集計',TABLE)
             self.assertEqual(first['routing_id'],second['routing_id']);self.assertTrue(second['reused'])
             self.assertEqual(run.call_count,1)
             with self.assertRaises(UserError):self.router.route('same','集計',{'rows':[1,2,4]})
@@ -46,9 +62,9 @@ class RoutingTests(unittest.TestCase):
         def fake(*args):
             started.set();self.assertTrue(release.wait(5));return DECISION
         with patch('orchestrator_local.routing.run_luna',side_effect=fake) as run,ThreadPoolExecutor(2) as pool:
-            first=pool.submit(self.router.route,'concurrent','集計')
+            first=pool.submit(self.router.route,'concurrent','集計',TABLE)
             self.assertTrue(started.wait(5))
-            second=self.router.route('concurrent','集計')
+            second=self.router.route('concurrent','集計',TABLE)
             self.assertEqual(second['state'],'RUNNING');self.assertEqual(run.call_count,1)
             release.set();self.assertEqual(first.result()['route'],'GEMMA_DIRECT')
 
@@ -57,7 +73,7 @@ class RoutingTests(unittest.TestCase):
         def fail(settings,folder,task):
             (folder/'STARTED.json').write_text('{}');raise UserError('capacity failure')
         with patch('orchestrator_local.routing.run_luna',side_effect=fail) as run:
-            first=self.router.route('failure','集計');second=self.router.route('failure','集計')
+            first=self.router.route('failure','集計',TABLE);second=self.router.route('failure','集計',TABLE)
             self.assertEqual(first['route'],'SOL_DIRECT');self.assertTrue(first['reported_consumption_unknown'])
             self.assertTrue(second['reused']);self.assertEqual(run.call_count,1)
             self.assertTrue((Path(first['audit_path'])/'STARTED.json').exists())
@@ -99,6 +115,7 @@ class RoutingTests(unittest.TestCase):
     def test_disabled_host_startup_notice_is_not_a_model_tool_call(self):
         folder=self.root/'recorded';folder.mkdir()
         answer={key:DECISION[key] for key in ['route','reason','delegation_scope','verification']}
+        answer['profile_id']='NONE'
         beginning=[{'type':'thread.started','thread_id':'fixture'},
                    {'type':'item.completed','item':{'type':'error','message':DISABLED_HOST_NOTICE}}]
         turn={'type':'turn.started'}

@@ -155,24 +155,46 @@ def input_document(settings, path):
         raise UserError("初期版はCSV/JSON/TXT/Markdownに対応します")
     if not p.is_file() or p.stat().st_size > 1024 * 1024:
         raise UserError("入力は1ファイル1MiB以下にしてください")
-    raw = p.read_bytes()
+    return _parse_document(p.name, p.read_bytes())
+
+
+def attachment_document(attachment):
+    """Parse content delivered by the chat. Never resolve or open the supplied name."""
+    if not isinstance(attachment, dict) or set(attachment) != {"name", "text"}:
+        raise UserError("添付にはnameとtextだけが必要です")
+    name, text = attachment["name"], attachment["text"]
+    if (not isinstance(name, str) or not 1 <= len(name) <= 255
+            or not re.fullmatch(r'[^/\\:\x00-\x1f]+\.(csv|json)', name, re.IGNORECASE)):
+        raise UserError("添付のnameはパスを含まないCSV・JSONファイル名にしてください")
+    if not isinstance(text, str) or not text.strip() or len(text) > 1024 * 1024:
+        raise UserError("添付のtextには1MiB以下の元の本文が必要です")
+    return {**_parse_document(name, text.encode("utf-8")), "source": "chat_text"}
+
+
+def _parse_document(name, raw):
+    if len(raw) > 1024 * 1024:
+        raise UserError("入力は1ファイル1MiB以下にしてください")
+    suffix = Path(name).suffix.lower()
     try:
         text, encoding = raw.decode("utf-8-sig"), "utf-8"
     except UnicodeDecodeError:
         text, encoding = raw.decode("cp932"), "cp932"
-    if p.suffix.lower() == ".json":
+    if suffix == ".json":
         data = parse(text)
-    elif p.suffix.lower() == ".csv":
-        reader = csv.DictReader(io.StringIO(text))
-        columns = reader.fieldnames or []
-        if not columns or len(set(columns)) != len(columns) or any(not c for c in columns):
-            raise UserError("CSV列名が空または重複しています")
-        data = list(reader)
+    elif suffix == ".csv":
+        reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+        try:
+            columns = reader.fieldnames or []
+            if not columns or len(set(columns)) != len(columns) or any(not c for c in columns):
+                raise UserError("CSV列名が空または重複しています")
+            data = list(reader)
+        except csv.Error as exc:
+            raise UserError("CSVを読み取れません。引用符と列の区切りを確認してください") from exc
         if any(None in row or any(v is None for v in row.values()) for row in data):
             raise UserError("CSVの列数が一致しません")
     else:
         data = text
-    return {"name": p.name, "sha256": hashlib.sha256(raw).hexdigest(), "encoding": encoding, "data": data}
+    return {"name": name, "sha256": hashlib.sha256(raw).hexdigest(), "encoding": encoding, "data": data}
 
 
 def check_exports(exports):
@@ -182,11 +204,13 @@ def check_exports(exports):
             raise UserError("CSV指定はname/pointer/columnsが必要です")
         name = e["name"]
         if not isinstance(name, str) or not re.fullmatch(r"[\w\-][\w\-. ]{0,70}\.csv", name, re.UNICODE) or ".." in name or name.split(".")[0].upper() in {"CON", "PRN", "AUX", "NUL", *[f"COM{i}" for i in range(1,10)], *[f"LPT{i}" for i in range(1,10)]}:
-            raise UserError("CSVファイル名が不正です")
+            raise UserError("CSVファイル名は拡張子.csvを含むファイル名だけにしてください")
         if name.casefold() in names:
             raise UserError("CSVファイル名が重複しています")
         names.add(name.casefold())
-        pointer_parts(e["pointer"])
+        parts = pointer_parts(e["pointer"])
+        if len(parts) < 2 or parts[0] != "data":
+            raise UserError("CSVのpointerは成果物全体からのパスです。例 /data/rows")
         columns = e["columns"]
         if not isinstance(columns, list) or not columns or any(not isinstance(x, str) or not x for x in columns) or len(set(columns)) != len(columns):
             raise UserError("CSV列を重複なしで指定してください")

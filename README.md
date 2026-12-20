@@ -1,8 +1,10 @@
-# Orchestrator Local 0.8.0 — チャットから使う自動分担
+# Orchestrator Local 0.8.1 — チャットから使う自動分担
 
-ONにして、いつものチャットで依頼します。Lunaが蓄積した実験結果を参照し、会話側で処理するか、LunaまたはPC内のGemmaに作成を任せるかを決めます。会話側が確認して結果を返します。小さい仕事は通常処理、使える成果物はそのまま採用し、必要な箇所だけ直します。
+**CSVやJSONを1つ添付して、いつものチャットで依頼できます。** 例えば「取消を除き、部署別の件数と金額をCSVにして」と伝えてください。
 
-0.8.0は、確認・修復・Solへの引き取りまで含めた実測知識を同梱します。振り分け結果には使った知識の版が残ります。[担当の選び方と実験結果](docs/ROUTING_KNOWLEDGE_JA.md)を確認できます。
+分担をONにすると、アプリが入力と出力の条件を調べ、必要な場合だけLunaが作業を分類します。過去の品質と確認・修復まで含めた費用をもとに、会話側・Luna・PC内のGemmaから担当を決めます。会話側が結果を確認し、利用に支障のある箇所だけ直します。
+
+0.8.1では添付データの受け渡しと分類IDの空欄を修正しました。振り分け結果には使った知識の版が残ります。[担当の選び方と実験結果](docs/ROUTING_KNOWLEDGE_JA.md)を確認できます。
 
 [図で読む削減効果とMCPのフロー](説明資料/README.md)も公開しています。第1〜第6バッチを合算した[累計3,000課題の結果](説明資料/削減効果.md)では、固定ルールの自動分担の既知小計はSol単独比61.03%、Luna＋Sol比3.60%減、データ完全一致は2,995/3,000件でした。
 
@@ -10,7 +12,7 @@ ONにして、いつものチャットで依頼します。Lunaが蓄積した�
 
 Lunaは既存ChatGPTログイン済みCodex CLIを使い、振り分けにもCloud消費があります。会話モデルがSolならSolが軽い最終確認を行います。別の確認AIを追加したり、任意の会話をSolへ切り替えたりする機能ではありません。接続・ON/OFF・条件共有・測定根拠は[自動分担の説明](docs/ROUTING_JA.md)を参照してください。
 
-[Windows版0.8.0をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0)も公開しています。
+[Windows版0.8.1をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.1/OrchestratorLocal-0.8.1-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.1)も公開しています。
 
 > いつものAIへの頼み方はそのまま。作業の一部をPC内のAIに分担させ、クラウドAIの消費を抑えることを目指します。
 
@@ -24,7 +26,7 @@ Lunaは既存ChatGPTログイン済みCodex CLIを使い、振り分けにもClo
 
 ### 関連する検証結果
 
-今回のLuna振り分けと軽い確認を使った新規500件の合成データ作業では、振り分け・設計・確認・必要修復込みの報告usage換算が約41.8％減りました。固定正解との一致は通常Solが500/500件、新方式が499/500件。不一致には証跡の起点IDを含めるかという公開仕様の曖昧さがありました。[測定の条件と限界](docs/ROUTING_JA.md#測定根拠)を参照してください。品質完全同等や、実際の利用で同じ削減率を保証する結果ではありません。
+過去のLuna振り分けと軽い確認を使った500件の合成データ作業では、振り分け・設計・確認・必要修復込みの報告usage換算が約41.8％減りました。固定正解との一致は通常Solが500/500件、新方式が499/500件。不一致には証跡の起点IDを含めるかという公開仕様の曖昧さがありました。[測定の条件と限界](docs/ROUTING_JA.md#測定根拠)を参照してください。品質完全同等や、実際の利用で同じ削減率を保証する結果ではありません。
 
 以前の100件比較では約32.78％減、採用データは両方式100/100件正解で、平均active時間は63.10秒から247.32秒へ増えました。[以前の検証結果](docs/EVALUATION_JA.md)とは方式や条件が異なり、率を合算しません。今回のアプリ自体の会話側Creditsはまだ完全計測していません。
 
@@ -42,7 +44,7 @@ Windowsで、既存Ollamaの`gemma4:26b`を実行できるPCが対象。GUI配�
 
 ## Windowsで始める
 
-[インストーラをダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.0/OrchestratorLocal-0.8.0-Setup.exe)して開き、案内に沿って「次へ」で進めてください。管理者権限やPythonの手動導入は不要です。既存のOllamaとGemma4:26b、Luna振り分けにはChatGPTログイン済みCodex CLIが必要です。
+[インストーラをダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.1/OrchestratorLocal-0.8.1-Setup.exe)して開き、案内に沿って「次へ」で進めてください。管理者権限やPythonの手動導入は不要です。既存のOllamaとGemma4:26b、Luna振り分けにはChatGPTログイン済みCodex CLIが必要です。
 
 1. 検出した保存先・Ollamaを確認し、「インストールする」を押します。
 2. デスクトップの設定でOrchestrator LocalのMCP接続を再起動し、新しい会話を開きます。必要ならアプリを再起動します。
@@ -52,14 +54,14 @@ Windowsで、既存Ollamaの`gemma4:26b`を実行できるPCが対象。GUI配�
 
 |切り替え|動作|
 |---|---|
-|ON|対象の作業をLunaが短く振り分け、向いている部分をGemmaへ分担する|
+|ON|必要なときにLunaが分類し、会話側・Luna・Gemmaから担当を選ぶ|
 |OFF|新しいLuna振り分け・Gemma作業を開始せず、通常の会話で処理する|
 
-依頼と結果の受け取りはCodexの会話で行います。中央の電源ボタンで切り替えます。ONは緑のリング、OFFはグレーで表示し、文字でも状態を確認できます。初期状態はOFF。ONでも「今回は使わない」という指示を優先します。設定・履歴は「詳細」にあります。
+依頼と結果の受け取りはCodexの会話で行います。中央の電源ボタンで切り替えます。ONは緑のリング、OFFはグレーで表示し、文字でも状態を確認できます。セットアップ直後はOFFです。更新後もONになっているか確認してください。ONでも「今回は使わない」という指示を優先します。設定・履歴は「詳細」にあります。
 
 ON/OFFは再起動なしで反映します。進行中の作業は継続し、待機中は次にONにするまで保留します。同じ保存先を使う会話で共通です。Skill登録は残ります。
 
-詳しい[使い方と更新](docs/GUI_JA.md)、[リリースとSHA-256](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.0)も参照してください。手動配置向けのZIPも残しています。Windows版は未署名の初期版です。
+詳しい[使い方と更新](docs/GUI_JA.md)、[リリースとSHA-256](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.1)も参照してください。手動配置向けのZIPも残しています。Windows版は未署名の初期版です。
 
 ## ソースから導入する
 
@@ -82,7 +84,13 @@ PowerShellがスクリプト実行を制限する環境では、そのPCの方�
 
 ## 最初の依頼
 
-新しい会話で次を入力する。サンプルはセットアップ時に利用者のinboxへコピーされる。
+新しい会話に[売上明細のサンプル](examples/group-example.csv)を添付し、次のように依頼します。
+
+> cancelled が true の行を除き、group 別の件数と金額の合計を初出順で集計してください。0円とマイナスも含めてください。JSONの groups と、group・count・sum の3列のCSV、短い共有文をファイルでください。
+
+取消2件を除き、東京3件・2,800円、大阪2件・800円、福岡1件・450円の合計4,050円になります。現在の分類は列名と依頼内容の両方を照合します。異なる列名を自動で読み替える機能はありません。
+
+別の例として、セットアップ時にinboxへコピーされる在庫サンプルも使えます。
 
 ```text
 inboxのinventory-example.jsonを使って、注文ID順に在庫を引き当て、一覧CSVと短い共有文を作ってください。
@@ -90,7 +98,11 @@ inboxのinventory-example.jsonを使って、注文ID順に在庫を引き当て
 数量と件数を区別し、不足がある場合は資料に基づく実際の原因を書いてください。使える成果物はそのまま採用し、必要な箇所だけ直してください。
 ```
 
-普段の入力は、許可したinboxに置くCSV/JSON/TXT/MD、または会話で読める添付の内容。添付からローカルファイルを自動取得できることは前提にしない。読める内容をinputsへ渡すか、inboxを使う。既存コードの必要箇所はCodexが読んでinputsに渡します。Office GUI操作やWeb調査はこのアプリの対象外です。
+チャットにCSVやJSONを1つ添付し、「取消を除き、部署ごとの件数と金額をCSVにまとめて」と依頼します。許可フォルダ外でもチャットが本文を読めれば分担できます。パスしか渡らず読めない場合は「詳細」→「履歴」→「入力ファイルを追加」で選び、チャットにファイル名を伝えてください。ファイルを更新した場合は新しい依頼として渡してください。
+
+許可フォルダ内は`input_paths`を使います。それ以外は会話で取得したCSV・JSONの全文を`route_task`の`attachment`に渡します。後者のSHA-256は受け取ったUTF-8本文が対象です。元ファイルのバイト列との一致は保証しません。分担時には資料がクラウドにも渡ります。外部送信できない資料には使わないでください。
+
+実測済みの条件に合わない資料や、複数の入力パスを突き合わせる作業は会話側が担当します。上の在庫引当例もこの扱いです。TXT・MDは引き続きinboxから読めます。既存コードの必要箇所はCodexが読み取ります。Office GUI操作やWeb調査はこのアプリの対象外です。
 
 出力はジョブごとに`artifact.json`、`data.json`、`report.md`、指定したCSV。追加修正は新しいresult版へ保存されるので前のファイルも残る。保存先は`local_status`や完了した保存ツールの結果から分かる。
 
@@ -114,7 +126,7 @@ inboxのinventory-example.jsonを使って、注文ID順に在庫を引き当て
 
 ## 処理と確認
 
-- `start_job`は元依頼・合意条件、inputs/input_paths、任意data_schema/csv_exportsを受け取る。同じrequest_keyと入力を再送しても二重生成しない。別の依頼には別key。
+- データ作業の`GEMMA_DIRECT`は`start_job(routing_id=...)`、`LUNA_REVIEW`は`start_luna_job(routing_id=...)`で元の資料を再利用します。CSV指定は任意の`csv_exports`で渡します。直接依頼の`start_job`も従来通り使えます。同じrequest_keyと入力を再送しても二重生成しません。
 - `start_code_job`は元依頼・inputs・作成する相対ファイル名を受け取り、`data.files`のpath/contentでコード案を返す。ファイル名の逸脱や重複を拒否し、採用時だけ結果フォルダへ出力する。
 - 生成中は`get_job(wait_seconds=25)`。workerは会話のstdio接続から独立して動作し、ジョブはSQLiteへ保存する。アプリやOSがworkerも終了した場合はINTERRUPTEDとし、自動再生成しない。
 - 候補は`CANDIDATE_READY`。会話側が元資料で確認して`finalize_job`へACCEPTまたはPATCHを返すまで成果物として採用しない。
@@ -152,7 +164,7 @@ Gemmaは既存digest・native thinking・ctx65536/output32768・seed/samplingを
 
 ## 実装と確認
 
-`orchestrator_local/core.py`がジョブ・入力・差分・保存、`routing.py`がLunaの一度限りの振り分け、`service.py`が独立した実行サービス、`worker.py`がOllama生成と中止、`server.py`がMCPの12ツール、`tool_bridge.py`が同じハンドラを呼ぶ補助経路。Skillは`skills/orchestrator-local/SKILL.md`。
+`orchestrator_local/core.py`がジョブ・入力・差分・保存、`routing.py`がLunaの一度限りの振り分け、`service.py`が独立した実行サービス、`worker.py`がOllama生成と中止、`server.py`がMCPの13ツール、`tool_bridge.py`が同じハンドラを呼ぶ補助経路。Skillは`skills/orchestrator-local/SKILL.md`。
 
 テストは偽Ollamaを用いたstdio MCP→worker→確認・保存、再接続、二重依頼、中止、失敗、パス制限、差分原子性を確認する。実モデルの接続確認は別に小さい1件を使い、実験用100件は再実行しない。
 

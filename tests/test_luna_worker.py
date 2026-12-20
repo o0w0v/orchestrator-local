@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from orchestrator_local.core import Store, packed, parse, read_settings
+from orchestrator_local.luna_worker import generation_schema
 from orchestrator_local.server import create_server
 from orchestrator_local.service import serve, status
 
@@ -18,10 +19,10 @@ prompt = sys.stdin.buffer.read().decode('utf8')
 payload = json.loads(prompt.splitlines()[-1])
 root = pathlib.Path('..')
 root.joinpath('received.json').write_text(json.dumps(payload), encoding='utf8')
-if payload['inputs'].get('slow'):
+if payload['request'] == 'slow':
     time.sleep(60)
 answer = {'data': {'total': 10, 'details': [{'id':'a', 'value':10}]}, 'report_md': '合計は10です。'}
-if payload['inputs'].get('invalid'):
+if payload['request'] == 'invalid':
     answer['data']['total'] = 'not an integer'
 root.joinpath('answer.json').write_text(json.dumps(answer), encoding='utf8')
 for event in [
@@ -32,6 +33,21 @@ for event in [
 ]:
     print(json.dumps(event))
 """
+
+
+class GenerationSchemaTests(unittest.TestCase):
+    def test_constrain_only_fully_specified_outputs_without_mutating_the_contract(self):
+        row = {'type':'object', 'properties':{'id':{'type':'string','minLength':1},
+               'amount':{'type':'number'}}, 'required':['id','amount']}
+        output = {'type':'array', 'items':row}
+        before = packed(output)
+        strict = generation_schema(output)
+        self.assertFalse(strict['items']['additionalProperties'])
+        self.assertEqual(set(strict['items']['required']), {'id','amount'})
+        self.assertEqual(packed(output), before)
+        for ambiguous in [{'type':'object'}, {'type':'array'}, {**row, 'required':['id']},
+                          {**row, 'additionalProperties':True}, {**row, 'patternProperties':{}}]:
+            self.assertIsNone(generation_schema({'type':'array', 'items':ambiguous}))
 
 
 class LunaJobTests(unittest.IsolatedAsyncioTestCase):
@@ -105,7 +121,8 @@ class LunaJobTests(unittest.IsolatedAsyncioTestCase):
         self.router.assert_not_called()
         with self.assertRaisesRegex(Exception, '対応する振り分け結果'):
             await self.call('start_luna_job', routing_id='0' * 32)
-        routed = await self.call('route_task', request_key='before-off', request='集計')
+        routed = await self.call('route_task', request_key='before-off', request='集計',
+                                 inputs={'notes':[{'id':'1','text':'テスト'}]})
         self.store.set_dispatch_enabled(False)
         with self.assertRaisesRegex(Exception, 'OFF'):
             await self.call('start_luna_job', routing_id=routed['routing_id'])
@@ -123,8 +140,10 @@ class LunaJobTests(unittest.IsolatedAsyncioTestCase):
     async def test_duplicate_request_review_patch_and_csv_export(self):
         source = self.root/'inbox'/'data.json'
         source.parent.mkdir(exist_ok=True)
-        source.write_text('[{"id":"a","value":12}]', encoding='utf8')
-        route_args = dict(request_key='report', request='金額を集計', input_paths=[str(source)])
+        data = [{'id':'a', 'team':'A', 'amount':12, 'enabled':True}]
+        source.write_text(packed(data), encoding='utf8')
+        agreed = {'work_contract':'有効な明細と合計を残す。'}
+        route_args = dict(request_key='report', request='金額を集計', input_paths=[str(source)], inputs=agreed)
         routed = await self.call('route_task', **route_args)
         self.assertEqual(routed['route'], 'LUNA_REVIEW')
         retry = await self.call('route_task', **route_args)
@@ -141,9 +160,11 @@ class LunaJobTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['state'], 'CANDIDATE_READY', result['error'])
         self.assertEqual(result['usage'], self.usage)
         self.assertEqual(result['executor'], 'luna')
-        self.assertEqual(result['review_inputs']['files'][0]['data'], [{'id':'a', 'value':12}])
+        self.assertEqual(result['review_inputs']['files'][0]['data'], data)
         received = self.store.root/'jobs'/job['id']/'luna'/'received.json'
         self.assertEqual(parse(received.read_text(encoding='utf8'))['files'], result['review_inputs']['files'])
+        self.assertEqual(parse(received.read_text(encoding='utf8'))['inputs'], agreed)
+        self.assertEqual(result['review_inputs']['inputs'], agreed)
         saved = await self.call(
             'finalize_job', job_id=job['id'], candidate_hash=result['candidate_hash'], decision='PATCH',
             changes=[{'path':'/data/total', 'before':10, 'after':12},
@@ -155,8 +176,8 @@ class LunaJobTests(unittest.IsolatedAsyncioTestCase):
         self.cli.assert_called_once()
 
     async def test_invalid_candidate_retains_usage_and_is_not_retried(self):
-        routed = await self.call('route_task', request_key='invalid', request='金額を集計',
-                    inputs={'invalid': True}, data_schema={
+        routed = await self.call('route_task', request_key='invalid', request='invalid',
+                    inputs={'notes':[{'id':'1','text':'テスト'}]}, data_schema={
                         'type':'object', 'properties':{'total':{'type':'integer'}}, 'required':['total'],
                     })
         args = {'routing_id': routed['routing_id']}
@@ -168,7 +189,8 @@ class LunaJobTests(unittest.IsolatedAsyncioTestCase):
         self.cli.assert_called_once()
 
     async def test_cancel_terminates_the_owned_cli(self):
-        routed = await self.call('route_task', request_key='cancel', request='集計', inputs={'slow': True})
+        routed = await self.call('route_task', request_key='cancel', request='slow',
+                                 inputs={'notes':[{'id':'1','text':'テスト'}]})
         job = await self.call('start_luna_job', routing_id=routed['routing_id'])
         folder = self.store.root/'jobs'/job['id']/'luna'
         for _ in range(100):

@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from orchestrator_local.core import Store, UserError, packed
-from orchestrator_local.knowledge import GUIDANCE, IDENTITY, evidence
+from orchestrator_local.knowledge import GUIDANCE, IDENTITY, PROFILE_CONTEXT, PROFILES, compact_profiles, evidence
 from orchestrator_local.routing import Router, run_luna
 
 
@@ -14,6 +14,34 @@ DECISION = {"route": "LUNA_REVIEW", "reason": "元資料で確認可能", "deleg
 
 
 class KnowledgeTests(unittest.TestCase):
+    def test_prompt_filters_contracts_by_input_and_closed_output(self):
+        from orchestrator_local.routing import routing_prompt
+        task = {"request": "部署ごとに明細を残す", "inputs": {
+            "rows": [{"team": "A", "id": 1, "enabled": True, "amount": 2}]}}
+        prompt = routing_prompt(task)
+        self.assertIn("NESTED_TRANSFORM:BASIC", prompt)
+        self.assertNotIn("GROUP_AGGREGATION", prompt)
+        self.assertNotIn(PROFILE_CONTEXT, prompt)
+        task["data_schema"] = {"type": "object", "properties": {"groups": {}}, "additionalProperties": False}
+        self.assertNotIn("NESTED_TRANSFORM:BASIC", routing_prompt(task))
+
+    def test_profile_lookups_separate_contract_scope_and_unknown_cost(self):
+        value = evidence("MULTIHOP_LOOKUP")
+        profiles = value["decision_profiles"]
+        self.assertEqual({p["contract"] for p in profiles}, {"BASIC", "HARD"})
+        hard = next(p for p in profiles if p["contract"] == "HARD")
+        self.assertEqual(hard["arms"]["G"]["cost_unknown_tasks"], 1)
+        self.assertEqual(hard["scope_max"]["reference_hops"], 6)
+        self.assertIn("?1", compact_profiles([hard]))
+        self.assertEqual(IDENTITY["completed_allocation_tasks"], 3000)
+
+    def test_profiles_include_failures_and_full_check_risks(self):
+        money = next(p for p in PROFILES if p["family"] == "DECIMAL_RULE_ORDER" and p["contract"] == "HARD")
+        self.assertTrue(money["requires_executable_full_check"])
+        self.assertEqual(money["arms"]["G"]["tasks"], 60)
+        self.assertEqual(money["arms"]["G"]["wrong_adopted"], 1)
+        self.assertIn("難化!", compact_profiles([money]))
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -33,20 +61,21 @@ class KnowledgeTests(unittest.TestCase):
             execute.return_value.returncode = 0
             run_luna({}, folder, {"request": "抽出", "inputs": {}})
         prompt = execute.call_args.kwargs["input"].decode("utf8")
-        self.assertIn(GUIDANCE, prompt)
+        self.assertIn("NONE", prompt)
         self.assertNotIn('"family_evidence"', prompt)
         self.assertLess(len(GUIDANCE), 1500)
 
     def test_policy_upgrade_reuses_saved_decision_and_luna_sources(self):
+        source = {"notes":[{"id":"001","text":"抽出してください"}]}
         with patch("orchestrator_local.routing.run_luna", return_value=DECISION) as invoke:
-            first = self.router.route("one", "抽出", {"rows": [1, 2]})
+            first = self.router.route("one", "抽出", source)
             with patch("orchestrator_local.routing.KNOWLEDGE", "新しい知識"):
-                second = self.router.route("one", "抽出", {"rows": [1, 2]})
+                second = self.router.route("one", "抽出", source)
                 _, task = self.router.luna_task(first["routing_id"])
             self.assertEqual(invoke.call_count, 1)
             self.assertTrue(second["reused"])
             self.assertEqual(first["knowledge"], second["knowledge"])
-            self.assertEqual(task["inputs"], {"rows": [1, 2]})
+            self.assertEqual(task["inputs"], source)
             with self.assertRaises(UserError):
                 self.router.route("one", "抽出", {"rows": [9]})
 

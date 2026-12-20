@@ -1,0 +1,9 @@
+id,group,amount,cancelled
+0001,東京,2700,false
+0002,大阪,890,false
+0003,東京,5100,true
+0004,福岡,450,false
+0005,大阪,-90,false
+0006,東京,0,false
+0007,福岡,900,true
+0008,東京,100,false

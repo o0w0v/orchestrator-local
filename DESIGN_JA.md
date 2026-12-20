@@ -5,7 +5,11 @@ flowchart TD
     U[ユーザーの依頼・元資料] --> C[会話側: 必要な条件だけ整理]
     C --> ON{ローカル分担 ON・対象の作業か}
     ON -->|OFF・今回は使わない・対象外| D[会話側で成果物を作る]
-    ON -->|対象| L[Luna low: 短い振り分け1回]
+    ON -->|対象| P{元資料と出力から分担候補が残るか}
+    P -->|なし| D
+    P -->|あり| L[Luna lowで分類し、アプリが実績と照合]
+    L -->|LUNA_REVIEW| W[Luna mediumでデータ作成]
+    W --> CANDIDATE
     L -->|SOL_DIRECT| D
     D --> SAVE[データ・共有文・ソースを版別に保存]
     L -->|GEMMA_DIRECT| MCP[MCP またはSkill補助経路]
@@ -26,13 +30,15 @@ flowchart TD
 
 Luna lowは最初の振り分けだけを担当する。独立したCloud Reviewerは追加しない。会話側のモデルは利用者がアプリで選んだモデルなので、プログラムがその会話をSolへ切り替えるものではない。会話側がSolならSolが軽い確認を行う。
 
-`core.py`が入力制限・JSON/schema検証・差分・保存、`server.py`がMCPの12ツール、`service.py`が一重起動とジョブ実行、`worker.py`がOllama接続と中止を担当する。Local候補にshell・ファイル操作・tool実行権限は渡さない。
+`core.py`が入力制限・JSON/schema検証・差分・保存、`server.py`がMCPの13ツール、`service.py`が一重起動とジョブ実行、`worker.py`がOllama接続と中止を担当する。Local候補にshell・ファイル操作・tool実行権限は渡さない。
 
-`routing.py`は既存のChatGPTログイン済みCLIでLuna lowを1回呼ぶ。外側の自動retryやツール実行はせず、元入力・応答・usage metadataを保全する。既存SQLiteの`routing_records`に同じ依頼キーの処理を記録し、再接続でも二重に振り分けない。失敗・中断・過大な入力は通常処理へ戻し、未計測消費を0にしない。OFFと会話での利用辞退はLunaも呼ばない。詳しい条件と測定の限界は[自動分担の説明](docs/ROUTING_JA.md)を参照。
+`routing.py`は分類が必要な場合に既存のChatGPTログイン済みCLIでLuna lowを1回呼ぶ。外側の自動retryやツール実行はせず、元入力・応答・usage metadataを保全する。既存SQLiteの`routing_records`に同じ依頼キーの処理を記録し、再接続でも二重に振り分けない。失敗・中断・過大な入力は通常処理へ戻し、未計測消費を0にしない。OFFと会話での利用辞退はLunaも呼ばない。詳しい条件と測定の限界は[自動分担の説明](docs/ROUTING_JA.md)を参照。
 
 元依頼・必要な条件は短い`inputs.work_contract`としてGemmaと確認側へ同じ内容を渡す。確認側は候補と元資料・同じdata_schemaを直接読み、使える原物を採用する。依頼にない条件や文体の好みで再生成しない。証跡IDを求める時は起点を含むか・参照順を作成前に明確にする。
 
-データ作業は`start_job`、コード案は`start_code_job`を使います。コード案は事前指定した相対パスと内容だけを受け取り、採用時にresult内の`source/`へ書き出します。`code_artifact.py`が絶対パス・親への逸脱・Windows予約名・重複・ファイルとディレクトリの衝突を拒否します。会話側のCodexが確認後に作業先への反映・起動・テストを行います。
+データ作業は`routing_id`を使って振り分け時の資料を再利用する。Lunaは`start_luna_job`、Gemmaは`start_job`、コード案は`start_code_job`を使います。コード案は事前指定した相対パスと内容だけを受け取り、採用時にresult内の`source/`へ書き出します。`code_artifact.py`が絶対パス・親への逸脱・Windows予約名・重複・ファイルとディレクトリの衝突を拒否します。会話側のCodexが確認後に作業先への反映・起動・テストを行います。
+
+シェルを使えないときも、MCPの`get_skill_instructions`で接続先に同梱されたSkill本文・版・SHA-256を取得できる。引数はなく、任意のパスは読めない。
 
 専用ツールが会話に公開されない場合は、Skillの`call_tool.ps1`がセットアップ済み`tool-launch.json`を読み、Runtimeの`call`モードから同じFastMCPハンドラを呼びます。ON/OFFや保存ロジックを別実装せず、引数はJSONファイルで渡します。シェルのない会話はこの補助経路を使えません。
 
