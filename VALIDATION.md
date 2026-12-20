@@ -1,5 +1,11 @@
 # Validation of the Windows preview
 
+## Chat attachments and classification (0.8.1)
+
+The Windows source suite passed 76 tests. The installer smoke test used a temporary profile and a fake backend. It checked the 13 MCP tools, the bundled Skill digest, OFF behavior, candidate review and saved results.
+
+Two separate ephemeral Codex chats used the normal installed MCP connection and synthetic file mentions outside the inbox. Luna classified CSV grouping as GROUP_AGGREGATION:BASIC for Gemma and JSON team details as NESTED_TRANSFORM:BASIC for Luna. The conversation accepted both candidates unchanged. Parsed inputs, group sums, retained IDs and saved files matched the original data. The CSV chat tried a different encoding once before using the correct UTF-8 text. The chat tests used the app-server protocol and did not exercise the desktop attachment button. These two examples do not measure savings or general accuracy.
+
 ## Luna routing and lightweight review (0.7 series)
 
 The published 0.7.2 Setup EXE and ZIP retain the exact SHA-256 values of the installed, tested build. The repository's download links and initial-use instructions were updated for publication afterward; the bundled README is the build-time snapshot. The GUI's Help button opens the current repository README. No runtime source, Skill or model setting changed for publication.

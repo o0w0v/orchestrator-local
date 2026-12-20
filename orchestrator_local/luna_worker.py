@@ -17,14 +17,34 @@ INSTRUCTION = (
 )
 
 
+def generation_schema(schema):
+    """Constrain well-defined records at generation. Keep the user's validation schema intact."""
+    kind = schema.get('type') if isinstance(schema, dict) else None
+    if kind in ('string', 'integer', 'number', 'boolean', 'null'):
+        return {'type':kind}
+    if kind == 'array':
+        item = generation_schema(schema.get('items'))
+        return {'type':'array', 'items':item} if item else None
+    if kind != 'object' or schema.get('additionalProperties', False) is not False:
+        return None
+    props = schema.get('properties')
+    if (not props or set(props) != set(schema.get('required', []))
+            or set(schema) - {'properties','type','required','additionalProperties','description','title'}):
+        return None
+    fields = {key:generation_schema(value) for key, value in props.items()}
+    if not all(fields.values()):
+        return None
+    return {'type':'object', 'properties':fields, 'required':list(fields), 'additionalProperties':False}
+
+
 async def generate_luna(store, job_id, settings, payload):
     folder = store.root / 'jobs' / job_id / 'luna'
     folder.mkdir()
     workspace = folder / 'workspace'
     workspace.mkdir()
-    argv, env = luna_command(settings, folder, workspace, EFFORT)
-    # Use the same local validation as Gemma. Caller-supplied schemas can use
-    # optional fields or open objects that the CLI's strict output mode rejects.
+    # Unknown keys or optional fields cannot be expressed by the strict CLI subset.
+    # In both modes worker.generate validates against the unchanged original schema.
+    argv, env = luna_command(settings, folder, workspace, EFFORT, generation_schema(payload['schema']))
     prompt = (INSTRUCTION + '\n' + packed(payload)).encode('utf8')
     record_luna_start(folder, argv, EFFORT)
     with (folder/'events.jsonl').open('xb') as output, (folder/'stderr.log').open('xb') as error:

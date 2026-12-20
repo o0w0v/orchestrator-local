@@ -1,9 +1,9 @@
 {
   "format_version": 1,
-  "version": "2026-11-30.1",
-  "completed_allocation_tasks": 2000,
-  "completed_research_tasks_minimum": 5600,
-  "routing_guidance": "必要品質と、作成・設計・確認・修復・Sol引取りを含むCloud費用で分担を選ぶ。短い単発、重大判断、確認が重い仕事、実行検証が必要な精密計算はSOL_DIRECT。\n条件のそろった抽出・分類・整理・集計はLUNA_REVIEWを基本候補にする。Luna mediumはツールなしで作成し、会話側が元資料で確認する。\nGemma4 26B thinkingは階層変換・整列、明示換算表による単位換算を優先候補にする。同じ18型の反復比較でこの2型は費用面の利点が再現した。元資料・規則・出力契約が一致し、確認可能な場合に限る。\n多段参照・証跡はGemmaでblock重複とSol引取りが増えた。Luna候補とし、起点IDを含むかと参照順を明示する。\n金額の控除・率・丸めと固定時差は、軽いSol確認の部分修正後にも別行の誤りが残った。計算ツールで全対象行・合計・日付繰越を照合できる担当にする。安いことだけで採用しない。\nキー不在とnull、取消と旧版復活、未知単位と数量0、同点の順序を元条件どおりに扱う。未解決は質問かSol引取り。使える原物は採用し、実用上の誤りだけ直す。\nGUIの視覚・イベント連携、大規模コード、複数の相互依存はSolが設計と実機確認を担当。Gemmaへは明確な入出力の小関数などを限定して渡す。接続設計が必要な時だけSOL_DESIGN_GEMMA。任意の装飾や追加要件で再生成しない。\nこれらは合成の既知処理型の反復結果で、自由会話の振り分け費や電力費まで含む節約は未確定。新しい依頼の条件と確認費を優先し、利用者にモデル選択を求めない。",
+  "version": "2026-12-07.3-candidate",
+  "completed_allocation_tasks": 3000,
+  "completed_research_tasks_minimum": 6600,
+  "routing_guidance": "同じ元条件・作業規則・規模で観測された、最終品質と確認・修復・Sol引取り込みのCloud費用を比較する。初稿の正解率だけで委任を却下しない。明細が多い、2つの独立blockがあるというだけでSolへ回さない。\n同梱の表は基本契約と難化契約を別に記録し、誤採用と計測できた費用を示す。元資料から一致する契約と規模を見つけ、品質条件を満たす経路の中で計測費が低い候補を優先する。複数blockを別々の依頼に作り直さない。\n金額の段階的丸め・固定時差では部分修正後の誤りがある。全行・集計を計算ツールで検算できない経路へ、安さだけで回さない。未検証の条件、観測範囲を超える規模、重大判断やGUIの実機確認は会話側が担当する。\nGemmaのLocal tokensをCloud費用へ換算しない。電力・未知の中断消費・実請求は未測定。既知型の合成反復であり、新しい仕事で同じ精度や節約を保証しない。利用者にモデル選択を求めず、任意の文体改善で再生成しない。",
   "studies": [
     {
       "id": "orchestrator-allocation-5000-batch-001-recovery-003",
@@ -7181,6 +7181,2130 @@
     "Actual invoice and electricity are unmeasured. Unknown interrupted usage stays unknown",
     "The router's free-form classification and conversation-side review are not the frozen schema classifier",
     "Research preparation, monitoring and reporting are excluded from operational comparison",
-    "Versioned prompt context is used; model weights are not fine-tuned"
+    "Versioned prompt context is used; model weights are not fine-tuned",
+    "Decision profiles cover completed batches 1-6 only; batch 7 outcomes are excluded from profile construction",
+    "The 2000-task version used brief prose only; numerical evidence was available by tool but was not included in routing prompts",
+    "Mean cost uses only fully measured cases; unknown costs are not zero and may alter rankings"
+  ],
+  "decision_profiles": [
+    {
+      "family": "ABSTENTION",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 4,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.6691889"
+        },
+        "L": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.20969776"
+        },
+        "G": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.203019"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "documents",
+            "questions"
+          ],
+          "record_keys": {
+            "documents": [
+              "facts",
+              "id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "ACTION_EXTRACTION",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 3,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 120,
+          "exact_adopted": 120,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 120,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.6351955833333333333333333333"
+        },
+        "L": {
+          "tasks": 120,
+          "exact_adopted": 120,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 120,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2319574125"
+        },
+        "G": {
+          "tasks": 120,
+          "exact_adopted": 112,
+          "wrong_adopted": 8,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 120,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2261568333333333333333333333"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "notes"
+          ],
+          "record_keys": {
+            "notes": [
+              "id",
+              "text"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "ACTION_EXTRACTION",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 16,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.7353663333333333333333333333"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2881872416666666666666666667"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.300704"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "messages"
+          ],
+          "record_keys": {
+            "messages": [
+              "action",
+              "cancel_target",
+              "due_date",
+              "id",
+              "kind",
+              "owner",
+              "requester"
+            ]
+          }
+        },
+        {
+          "input_keys": [
+            "messages"
+          ],
+          "record_keys": {
+            "messages": [
+              "action",
+              "due_date",
+              "id",
+              "kind",
+              "owner",
+              "requester"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "ALLOWLIST_DIFF",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 2,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.7557735"
+        },
+        "L": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 2,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.277229505"
+        },
+        "G": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2816538"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "allowed_keys",
+            "new",
+            "old"
+          ],
+          "record_keys": {}
+        }
+      ]
+    },
+    {
+      "family": "CALENDAR_CAPACITY",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 8,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.75675975"
+        },
+        "L": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 4,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.27114371875"
+        },
+        "G": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.211169625"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "calendar",
+            "start_day",
+            "work_units"
+          ],
+          "record_keys": {
+            "calendar": [
+              "capacity",
+              "day"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "CLAUSE_RETRIEVAL",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 8,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.67928875"
+        },
+        "L": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.28261411875"
+        },
+        "G": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2473415"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "category",
+            "clauses"
+          ],
+          "record_keys": {
+            "clauses": [
+              "categories",
+              "id",
+              "text"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "COMPOSITE_DEDUP",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 6,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.774156"
+        },
+        "L": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 2,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.233520045"
+        },
+        "G": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 2,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2226061"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "amount",
+              "id",
+              "number",
+              "vendor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "DECIMAL_RULE_ORDER",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 4,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 139,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.9296721582733812949640287770"
+        },
+        "L": {
+          "tasks": 140,
+          "exact_adopted": 138,
+          "wrong_adopted": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 5,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2933073607142857142857142857"
+        },
+        "G": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2188627857142857142857142857"
+        }
+      },
+      "requires_executable_full_check": true,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "amount_cents",
+              "deduct_cents",
+              "id",
+              "rate_basis_points"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "DECIMAL_RULE_ORDER",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 16,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.8970793333333333333333333333"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 11,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.6178626"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 59,
+          "wrong_adopted": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 2,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.4623003333333333333333333333"
+        }
+      },
+      "requires_executable_full_check": true,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "amount_cents",
+              "cancelled",
+              "deduct_cents",
+              "discount_bp",
+              "fee_cents",
+              "id",
+              "tax_bp"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "DEPENDENCY_LAYERS",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 6,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.7998585714285714285714285714"
+        },
+        "L": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 139,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.3067642589928057553956834532"
+        },
+        "G": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.1959085714285714285714285714"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "tasks"
+          ],
+          "record_keys": {
+            "tasks": [
+              "id",
+              "requires"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "DEPENDENCY_LAYERS",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 16,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "1.004171166666666666666666667"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 58,
+          "wrong_adopted": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.4350262583333333333333333333"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2761818333333333333333333333"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "capacity",
+            "nodes"
+          ],
+          "record_keys": {
+            "nodes": [
+              "depends_on",
+              "id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "EVENT_REVISION",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 9,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.7393024285714285714285714286"
+        },
+        "L": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 7,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2843079285714285714285714286"
+        },
+        "G": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2181578571428571428571428571"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "events"
+          ],
+          "record_keys": {
+            "events": [
+              "cancelled",
+              "entity",
+              "seq",
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "EVENT_REVISION",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 40,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "1.015029833333333333333333333"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.3662919166666666666666666667"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2919943333333333333333333333"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "events"
+          ],
+          "record_keys": {
+            "events": [
+              "cancelled",
+              "key",
+              "revision",
+              "sequence",
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "GROUP_AGGREGATION",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 8,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 139,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.7590330215827338129496402878"
+        },
+        "L": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2314903142857142857142857143"
+        },
+        "G": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2008773571428571428571428571"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "amount",
+              "cancelled",
+              "group",
+              "id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "GROUP_AGGREGATION",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 32,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "1.154848666666666666666666667"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 2,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.409289525"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2959945"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "events"
+          ],
+          "record_keys": {
+            "events": [
+              "amount",
+              "cancelled",
+              "category",
+              "id",
+              "revision"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "MULTIHOP_LOOKUP",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 3,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 239,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.7148972384937238493723849372"
+        },
+        "L": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 4,
+          "cost_fully_measured_tasks": 240,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.26859719375"
+        },
+        "G": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 109,
+          "cost_fully_measured_tasks": 239,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.4332326359832635983263598326"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "catalog",
+            "requests",
+            "target_id",
+            "teams"
+          ],
+          "record_keys": {
+            "requests": [
+              "id",
+              "ref"
+            ],
+            "catalog": [
+              "id",
+              "team"
+            ],
+            "teams": [
+              "id",
+              "mailbox"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "MULTIHOP_LOOKUP",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 9,
+        "path_depth": 0,
+        "reference_hops": 6
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.9967768333333333333333333333"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 6,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.6354501166666666666666666667"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 59,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.4562762711864406779661016949"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "requests",
+            "table_order",
+            "tables"
+          ],
+          "record_keys": {
+            "requests": [
+              "id",
+              "ref"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "NESTED_TRANSFORM",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 8,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 240,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.7101329166666666666666666667"
+        },
+        "L": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 13,
+          "cost_fully_measured_tasks": 240,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2924834083333333333333333333"
+        },
+        "G": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 239,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.2086046025104602510460251046"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "amount",
+              "enabled",
+              "id",
+              "team"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "NESTED_TRANSFORM",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 23,
+        "path_depth": 5,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "1.199157"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 41,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "1.033735975"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.898257"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "amount",
+              "enabled",
+              "id",
+              "path"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "RESOURCE_CONFLICT",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 8,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.772130375"
+        },
+        "L": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 7,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.36152315625"
+        },
+        "G": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 3,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.257522"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "reservations"
+          ],
+          "record_keys": {
+            "reservations": [
+              "end",
+              "id",
+              "resource",
+              "start"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "SOURCE_PRECEDENCE",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 5,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 99,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.7408282828282828282828282828"
+        },
+        "L": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.261327475"
+        },
+        "G": {
+          "tasks": 100,
+          "exact_adopted": 100,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 100,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2088603"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "records",
+            "source_priority"
+          ],
+          "record_keys": {
+            "records": [
+              "id",
+              "source",
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "THREE_WAY_MATCH",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 4,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.7588953571428571428571428571"
+        },
+        "L": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2556271857142857142857142857"
+        },
+        "G": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2563181428571428571428571429"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "invoices",
+            "orders",
+            "received",
+            "target_scope"
+          ],
+          "record_keys": {
+            "orders": [
+              "id",
+              "qty"
+            ],
+            "received": [
+              "id",
+              "qty"
+            ],
+            "invoices": [
+              "id",
+              "qty"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "THREE_WAY_MATCH",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 22,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.9935536666666666666666666667"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.3954645416666666666666666667"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2754606666666666666666666667"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "invoices",
+            "orders",
+            "receipts"
+          ],
+          "record_keys": {
+            "orders": [
+              "id",
+              "quantity"
+            ],
+            "receipts": [
+              "order_id",
+              "quantity"
+            ],
+            "invoices": [
+              "order_id",
+              "quantity"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "TIMEZONE_OFFSET",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 3,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.8130052857142857142857142857"
+        },
+        "L": {
+          "tasks": 140,
+          "exact_adopted": 139,
+          "wrong_adopted": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.270574275"
+        },
+        "G": {
+          "tasks": 140,
+          "exact_adopted": 140,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 140,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2039417142857142857142857143"
+        }
+      },
+      "requires_executable_full_check": true,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows",
+            "source_offset_minutes",
+            "target_offset_minutes"
+          ],
+          "record_keys": {
+            "rows": [
+              "id",
+              "local_time"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "TIMEZONE_OFFSET",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 15,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.7455841666666666666666666667"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.3992424583333333333333333333"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.3206983333333333333333333333"
+        }
+      },
+      "requires_executable_full_check": true,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "id",
+              "local_time",
+              "source_offset_minutes",
+              "target_offset_minutes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "UNIT_CONVERSION",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 4,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 239,
+          "cost_unknown_tasks": 1,
+          "mean_known_Credits": "0.6814058577405857740585774059"
+        },
+        "L": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 240,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.22948774375"
+        },
+        "G": {
+          "tasks": 240,
+          "exact_adopted": 240,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 240,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2018381666666666666666666667"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows",
+            "units_to_base"
+          ],
+          "record_keys": {
+            "rows": [
+              "id",
+              "qty",
+              "unit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "UNIT_CONVERSION",
+      "contract": "HARD",
+      "scope_max": {
+        "blocks": 2,
+        "max_array": 16,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.9078553333333333333333333333"
+        },
+        "L": {
+          "tasks": 60,
+          "exact_adopted": 59,
+          "wrong_adopted": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 7,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.408695425"
+        },
+        "G": {
+          "tasks": 60,
+          "exact_adopted": 60,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 60,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2884248333333333333333333333"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "rows",
+            "units_to_base"
+          ],
+          "record_keys": {
+            "rows": [
+              "from_unit",
+              "id",
+              "quantity",
+              "to_unit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "UNPIVOT",
+      "contract": "BASIC",
+      "scope_max": {
+        "blocks": 6,
+        "max_array": 3,
+        "path_depth": 0,
+        "reference_hops": 0
+      },
+      "arms": {
+        "A": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.6401895"
+        },
+        "L": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 27,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.42912120625"
+        },
+        "G": {
+          "tasks": 80,
+          "exact_adopted": 80,
+          "wrong_adopted": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 1,
+          "cost_fully_measured_tasks": 80,
+          "cost_unknown_tasks": 0,
+          "mean_known_Credits": "0.2059615"
+        }
+      },
+      "requires_executable_full_check": false,
+      "cost_basis": "generation+review+repair+fallback; unknown cost excluded from mean, counted separately",
+      "input_signatures": [
+        {
+          "input_keys": [
+            "month_order",
+            "rows"
+          ],
+          "record_keys": {
+            "rows": [
+              "Apr",
+              "Jun",
+              "May",
+              "id"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "decision_profile_sources": {
+    "orchestrator-allocation-5000-batch-001-recovery-003": {
+      "PUBLIC_TASKS.json": "fa7c523842e84be3e91e015f8c4a7fd85cb7bff3713aad09c9fc10ebfe566e24",
+      "SCORING.json": "62b9e7c00c7958ee4607afde664eb6c26e72ba1adc23d16dc76cb8cd6c51e249",
+      "MACHINE_SCORING_COMPLETE.json": "d2e5791cd33bb321ca32406b8ffc108046b43d90093cf110d837cece9b01402c",
+      "OPERATING_COMPLETE.json": "44c04e59dada495d19b08bbd09669891073bbfd30655976c4318c850e03998a4",
+      "TOKEN_ACCOUNTING.json": "c8025c126362003bc9987b8d4caf6b3ead2edd6da9cdb56f87f7ee9d50df822d"
+    },
+    "orchestrator-allocation-5000-batch-002-recovery-002": {
+      "PUBLIC_TASKS.json": "a9a949f69fe5f5c4ec78fe42fa41c0eb38b2f2d0f045272c4f2a5d2b64662e67",
+      "SCORING.json": "ba7c735561d39356a7c954cc5ab29128f800e3abb80c86568318cdfa0dc43cea",
+      "MACHINE_SCORING_COMPLETE.json": "54aff817a0de66187f78698f9354269250a412a052215e9177d9a7e24b45a75d",
+      "OPERATING_COMPLETE.json": "ef97dd31590f62b4b111174f0f402c4290f87920c731ea004f6901f9c501ec94",
+      "TOKEN_ACCOUNTING.json": "df8bd892bcefabd20c785417f34cb64138fd2136906436756f90dd2d3ac0a0e8"
+    },
+    "orchestrator-allocation-5000-batch-003": {
+      "PUBLIC_TASKS.json": "ccb75daa16c5d442d92e7d687255affa0202f0af2bfaff4c1a85943b065f546a",
+      "SCORING.json": "fb5f2d75fd8714f0eaa27fae1ebd41be1880571da94d82d3b193865394fdd566",
+      "MACHINE_SCORING_COMPLETE.json": "85b3b9d0f1ad0c1b96850b7914d6f763c915fe23ec8fb9226ac15011df3117a6",
+      "OPERATING_COMPLETE.json": "c34c01f4e2944c96f2920ad01d16ff737bd74fe7176ef03f6811e7795e944182",
+      "TOKEN_ACCOUNTING.json": "1c1ac4f217d91f2598ef295b94a857d29f27950e0d3d47e85abbe73ece21c091"
+    },
+    "orchestrator-allocation-5000-batch-004": {
+      "PUBLIC_TASKS.json": "8de273ea1e2e7f0f0c8af1dadb5d6aa5fa708eac9cc783234268adc34d5572d8",
+      "SCORING.json": "d6b7a4368bd354859c05e350340414ef0021b882c6e71dca4a5a3241d0aaf9f3",
+      "MACHINE_SCORING_COMPLETE.json": "203972427cd1ac60b617104d41a9d48f558948a3b7f43b5ec5a9b39174566a87",
+      "OPERATING_COMPLETE.json": "f796c69296f6253c4ce3248a331c6cf67c7dfff14bf944e80951aa859522d7cc",
+      "TOKEN_ACCOUNTING.json": "26f47d9eb16b8928bc576c4fa5fcb4f054fc0973855d8eeb808b98d5030c48c3"
+    },
+    "orchestrator-allocation-5000-batch-005": {
+      "PUBLIC_TASKS.json": "98c8fc47c0846f6fd5b121f4299532e39d413fb07fed2a8e9fc0558ee5c461be",
+      "SCORING.json": "0ae2eb2f935bea621a87838f9ac4ce5dc801042819d8b0ec4edc0cb6489b7d58",
+      "MACHINE_SCORING_COMPLETE.json": "bab6d1e04f47e817a01e3266bdd203fa91e796dd8612c2310020ada32b429166",
+      "OPERATING_COMPLETE.json": "e84a26d53612155f1986daea66ad44f13542c8ebf9f9eb0ac795a0d3909d638a",
+      "TOKEN_ACCOUNTING.json": "24031a0e616939baef4711cc21495064c860f985ee6450c82b09284b2c2ce5c6"
+    },
+    "orchestrator-allocation-5000-batch-006": {
+      "PUBLIC_TASKS.json": "70d9e4c4424258214c5823e312b91b520d7535211364d8fc74543ca83525546c",
+      "SCORING.json": "767174bc743e642053d9b544175219a4b5b04c89a66d5ab1ecd52bc51ccc2a57",
+      "MACHINE_SCORING_COMPLETE.json": "369949acdc00dd70da8e24d13202887222593f5b5a74c223bac1d2719b652e2c",
+      "OPERATING_COMPLETE.json": "2563a2baa8caf006256d3a54e146a9329d0121867d5c88b45050420b15a7e3d2",
+      "TOKEN_ACCOUNTING.json": "204a556818af986f2e2cec2b5559858835244bfd33af4ae265d445f9a83ce2c8"
+    }
+  },
+  "decision_profile_batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "decision_profile_holdout_batch": 7,
+  "decision_profile_studies": [
+    {
+      "id": "orchestrator-allocation-5000-batch-001-recovery-003",
+      "tasks": 500,
+      "by_arm": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "386.06231",
+          "uncertain_usage_tasks": 2,
+          "Cloud_active_seconds": 19841.719999999805,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 24,
+          "Credits": "167.6223680",
+          "uncertain_usage_tasks": 1,
+          "Cloud_active_seconds": 9620.857999999607,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 25,
+          "Credits": "140.03208",
+          "uncertain_usage_tasks": 1,
+          "Cloud_active_seconds": 3685.0640000002895,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 48725.56449627876,
+          "Local_generation_measured_seconds": 48003.87827989998,
+          "Local_generation_missing": 0
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 44,
+          "Credits": "167.2455750",
+          "uncertain_usage_tasks": 2,
+          "Cloud_active_seconds": 8615.174999999857,
+          "Local_jobs": 150,
+          "Local_job_observed_seconds": 16184.10668349266,
+          "Local_generation_measured_seconds": 15965.599404199995,
+          "Local_generation_missing": 0
+        }
+      }
+    },
+    {
+      "id": "orchestrator-allocation-5000-batch-002-recovery-002",
+      "tasks": 500,
+      "by_arm": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "385.36464",
+          "uncertain_usage_tasks": 2,
+          "Cloud_active_seconds": 20289.187999999893,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 13,
+          "Credits": "149.3893850",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 10319.75299999999,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 18,
+          "Credits": "122.84878",
+          "uncertain_usage_tasks": 1,
+          "Cloud_active_seconds": 3957.9179999999324,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 47356.744804143906,
+          "Local_generation_measured_seconds": 46625.22909699999,
+          "Local_generation_missing": 0
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 12,
+          "Credits": "143.4711940",
+          "uncertain_usage_tasks": 1,
+          "Cloud_active_seconds": 9021.526999999893,
+          "Local_jobs": 100,
+          "Local_job_observed_seconds": 9025.126678466797,
+          "Local_generation_measured_seconds": 8878.838679299999,
+          "Local_generation_missing": 0
+        }
+      }
+    },
+    {
+      "id": "orchestrator-allocation-5000-batch-003",
+      "tasks": 500,
+      "by_arm": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "352.99688",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 19697.48100000003,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 16,
+          "Credits": "116.9882525",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 9766.215000000171,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 499,
+          "wrong_adopted_data": 1,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "111.78289",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 4198.687000000209,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 48700.58291435242,
+          "Local_generation_measured_seconds": 47290.34639970002,
+          "Local_generation_missing": 1
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 12,
+          "Credits": "111.7947270",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 8392.926000000094,
+          "Local_jobs": 100,
+          "Local_job_observed_seconds": 9060.080109357834,
+          "Local_generation_measured_seconds": 8913.574850700003,
+          "Local_generation_missing": 0
+        }
+      }
+    },
+    {
+      "id": "orchestrator-allocation-5000-batch-004",
+      "tasks": 500,
+      "by_arm": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "355.12869",
+          "uncertain_usage_tasks": 1,
+          "Cloud_active_seconds": 19975.23799999981,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 18,
+          "Credits": "120.5927635",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 10379.134000000253,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "113.72931",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 4183.762999999686,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 47333.28664851189,
+          "Local_generation_measured_seconds": 46589.512227900006,
+          "Local_generation_missing": 0
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 15,
+          "Credits": "115.6914595",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 8980.206000000035,
+          "Local_jobs": 100,
+          "Local_job_observed_seconds": 9022.588460683823,
+          "Local_generation_measured_seconds": 8871.3205169,
+          "Local_generation_missing": 0
+        }
+      }
+    },
+    {
+      "id": "orchestrator-allocation-5000-batch-005",
+      "tasks": 500,
+      "by_arm": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "451.12065",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 24415.097999999358,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 31,
+          "Credits": "189.3569255",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 15545.174000001221,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 494,
+          "wrong_adopted_data": 6,
+          "not_adopted": 0,
+          "Sol_fallback": 25,
+          "Credits": "154.70639",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 5426.178999999189,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 67705.6385512352,
+          "Local_generation_measured_seconds": 66261.0837444,
+          "Local_generation_missing": 1
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 29,
+          "Credits": "182.6750870",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 13258.756000000867,
+          "Local_jobs": 100,
+          "Local_job_observed_seconds": 17971.04323244095,
+          "Local_generation_measured_seconds": 17135.464447099996,
+          "Local_generation_missing": 1
+        }
+      }
+    },
+    {
+      "id": "orchestrator-allocation-5000-batch-006",
+      "tasks": 500,
+      "by_arm": {
+        "A": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 0,
+          "Credits": "426.62238",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 22773.589999999618,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "L": {
+          "tasks": 500,
+          "exact_adopted": 497,
+          "wrong_adopted_data": 3,
+          "not_adopted": 0,
+          "Sol_fallback": 41,
+          "Credits": "208.9801965",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 14957.775000000664,
+          "Local_jobs": 0,
+          "Local_job_observed_seconds": 0,
+          "Local_generation_measured_seconds": 0,
+          "Local_generation_missing": 0
+        },
+        "G": {
+          "tasks": 500,
+          "exact_adopted": 500,
+          "wrong_adopted_data": 0,
+          "not_adopted": 0,
+          "Sol_fallback": 22,
+          "Credits": "165.05175",
+          "uncertain_usage_tasks": 1,
+          "Cloud_active_seconds": 5248.035000000324,
+          "Local_jobs": 500,
+          "Local_job_observed_seconds": 65238.22460412979,
+          "Local_generation_measured_seconds": 64493.396910700045,
+          "Local_generation_missing": 0
+        },
+        "AUTO": {
+          "tasks": 500,
+          "exact_adopted": 498,
+          "wrong_adopted_data": 2,
+          "not_adopted": 0,
+          "Sol_fallback": 26,
+          "Credits": "197.7894380",
+          "uncertain_usage_tasks": 0,
+          "Cloud_active_seconds": 12708.892000000458,
+          "Local_jobs": 100,
+          "Local_job_observed_seconds": 17072.653567314148,
+          "Local_generation_measured_seconds": 16923.1492997,
+          "Local_generation_missing": 0
+        }
+      }
+    }
   ]
 }

@@ -36,7 +36,7 @@ async def check(folder):
     resources=folder/'_internal'
     assert (resources/'docs/ROUTING_JA.md').is_file()
     assert (resources/'DESIGN_JA.md').is_file()
-    assert 'MCPの12ツール' in (resources/'README.md').read_text(encoding='utf8')
+    assert 'MCPの13ツール' in (resources/'README.md').read_text(encoding='utf8')
     assert (resources/'orchestrator_local/routing_knowledge.json').is_file()
     backend = ThreadingHTTPServer(('127.0.0.1', 0), Backend)
     thread = threading.Thread(target=backend.serve_forever, daemon=True); thread.start()
@@ -69,9 +69,14 @@ async def check(folder):
                             async with ClientSession(r, w) as session:
                                 await session.initialize()
                                 tools = await session.list_tools()
-                                assert len(tools.tools) == 12
+                                from orchestrator_local.tool_bridge import TOOLS
+                                assert {tool.name for tool in tools.tools} == TOOLS
+                                skill = await call(session, 'get_skill_instructions')
+                                raw = (resources/'skills/orchestrator-local/SKILL.md').read_bytes()
+                                assert skill['sha256'] == hashlib.sha256(raw).hexdigest()
+                                assert skill['markdown'] == raw.decode('utf-8-sig')
                                 knowledge = await call(session, 'get_routing_knowledge', family='NESTED_TRANSFORM')
-                                assert knowledge['knowledge']['completed_allocation_tasks'] == 2000
+                                assert knowledge['knowledge']['completed_allocation_tasks'] == 3000
                                 assert len(knowledge['studies']) == 4
                                 status = await call(session, 'local_status')
                                 assert not status['local_dispatch']['enabled'] and status['service']['ready']
@@ -165,7 +170,7 @@ def main():
     args = p.parse_args()
     if args.installer:
         with tempfile.TemporaryDirectory(prefix='orchestrator installer with spaces ') as tmp:
-            root=Path(tmp);destination=root/'Programs/0.7.0';receipt=root/'installer.json'
+            root=Path(tmp);destination=root/'Programs/app';receipt=root/'installer.json'
             subprocess.run([str(args.installer.resolve()),'--check-payload','--destination',str(destination),
                             '--menu-folder',str(root/'menu'),'--report',str(receipt)],check=True,timeout=60)
             assert json.loads(receipt.read_text())['result']=='PASS'
