@@ -1,5 +1,9 @@
 # Validation of the Windows preview
 
+## Attachment dispatch and saved output (0.8.2)
+
+The standard MCP tests cover inbox files and inline CSV, classification shortcuts, a direct graph request, request replay, and the output schema for a single group array. Save tests cover recovery of a reversible report, loss that needs a targeted correction, and preservation of the original candidate and identifiers. The separate host integration tests cover file binding, deferred execution and review. The ordinary desktop connection does not control the chat turn lifecycle.
+
 ## Chat attachments and classification (0.8.1)
 
 The Windows source suite passed 76 tests. The installer smoke test used a temporary profile and a fake backend. It checked the 13 MCP tools, the bundled Skill digest, OFF behavior, candidate review and saved results.

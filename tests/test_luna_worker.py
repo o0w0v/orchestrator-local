@@ -137,6 +137,30 @@ class LunaJobTests(unittest.IsolatedAsyncioTestCase):
             await self.call('start_luna_job', routing_id=route['routing_id'])
         self.cli.assert_not_called()
 
+    async def test_dispatch_waits_and_keeps_review_separate(self):
+        source = self.root/'inbox'/'blocks.json'
+        source.parent.mkdir(exist_ok=True)
+        original = {'blocks':[{'input':{'rows':[{'id':'a','team':'A','amount':10,'enabled':True}]}}]}
+        source.write_text(packed(original),encoding='utf8')
+        args = dict(request_key='auto', request='group', input_paths=[str(source)], wait_seconds=5)
+        result = await self.call('dispatch_data', **args)
+        self.assertEqual(result['state'],'CANDIDATE_READY')
+        self.assertEqual(result['route'],'LUNA_REVIEW')
+        self.assertNotIn('saved_path',result)
+        self.assertNotIn('review_instruction',result)
+        self.assertEqual(result['review_inputs']['files'][0]['data'],original)
+        repeat = await self.call('dispatch_data', **args)
+        self.assertEqual(result['id'],repeat['id'])
+        self.cli.assert_called_once()
+        self.router.assert_called_once()
+        source.write_text('{}',encoding='utf8')
+        view = await self.call('get_job',job_id=result['id'])
+        self.assertEqual(view['review_inputs'],result['review_inputs'])
+        self.assertEqual(view['candidate'],result['candidate'])
+        self.assertEqual(view['usage'],self.usage)
+        final = await self.call('finalize_job',job_id=result['id'],candidate_hash=result['candidate_hash'])
+        self.assertTrue((Path(final['saved_path'])/'data.json').exists())
+
     async def test_duplicate_request_review_patch_and_csv_export(self):
         source = self.root/'inbox'/'data.json'
         source.parent.mkdir(exist_ok=True)

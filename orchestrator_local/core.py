@@ -429,26 +429,44 @@ class Store:
             else:
                 raise UserError("ACCEPTか、利用への影響を添えた明示PATCHが必要です")
             validate_artifact(result,schema)
+            if isinstance(result['data'], dict) and 'review_source' in result['data']:
+                from .chat_file import copied_review_source
+                if copied_review_source(result['data'],payload['files'],schema['properties']['data']):
+                    raise UserError('確認用の元資料が納品データに含まれます。/data を依頼された項目だけにPATCHしてください。')
             if payload.get('work_type')=='code':
                 from .code_artifact import validate as validate_code
                 validate_code(result,payload['code_paths'])
+            recovery = None
+            if payload.get('work_type') != 'code':
+                from .delivery import recover_report, verify_export
+                result, recovery = recover_report(result)
+                if recovery:
+                    validate_artifact(result, schema)
             version = row["revision"] + 1
             parent = self.root/"jobs"/job_id
             temp = parent/('.saving-' + uuid.uuid4().hex)
             temp.mkdir()
-            self._export(temp,result,export_spec)
+            try:
+                self._export(temp,result,export_spec)
+                if payload.get('work_type') != 'code':
+                    verify_export(temp, export_spec)
+            except Exception:
+                import shutil
+                shutil.rmtree(temp, ignore_errors=True)
+                raise
             if payload.get('work_type')=='code':
                 from .code_artifact import export as export_code
                 export_code(temp,result,payload['code_paths'])
             (temp/"review.json").write_text(packed({"decision":decision,"changes":changes or [],"impact":impact,"expected_hash":expected_hash,"reviewer":"conversation","independent_audit":False,
-                "requested_change":requested_change,"data_schema":schema,"csv_exports":export_spec})+"\n",encoding="utf-8")
+                "requested_change":requested_change,"data_schema":schema,"csv_exports":export_spec,
+                "encoding_recovery":recovery})+"\n",encoding="utf-8")
             files={p.relative_to(temp).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in temp.rglob('*') if p.is_file()}
             (temp/"manifest.json").write_text(packed({"files":files,"artifact_sha256":sha(result)})+"\n",encoding="utf-8")
             dest = parent/(f"result-{version:03d}-" + uuid.uuid4().hex[:8])
             temp.rename(dest)
             db.execute("UPDATE jobs SET state='COMPLETED',phase='保存済み',result=?,result_hash=?,revision=?,saved_path=?,last_review_hash=?,result_schema=?,result_exports=?,updated=? WHERE id=?",
                        (packed(result),sha(result),version,str(dest),action_hash,packed(schema),packed(export_spec),time.time(),job_id))
-            return {"job_id":job_id,"saved_path":str(dest),"files":[str(p) for p in dest.rglob('*') if p.is_file()],"result_hash":sha(result),"revision":version,"reused":False}
+            return {"job_id":job_id,"saved_path":str(dest),**({"encoding_recovery":recovery} if recovery else {}),"files":[str(p) for p in dest.rglob('*') if p.is_file()],"result_hash":sha(result),"revision":version,"reused":False}
 
     @staticmethod
     def _export(folder,result,exports):
