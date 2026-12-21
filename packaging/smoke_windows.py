@@ -36,7 +36,7 @@ async def check(folder):
     resources=folder/'_internal'
     assert (resources/'docs/ROUTING_JA.md').is_file()
     assert (resources/'DESIGN_JA.md').is_file()
-    assert 'MCPの13ツール' in (resources/'README.md').read_text(encoding='utf8')
+    assert 'MCPの14ツール' in (resources/'README.md').read_text(encoding='utf8')
     assert (resources/'orchestrator_local/routing_knowledge.json').is_file()
     backend = ThreadingHTTPServer(('127.0.0.1', 0), Backend)
     thread = threading.Thread(target=backend.serve_forever, daemon=True); thread.start()
@@ -75,6 +75,11 @@ async def check(folder):
                                 raw = (resources/'skills/orchestrator-local/SKILL.md').read_bytes()
                                 assert skill['sha256'] == hashlib.sha256(raw).hexdigest()
                                 assert skill['markdown'] == raw.decode('utf-8-sig')
+                                from orchestrator_local import __version__
+                                assert skill['version'] == __version__
+                                assert (resources/'skills/orchestrator-local/references/workflow.md').is_file()
+                                bypass = await call(session, 'dispatch_data', request_key='off', request='開始しない')
+                                assert bypass['route'] == 'SOL_DIRECT' and not bypass['model_called']
                                 knowledge = await call(session, 'get_routing_knowledge', family='NESTED_TRANSFORM')
                                 assert knowledge['knowledge']['completed_allocation_tasks'] == 3000
                                 assert len(knowledge['studies']) == 4
@@ -116,6 +121,11 @@ async def check(folder):
                                 assert off_ui['states'] == ['完了'] and off_ui['details_hidden']
                                 assert not off_ui['local_enabled'] and off_ui['toggle_label'] == 'ONにする'
                                 assert off_ui['power_ring']=='#cbd2dc' and off_ui['power_state']=='OFF'
+                                report = '今回の集計結果は正常です。'
+                                direct = await call(session, 'save_direct_result', request_key='recover',
+                                    request='共有文を保存', artifact=dict(data={}, report_md=report.encode().decode('latin1')))
+                                assert (Path(direct['saved_path'])/'report.md').read_text(encoding='utf8').strip() == report
+                                assert direct['encoding_recovery']['field'] == '/report_md'
                     diagnostics = (root / 'mcp.stderr.log').read_text(encoding='utf8')
                     assert 'Traceback' not in diagnostics, diagnostics
                     async def bridge(name, arguments=None, success=True):
@@ -152,7 +162,7 @@ async def check(folder):
                             'gui': ui_state, 'temporary_registration_and_startup': True,
                             'singleton_start': True, 'review_and_save': True, 'default_off': True,
                             'hot_off_blocks_existing_mcp': True, 'compact_home': True,
-                            'off_routing_no_cloud': True,
+                            'off_routing_no_cloud': True, 'dispatch_off': True, 'encoding_recovery': True,
                             'linked_documentation_bundled': True,
                             'installed_skill_bridge': True, 'code_dedup_review_source_export': True}
                 finally:

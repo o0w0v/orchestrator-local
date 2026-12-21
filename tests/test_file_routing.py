@@ -179,6 +179,76 @@ class FileRoutingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(payload['files'][0]['source'],'chat_text')
             route.assert_called_once()
 
+    async def test_auto_small_table_precheck_and_disabled_inputs(self):
+        mcp = create_server(self.config)
+        async def call(**args):
+            value = await mcp.call_tool('dispatch_data', args)
+            return value[1] if isinstance(value, tuple) else parse(value[0].text)
+        service = {'ready':True, 'control_version':1, 'pid':1234, 'capabilities':['luna_data']}
+        with patch('orchestrator_local.server.service_status',return_value=service), \
+             patch('orchestrator_local.routing.run_luna') as paid:
+            for i, params in enumerate([
+                {'attachment':{'name':'sample.csv','text':'id,group,amount,cancelled\n01,A,0,false'}},
+                {'input_paths':[str(self.csv)]},
+                {'inputs':{'transactions':[{'ref':'001','quantity':-1}]*10}},
+                {'attachment':{'name':'sample.json','text':packed({'rows':ROWS})}},
+            ]):
+                args = dict(request_key=str(i), request='集計', **params)
+                r = await call(**args)
+                self.assertEqual((r['source'],r['route'],r['model_called']), ('HOST_PRECHECK','SOL_DIRECT',False))
+                self.assertTrue((await call(**args))['reused'])
+                with self.assertRaisesRegex(Exception,'request_key'):
+                    await call(**{**args,'request':'changed'})
+            blocked = dict(request_key='blocked', request='処理', input_paths=['missing.csv'])
+            for flag in ('local_allowed','cloud_allowed'):
+                self.assertEqual((await call(**blocked, **{flag:False}))['route'],'SOL_DIRECT')
+            self.store.set_dispatch_enabled(False)
+            self.assertEqual((await call(**blocked))['route'],'SOL_DIRECT')
+            paid.assert_not_called()
+            self.assertEqual(list((self.store.root/'jobs').iterdir()), [])
+
+    def test_small_table_boundaries(self):
+        from orchestrator_local.routing import small_table
+        self.assertTrue(small_table(task({'rows':ROWS*10})))
+        for item in (task({'rows':ROWS*11}), task({'rows':[{'a':'x'*4096}]}),
+                     task({'rows':[{'a':{'b':1}}]}), task({'a':ROWS,'b':ROWS}),
+                     task({'rows':ROWS}, [{'data':ROWS}]), task(files=[{'data':ROWS}]*2)):
+            self.assertFalse(small_table(item))
+
+    async def test_auto_gemma_reuses_snapshot_and_returns_pending_without_restart(self):
+        mcp = create_server(self.config)
+        async def call(**args):
+            value = await mcp.call_tool('dispatch_data', args)
+            return value[1] if isinstance(value, tuple) else parse(value[0].text)
+        service = {'ready':True,'control_version':1,'pid':1234,'capabilities':['data','luna_data']}
+        table = {'blocks':[{'input':{'rows':ROWS}}]}
+        args = dict(request_key='auto', request='集計', wait_seconds=0,
+                    attachment={'name':'x.json','text':packed(table)})
+        with patch('orchestrator_local.server.service_status',return_value=service), \
+             patch('orchestrator_local.server.reap_interrupted'), \
+             patch('orchestrator_local.routing.run_luna',return_value={
+                 'state':'COMPLETE','source':'LUNA','route':'GEMMA_DIRECT'}) as classify:
+            with self.assertRaisesRegex(Exception,'/data/rows'):
+                await call(**args, csv_exports=[{'name':'a.csv','columns':['id'],'pointer':'/rows'}])
+            classify.assert_not_called()
+            job = await call(**args)
+            self.assertEqual(job['state'],'QUEUED')
+            self.assertEqual(parse(self.store.get(job['id'])['payload'])['files'][0]['data'],table)
+            second = await call(**args)
+            self.assertTrue(second['reused'] and second['routing_reused'])
+            self.assertEqual(second['id'],job['id'])
+            self.store.update(job['id'],state='CANDIDATE_READY',
+                              candidate=packed({'data':{},'report_md':'summary'}),candidate_hash='candidate')
+            compact = await call(**args)
+            self.assertEqual(compact['state'],'CANDIDATE_READY')
+            self.assertNotIn('review_inputs',compact)
+            self.assertNotIn('saved_path',compact)
+            value = await mcp.call_tool('get_job', {'job_id':job['id']})
+            full = value[1] if isinstance(value, tuple) else parse(value[0].text)
+            self.assertEqual(full['candidate'],compact['candidate'])
+            self.assertEqual(full['review_inputs']['files'][0]['data'],table)
+            classify.assert_called_once()
+
     async def test_bad_csv_pointer_does_not_consume_job_key(self):
         mcp = create_server(self.config)
         args = dict(request_key='export', request='CSVを作成',

@@ -1,10 +1,12 @@
-# Orchestrator Local 0.8.1 — チャットから使う自動分担
+# Orchestrator Local 0.8.2 — チャットから使う自動分担
 
 **CSVやJSONを1つ添付して、いつものチャットで依頼できます。** 例えば「取消を除き、部署別の件数と金額をCSVにして」と伝えてください。
 
+0.8.2では、小さな表の集計やグループ化は、ONでも会話側がそのまま作成・検算します。分担の準備にかかる費用を避けるためです。必要なファイルはチャットから受け取れます。直接処理した依頼はアプリのジョブ履歴に残りません。
+
 分担をONにすると、アプリが入力と出力の条件を調べ、必要な場合だけLunaが作業を分類します。過去の品質と確認・修復まで含めた費用をもとに、会話側・Luna・PC内のGemmaから担当を決めます。会話側が結果を確認し、利用に支障のある箇所だけ直します。
 
-0.8.1では添付データの受け渡しと分類IDの空欄を修正しました。振り分け結果には使った知識の版が残ります。[担当の選び方と実験結果](docs/ROUTING_KNOWLEDGE_JA.md)を確認できます。
+例えば、訂正履歴のある明細で集計条件がはっきりしている場合は、Lunaの分類を省けます。アプリでデータを保存するときは日本語の文字化けも検査します。振り分け結果には使った知識の版が残ります。[担当の選び方と実験結果](docs/ROUTING_KNOWLEDGE_JA.md)を確認できます。
 
 [図で読む削減効果とMCPのフロー](説明資料/README.md)も公開しています。第1〜第6バッチを合算した[累計3,000課題の結果](説明資料/削減効果.md)では、固定ルールの自動分担の既知小計はSol単独比61.03%、Luna＋Sol比3.60%減、データ完全一致は2,995/3,000件でした。
 
@@ -12,7 +14,7 @@
 
 Lunaは既存ChatGPTログイン済みCodex CLIを使い、振り分けにもCloud消費があります。会話モデルがSolならSolが軽い最終確認を行います。別の確認AIを追加したり、任意の会話をSolへ切り替えたりする機能ではありません。接続・ON/OFF・条件共有・測定根拠は[自動分担の説明](docs/ROUTING_JA.md)を参照してください。
 
-[Windows版0.8.1をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.1/OrchestratorLocal-0.8.1-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.1)も公開しています。
+[Windows版0.8.2をダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.2/OrchestratorLocal-0.8.2-Setup.exe)して導入できます。[リリースとチェックサム](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.2)も公開しています。
 
 > いつものAIへの頼み方はそのまま。作業の一部をPC内のAIに分担させ、クラウドAIの消費を抑えることを目指します。
 
@@ -44,7 +46,7 @@ Windowsで、既存Ollamaの`gemma4:26b`を実行できるPCが対象。GUI配�
 
 ## Windowsで始める
 
-[インストーラをダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.1/OrchestratorLocal-0.8.1-Setup.exe)して開き、案内に沿って「次へ」で進めてください。管理者権限やPythonの手動導入は不要です。既存のOllamaとGemma4:26b、Luna振り分けにはChatGPTログイン済みCodex CLIが必要です。
+[インストーラをダウンロード](https://github.com/o0w0v/orchestrator-local/releases/download/v0.8.2/OrchestratorLocal-0.8.2-Setup.exe)して開き、案内に沿って「次へ」で進めてください。管理者権限やPythonの手動導入は不要です。既存のOllamaとGemma4:26b、Luna振り分けにはChatGPTログイン済みCodex CLIが必要です。
 
 1. 検出した保存先・Ollamaを確認し、「インストールする」を押します。
 2. デスクトップの設定でOrchestrator LocalのMCP接続を再起動し、新しい会話を開きます。必要ならアプリを再起動します。
@@ -61,7 +63,7 @@ Windowsで、既存Ollamaの`gemma4:26b`を実行できるPCが対象。GUI配�
 
 ON/OFFは再起動なしで反映します。進行中の作業は継続し、待機中は次にONにするまで保留します。同じ保存先を使う会話で共通です。Skill登録は残ります。
 
-詳しい[使い方と更新](docs/GUI_JA.md)、[リリースとSHA-256](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.1)も参照してください。手動配置向けのZIPも残しています。Windows版は未署名の初期版です。
+詳しい[使い方と更新](docs/GUI_JA.md)、[リリースとSHA-256](https://github.com/o0w0v/orchestrator-local/releases/tag/v0.8.2)も参照してください。手動配置向けのZIPも残しています。Windows版は未署名の初期版です。
 
 ## ソースから導入する
 
@@ -100,7 +102,11 @@ inboxのinventory-example.jsonを使って、注文ID順に在庫を引き当て
 
 チャットにCSVやJSONを1つ添付し、「取消を除き、部署ごとの件数と金額をCSVにまとめて」と依頼します。許可フォルダ外でもチャットが本文を読めれば分担できます。パスしか渡らず読めない場合は「詳細」→「履歴」→「入力ファイルを追加」で選び、チャットにファイル名を伝えてください。ファイルを更新した場合は新しい依頼として渡してください。
 
-許可フォルダ内は`input_paths`を使います。それ以外は会話で取得したCSV・JSONの全文を`route_task`の`attachment`に渡します。後者のSHA-256は受け取ったUTF-8本文が対象です。元ファイルのバイト列との一致は保証しません。分担時には資料がクラウドにも渡ります。外部送信できない資料には使わないでください。
+チャットを起動する側が送信ごとに選択ファイルを登録すると、MCPがその1件を直接読み取れます。会話で本文を転記する必要がなくなります。[実装条件](docs/ROUTING_JA.md#添付を登録できるチャットホスト)を満たすホスト向けの機能です。標準接続ではinboxまたは添付本文を使います。
+
+送信単位で添付を登録できる開発用ホストでは、Gemma作成時に会話のターンを終了し、処理結果が届いた後に同じ会話を再開できます。[ホスト側の手順](docs/ROUTING_JA.md#gemmaを待つ間に会話を休止する場合)を参照してください。公開版の標準接続はこの動作を自動で有効にしません。
+
+分担するときは、許可フォルダ内なら`input_paths`を使います。それ以外は会話で取得したCSV・JSONの全文を`dispatch_data`の`attachment`に渡します。後者のSHA-256は受け取ったUTF-8本文が対象です。元ファイルのバイト列との一致は保証しません。分担時には資料がクラウドにも渡ります。外部送信できない資料には使わないでください。
 
 実測済みの条件に合わない資料や、複数の入力パスを突き合わせる作業は会話側が担当します。上の在庫引当例もこの扱いです。TXT・MDは引き続きinboxから読めます。既存コードの必要箇所はCodexが読み取ります。Office GUI操作やWeb調査はこのアプリの対象外です。
 
@@ -122,13 +128,17 @@ inboxのinventory-example.jsonを使って、注文ID順に在庫を引き当て
 
 自動起動は既定では登録しない。登録後はコード・venvのフォルダを移動しないこと。絶対パスが変わる場合は、元の場所で登録解除してから新しい場所で登録する。
 
-`plugin.json`と`mcp.json`は同じ部品の配布用manifest。この初期版のWindowsパッケージはvenvとローカル設定を作成してから使う。ディレクトリへ公開・審査済みのプラグインとは別である。
+`plugin.json`と`mcp.json`は同じ部品の配布用manifest。ソース版を使う場合はvenvとローカル設定を作成する。ディレクトリへ公開・審査済みのプラグインとは別である。
 
 ## 処理と確認
 
+- アプリは保存したデータのJSON、CSV、共有文を読み直します。元に戻せる共有文の文字化けは自動で直し、修復の記録を残します。文字が失われている場合やデータ値に疑いがある場合は、保存を保留して会話側が元資料と照合します。チャットが直接作ったファイルは会話側で確認します。
+
+- 通常のデータ分担には`dispatch_data`を使います。ONの確認、担当の選択、作成の開始と候補の取得をまとめて行います。`SOL_DIRECT`なら会話で処理します。個別のツールも利用できます。
+
 - データ作業の`GEMMA_DIRECT`は`start_job(routing_id=...)`、`LUNA_REVIEW`は`start_luna_job(routing_id=...)`で元の資料を再利用します。CSV指定は任意の`csv_exports`で渡します。直接依頼の`start_job`も従来通り使えます。同じrequest_keyと入力を再送しても二重生成しません。
 - `start_code_job`は元依頼・inputs・作成する相対ファイル名を受け取り、`data.files`のpath/contentでコード案を返す。ファイル名の逸脱や重複を拒否し、採用時だけ結果フォルダへ出力する。
-- 生成中は`get_job(wait_seconds=25)`。workerは会話のstdio接続から独立して動作し、ジョブはSQLiteへ保存する。アプリやOSがworkerも終了した場合はINTERRUPTEDとし、自動再生成しない。
+- 生成中は返されたIDで`get_job(wait_seconds=45, compact=true)`。workerは会話のstdio接続から独立して動作し、ジョブはSQLiteへ保存する。アプリやOSがworkerも終了した場合はINTERRUPTEDとし、自動再生成しない。
 - 候補は`CANDIDATE_READY`。会話側が元資料で確認して`finalize_job`へACCEPTまたはPATCHを返すまで成果物として採用しない。
 - PATCHはJSON Pointer、厳密なbefore/after、利用への影響を指定。重複・親子の重なり・古いhash・形式違反を拒否し、全差分が有効な時だけ保存する。
 - ユーザー指定の追加修正は`amend_result`で対象だけ変更。新しい版を作り、Local生成を増やさない。
@@ -164,7 +174,7 @@ Gemmaは既存digest・native thinking・ctx65536/output32768・seed/samplingを
 
 ## 実装と確認
 
-`orchestrator_local/core.py`がジョブ・入力・差分・保存、`routing.py`がLunaの一度限りの振り分け、`service.py`が独立した実行サービス、`worker.py`がOllama生成と中止、`server.py`がMCPの13ツール、`tool_bridge.py`が同じハンドラを呼ぶ補助経路。Skillは`skills/orchestrator-local/SKILL.md`。
+`orchestrator_local/core.py`がジョブ・入力・差分・保存、`routing.py`がLunaの一度限りの振り分け、`service.py`が独立した実行サービス、`worker.py`がOllama生成と中止、`server.py`がMCPの14ツール、`tool_bridge.py`が同じハンドラを呼ぶ補助経路。Skillは`skills/orchestrator-local/SKILL.md`。
 
 テストは偽Ollamaを用いたstdio MCP→worker→確認・保存、再接続、二重依頼、中止、失敗、パス制限、差分原子性を確認する。実モデルの接続確認は別に小さい1件を使い、実験用100件は再実行しない。
 
@@ -173,3 +183,5 @@ Gemmaは既存digest・native thinking・ctx65536/output32768・seed/samplingを
 公開ソースのライセンスは[MIT](LICENSE)。動作確認の範囲は[VALIDATION.md](VALIDATION.md)、構成図は[DESIGN_JA.md](DESIGN_JA.md)を参照。
 
 開発・実験資料は[OrchestratorMD](https://github.com/o0w0v/OrchestratorMD)へ分離しています。このアプリは[分離元のソース](https://github.com/o0w0v/OrchestratorMD/tree/d95881af188056933886d148f0bc0a5ea7c2e664/apps/orchestrator-local)をもとにしています。
+
+標準のデータ分担では、小さな照合はSolに直接渡します。添付と依頼文から仕事の種類が一つに決まる一部の定型作業では、Lunaの分類費を省き、委任先の成果物をSolが確認します。[接続方法と適用条件](docs/ROUTING_JA.md#添付送信時に先に分担を決める開発用ホスト)

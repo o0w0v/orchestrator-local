@@ -15,7 +15,12 @@ def main(argv=None):
     p.add_argument('--stop', action='store_true')
     p.add_argument('--tool')
     p.add_argument('--arguments-file',type=Path)
+    p.add_argument("--chat-file", nargs=3, metavar=("PATH","SHA256","SUBMISSION"))
+    p.add_argument("--pause-gemma", action="store_true")
+    p.add_argument('--review-job', nargs=2, metavar=('JOB_ID', 'CANDIDATE_HASH'))
     args = p.parse_args(argv)
+    if args.review_job and (args.mode != 'mcp' or not args.chat_file or args.pause_gemma):
+        p.error('--review-job requires mcp and --chat-file alone')
     if args.mode=='call':
         import json
         from orchestrator_local.tool_bridge import invoke
@@ -28,7 +33,12 @@ def main(argv=None):
     settings = read_settings(args.config)
     if args.mode == 'mcp':
         from orchestrator_local.server import create_server
-        create_server(args.config).run(transport='stdio')
+        from orchestrator_local.chat_file import ChatFile
+        if args.review_job:
+            from orchestrator_local.host_first import review_server
+            review_server(args.config, ChatFile.from_args(args.chat_file), *args.review_job).run(transport='stdio')
+            return
+        create_server(args.config, pause_gemma=args.pause_gemma, chat_file=ChatFile.from_args(args.chat_file) if args.chat_file else None).run(transport='stdio')
     else:
         from orchestrator_local.service import serve, status
         import asyncio
